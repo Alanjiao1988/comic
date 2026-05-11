@@ -1,0 +1,633 @@
+'use strict';
+
+const pad = (value) => String(value).padStart(2, '0');
+const IMAGE_EXTENSION = 'jpg';
+const pagePaths = (folder, count) =>
+  Array.from({ length: count }, (_, index) => `./assets/seven-wonders/${folder}/page-${pad(index + 1)}.${IMAGE_EXTENSION}`);
+const pagesWithCover = (cover, folder, count) => [cover, ...pagePaths(folder, count)];
+
+const LIBRARY = {
+  updatedAt: '2026-05-11',
+  series: [
+    {
+      id: 'seven-wonders',
+      title: '世界七大奇迹',
+      subtitle: '从启航到金字塔与空中花园，慢慢收集每一次探险。',
+      label: 'Seven Wonders',
+      books: [
+        {
+          id: 'voyage',
+          title: '会醒来的奇迹地图',
+          sequence: '第一章',
+          summary: '奇迹不是魔法，而是人类把最难的事做成了。',
+          cover: './assets/seven-wonders/voyage/cover.jpg',
+          pdf: './assets/seven-wonders/pdf/voyage.pdf',
+          pages: pagesWithCover('./assets/seven-wonders/voyage/cover.jpg', 'voyage', 8),
+        },
+        {
+          id: 'pyramids',
+          title: '金字塔里的力之钥',
+          sequence: '第二章',
+          summary: '奇迹不是魔法，而是智慧、工具与合作。',
+          cover: './assets/seven-wonders/pyramids/cover.jpg',
+          pdf: './assets/seven-wonders/pdf/pyramids.pdf',
+          pages: pagesWithCover('./assets/seven-wonders/pyramids/cover.jpg', 'pyramids', 22),
+        },
+        {
+          id: 'sky-garden',
+          title: '会把水送上天空的花园',
+          sequence: '第三章',
+          summary: '腓尼基商人与水之匙，把孩子带进巴比伦空中花园的秘密。',
+          cover: './assets/seven-wonders/sky-garden/cover.jpg',
+          pdf: null,
+          pages: pagesWithCover('./assets/seven-wonders/sky-garden/cover.jpg', 'sky-garden', 24),
+        },
+      ],
+    },
+  ],
+};
+
+const STORAGE_KEY = 'comic-reader-state-v1';
+const TURN_DURATION = 430;
+const PRELOAD_AHEAD = 5;
+const PRELOAD_BEHIND = 1;
+
+const els = {};
+const preloadCache = new Map();
+const warmedBooks = new Set();
+let serviceWorkerRegistration = null;
+let renderedThumbnailBookKey = '';
+const state = {
+  activeSeriesId: 'seven-wonders',
+  activeBookId: 'voyage',
+  pageIndex: 0,
+  view: 'shelf',
+  sidebarOpen: false,
+  animating: false,
+  pointerStart: null,
+};
+
+function $(id) {
+  return document.getElementById(id);
+}
+
+function currentSeries() {
+  return LIBRARY.series.find((series) => series.id === state.activeSeriesId) || LIBRARY.series[0];
+}
+
+function currentBook() {
+  const series = currentSeries();
+  return series.books.find((book) => book.id === state.activeBookId) || series.books[0];
+}
+
+function clampPage(index, book = currentBook()) {
+  return Math.max(0, Math.min(index, book.pages.length - 1));
+}
+
+function saveState() {
+  localStorage.setItem(
+    STORAGE_KEY,
+    JSON.stringify({
+      activeSeriesId: state.activeSeriesId,
+      activeBookId: state.activeBookId,
+      pageIndex: state.pageIndex,
+      view: state.view,
+    }),
+  );
+}
+
+function restoreState() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    if (!saved || typeof saved !== 'object') return;
+    const series = LIBRARY.series.find((item) => item.id === saved.activeSeriesId);
+    const book = series?.books.find((item) => item.id === saved.activeBookId);
+    if (series && book) {
+      state.activeSeriesId = series.id;
+      state.activeBookId = book.id;
+      state.pageIndex = clampPage(Number(saved.pageIndex) || 0, book);
+      state.view = saved.view === 'reader' ? 'reader' : 'shelf';
+    }
+  } catch {
+    localStorage.removeItem(STORAGE_KEY);
+  }
+}
+
+function applyHashRoute() {
+  const hash = decodeURIComponent(location.hash.replace(/^#/, ''));
+  if (!hash || hash === 'library') return;
+  const [seriesId, bookId, page] = hash.split('/');
+  const series = LIBRARY.series.find((item) => item.id === seriesId);
+  const book = series?.books.find((item) => item.id === bookId);
+  if (!series || !book) return;
+  state.activeSeriesId = series.id;
+  state.activeBookId = book.id;
+  state.pageIndex = clampPage((Number(page) || 1) - 1, book);
+  state.view = 'reader';
+}
+
+function updateHash() {
+  if (state.view === 'shelf') {
+    history.replaceState(null, '', '#library');
+    return;
+  }
+  const hash = `#${state.activeSeriesId}/${state.activeBookId}/${state.pageIndex + 1}`;
+  history.replaceState(null, '', hash);
+}
+
+function showToast(message) {
+  els.toast.textContent = message;
+  els.toast.classList.add('is-visible');
+  clearTimeout(showToast.timer);
+  showToast.timer = setTimeout(() => els.toast.classList.remove('is-visible'), 1300);
+}
+
+function connectionSavesData() {
+  return navigator.connection?.saveData === true;
+}
+
+function runWhenIdle(callback, timeout = 1000) {
+  if ('requestIdleCallback' in window) {
+    window.requestIdleCallback(callback, { timeout });
+    return;
+  }
+  window.setTimeout(callback, Math.min(timeout, 250));
+}
+
+function preloadImage(src, fetchPriority = 'auto') {
+  if (!src) return Promise.resolve();
+  if (preloadCache.has(src)) return preloadCache.get(src);
+
+  const promise = new Promise((resolve, reject) => {
+    const img = new Image();
+    img.decoding = 'async';
+    if ('fetchPriority' in img) img.fetchPriority = fetchPriority;
+    img.onload = () => resolve(src);
+    img.onerror = () => reject(new Error(`Image failed to load: ${src}`));
+    img.src = src;
+    if (img.complete && img.naturalWidth > 0) resolve(src);
+  }).catch((error) => {
+    preloadCache.delete(src);
+    throw error;
+  });
+
+  preloadCache.set(src, promise);
+  return promise;
+}
+
+function preloadPageIndexes(book, indexes, fetchPriority = 'low') {
+  const urls = [...new Set(indexes)]
+    .filter((index) => index >= 0 && index < book.pages.length)
+    .map((index) => book.pages[index]);
+
+  return Promise.allSettled(urls.map((url) => preloadImage(url, fetchPriority)));
+}
+
+function readingWindowIndexes(book, pageIndex = state.pageIndex) {
+  const indexes = [pageIndex];
+  for (let index = 1; index <= PRELOAD_AHEAD; index += 1) indexes.push(pageIndex + index);
+  for (let index = 1; index <= PRELOAD_BEHIND; index += 1) indexes.push(pageIndex - index);
+  return indexes.filter((index) => index >= 0 && index < book.pages.length);
+}
+
+function preloadReadingWindow(book = currentBook()) {
+  return preloadPageIndexes(book, readingWindowIndexes(book), 'high');
+}
+
+function sendCacheUrlsToServiceWorker(urls) {
+  if (!('serviceWorker' in navigator)) return;
+  const worker = navigator.serviceWorker.controller || serviceWorkerRegistration?.active;
+  if (!worker) return;
+  worker.postMessage({ type: 'CACHE_URLS', urls });
+}
+
+function sendBookToServiceWorker(book) {
+  sendCacheUrlsToServiceWorker([book.cover, ...book.pages, book.pdf].filter(Boolean));
+}
+
+function warmBookInBackground(book, startIndex = 0) {
+  if (!book || warmedBooks.has(book.id) || connectionSavesData()) return;
+  warmedBooks.add(book.id);
+  sendBookToServiceWorker(book);
+
+  const orderedIndexes = Array.from({ length: book.pages.length }, (_, index) => (startIndex + index) % book.pages.length);
+  let cursor = 0;
+
+  const warmNextBatch = () => {
+    const batch = orderedIndexes.slice(cursor, cursor + 2);
+    cursor += batch.length;
+    preloadPageIndexes(book, batch, 'low').finally(() => {
+      if (cursor < orderedIndexes.length) runWhenIdle(warmNextBatch, 1400);
+    });
+  };
+
+  runWhenIdle(warmNextBatch, 1200);
+}
+
+function warmBookStart(book) {
+  if (!book || connectionSavesData()) return;
+  preloadPageIndexes(book, [0, 1, 2, 3], 'low');
+}
+
+function registerServiceWorker() {
+  if (!('serviceWorker' in navigator)) return;
+  window.addEventListener('load', () => {
+    navigator.serviceWorker
+      .register('./sw.js')
+      .then((registration) => {
+        serviceWorkerRegistration = registration;
+        if (state.view === 'reader') sendBookToServiceWorker(currentBook());
+      })
+      .catch(() => {});
+  });
+}
+
+function setSidebar(open) {
+  state.sidebarOpen = open;
+  els.appShell.classList.toggle('sidebar-is-open', open);
+  els.scrim.hidden = !open;
+}
+
+function renderSidebar() {
+  const series = currentSeries();
+  els.seriesTabs.innerHTML = LIBRARY.series
+    .map(
+      (item) => `
+        <button class="series-tab ${item.id === state.activeSeriesId ? 'is-active' : ''}" type="button" data-series="${item.id}" role="tab" aria-selected="${item.id === state.activeSeriesId}">
+          <span>${item.title}</span>
+          <small>${item.books.length} 本</small>
+        </button>
+      `,
+    )
+    .join('');
+
+  els.bookList.innerHTML = series.books
+    .map(
+      (book) => `
+        <button class="book-nav-item ${book.id === state.activeBookId ? 'is-active' : ''}" type="button" data-book="${book.id}">
+          <img src="${book.cover}" alt="${book.title}封面" loading="lazy" />
+          <span>
+            <strong>${book.title}</strong>
+            <small>${book.sequence} · ${book.pages.length} 页</small>
+          </span>
+        </button>
+      `,
+    )
+    .join('');
+}
+
+function renderShelf() {
+  const series = currentSeries();
+  els.shelfHeading.textContent = series.title;
+  els.shelfCount.textContent = `${series.books.length} 本漫画书`;
+  els.bookGrid.innerHTML = series.books
+    .map(
+      (book) => `
+        <article class="book-card ${book.id === state.activeBookId ? 'is-current' : ''}">
+          <button class="cover-button" type="button" data-open-book="${book.id}" aria-label="阅读${book.title}">
+            <img src="${book.cover}" alt="${book.title}封面" loading="eager" decoding="async" />
+          </button>
+          <div class="book-card-body">
+            <p>${book.sequence} · ${book.pages.length} 页</p>
+            <h3>${book.title}</h3>
+            <span>${book.summary}</span>
+          </div>
+          <div class="book-card-actions">
+            <button class="primary-button" type="button" data-open-book="${book.id}">
+              <span aria-hidden="true">▶</span>
+              <span>开始阅读</span>
+            </button>
+            ${book.pdf ? `<a class="ghost-link" href="${book.pdf}" target="_blank" rel="noreferrer">PDF</a>` : ''}
+          </div>
+        </article>
+      `,
+    )
+    .join('');
+}
+
+function renderTopbar() {
+  const series = currentSeries();
+  const book = currentBook();
+  els.seriesName.textContent = series.title;
+  els.currentBookTitle.textContent = state.view === 'reader' ? book.title : '漫画书架';
+  if (book.pdf) els.pdfButton.href = book.pdf;
+  els.pdfButton.classList.toggle('is-hidden', state.view !== 'reader' || !book.pdf);
+  els.shelfButton.classList.toggle('is-hidden', state.view !== 'reader');
+}
+
+function renderThumbnails() {
+  const book = currentBook();
+  const bookKey = `${state.activeSeriesId}/${book.id}`;
+  if (renderedThumbnailBookKey !== bookKey) {
+    els.thumbnailStrip.innerHTML = book.pages
+      .map(
+        (page, index) => `
+          <button class="thumb-button" type="button" data-page="${index}" aria-label="第${index + 1}页">
+            <img src="${page}" alt="" loading="lazy" decoding="async" />
+            <span>${index + 1}</span>
+          </button>
+        `,
+      )
+      .join('');
+    renderedThumbnailBookKey = bookKey;
+  }
+
+  els.thumbnailStrip.querySelectorAll('.thumb-button').forEach((button) => {
+    const active = Number(button.dataset.page) === state.pageIndex;
+    button.classList.toggle('is-active', active);
+    button.setAttribute('aria-current', active ? 'page' : 'false');
+  });
+
+  const activeThumb = els.thumbnailStrip.querySelector('.thumb-button.is-active');
+  activeThumb?.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'auto' });
+}
+
+function updateReaderControls() {
+  const book = currentBook();
+  els.bookKicker.textContent = book.sequence;
+  els.readerTitle.textContent = book.title;
+  els.pageBadge.textContent = `${state.pageIndex + 1} / ${book.pages.length}`;
+  els.pageSlider.max = String(book.pages.length);
+  els.pageSlider.value = String(state.pageIndex + 1);
+  els.prevButton.disabled = state.pageIndex === 0;
+  els.nextButton.disabled = state.pageIndex === book.pages.length - 1;
+  els.prevHotspot.disabled = state.pageIndex === 0;
+  els.nextHotspot.disabled = state.pageIndex === book.pages.length - 1;
+  renderThumbnails();
+  preloadReadingWindow(book);
+}
+
+function setBaseImage(book = currentBook()) {
+  const src = book.pages[state.pageIndex];
+  if (els.pageImage.getAttribute('src') === src && els.pageImage.complete) {
+    els.imageLoader.classList.remove('is-visible');
+    preloadReadingWindow(book);
+    warmBookInBackground(book, state.pageIndex);
+    return;
+  }
+
+  els.imageLoader.classList.add('is-visible');
+  els.pageImage.onload = () => {
+    els.imageLoader.classList.remove('is-visible');
+    preloadReadingWindow(book);
+    warmBookInBackground(book, state.pageIndex);
+  };
+  els.pageImage.onerror = () => {
+    els.imageLoader.classList.remove('is-visible');
+    showToast('这一页暂时无法载入');
+  };
+  preloadImage(src, 'high').catch(() => {});
+  els.pageImage.src = src;
+  els.pageImage.alt = `${book.title} 第${state.pageIndex + 1}页`;
+}
+
+function renderReader() {
+  const book = currentBook();
+  state.pageIndex = clampPage(state.pageIndex, book);
+  setBaseImage(book);
+  updateReaderControls();
+}
+
+function render() {
+  renderSidebar();
+  renderShelf();
+  renderTopbar();
+  els.shelfView.hidden = state.view !== 'shelf';
+  els.readerView.hidden = state.view !== 'reader';
+  els.appShell.classList.toggle('reader-mode', state.view === 'reader');
+  if (state.view === 'reader') renderReader();
+  saveState();
+  updateHash();
+}
+
+function openBook(bookId, pageIndex = 0) {
+  const series = currentSeries();
+  const book = series.books.find((item) => item.id === bookId);
+  if (!book) return;
+  state.activeBookId = book.id;
+  state.pageIndex = clampPage(pageIndex, book);
+  state.view = 'reader';
+  setSidebar(false);
+  render();
+  warmBookInBackground(book, state.pageIndex);
+}
+
+function goToShelf() {
+  state.view = 'shelf';
+  setSidebar(false);
+  render();
+}
+
+function switchSeries(seriesId) {
+  const series = LIBRARY.series.find((item) => item.id === seriesId);
+  if (!series) return;
+  state.activeSeriesId = series.id;
+  state.activeBookId = series.books[0].id;
+  state.pageIndex = 0;
+  state.view = 'shelf';
+  render();
+}
+
+function animateToPage(nextIndex, direction) {
+  const book = currentBook();
+  const targetIndex = clampPage(nextIndex, book);
+  if (targetIndex === state.pageIndex || state.animating) return;
+
+  const oldSrc = book.pages[state.pageIndex];
+  const newSrc = book.pages[targetIndex];
+  const outgoing = new Image();
+  const incoming = new Image();
+  outgoing.src = oldSrc;
+  incoming.src = newSrc;
+  outgoing.alt = '';
+  incoming.alt = '';
+  outgoing.className = `page-image page-anim turn-out ${direction}`;
+  incoming.className = `page-image page-anim turn-in ${direction}`;
+
+  state.animating = true;
+  els.imageLoader.classList.add('is-visible');
+  els.pageImage.classList.add('is-hidden');
+  els.pageStack.append(incoming, outgoing);
+  state.pageIndex = targetIndex;
+  updateReaderControls();
+  saveState();
+  updateHash();
+
+  incoming.onload = () => {
+    els.imageLoader.classList.remove('is-visible');
+  };
+  incoming.onerror = () => {
+    els.imageLoader.classList.remove('is-visible');
+    showToast('这一页暂时无法载入');
+  };
+  if (incoming.complete && incoming.naturalWidth > 0) {
+    els.imageLoader.classList.remove('is-visible');
+  }
+
+  preloadImage(newSrc, 'high')
+    .then(() => els.imageLoader.classList.remove('is-visible'))
+    .catch(() => null);
+
+  window.setTimeout(() => {
+    els.pageImage.onload = () => {
+      els.imageLoader.classList.remove('is-visible');
+    };
+    els.pageImage.onerror = () => {
+      els.imageLoader.classList.remove('is-visible');
+      showToast('这一页暂时无法载入');
+    };
+    els.pageImage.src = newSrc;
+    els.pageImage.alt = `${book.title} 第${state.pageIndex + 1}页`;
+    els.pageImage.classList.remove('is-hidden');
+    outgoing.remove();
+    incoming.remove();
+    state.animating = false;
+    if (els.pageImage.complete && els.pageImage.naturalWidth > 0) {
+      els.imageLoader.classList.remove('is-visible');
+    }
+    warmBookInBackground(book, state.pageIndex);
+  }, TURN_DURATION);
+}
+
+function nextPage() {
+  const book = currentBook();
+  if (state.pageIndex >= book.pages.length - 1) {
+    showToast('已经是最后一页');
+    return;
+  }
+  animateToPage(state.pageIndex + 1, 'next');
+}
+
+function prevPage() {
+  if (state.pageIndex <= 0) {
+    showToast('已经是第一页');
+    return;
+  }
+  animateToPage(state.pageIndex - 1, 'prev');
+}
+
+function jumpToPage(index) {
+  const direction = index > state.pageIndex ? 'next' : 'prev';
+  animateToPage(index, direction);
+}
+
+function bindEvents() {
+  els.openSidebarButton.addEventListener('click', () => setSidebar(true));
+  els.closeSidebarButton.addEventListener('click', () => setSidebar(false));
+  els.scrim.addEventListener('click', () => setSidebar(false));
+  els.shelfButton.addEventListener('click', goToShelf);
+  els.readerHomeButton.addEventListener('click', goToShelf);
+  els.prevButton.addEventListener('click', prevPage);
+  els.nextButton.addEventListener('click', nextPage);
+  els.prevHotspot.addEventListener('click', prevPage);
+  els.nextHotspot.addEventListener('click', nextPage);
+  els.pageSlider.addEventListener('input', (event) => jumpToPage(Number(event.target.value) - 1));
+
+  els.seriesTabs.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-series]');
+    if (button) switchSeries(button.dataset.series);
+  });
+
+  els.bookList.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-book]');
+    if (button) openBook(button.dataset.book, 0);
+  });
+
+  els.bookGrid.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-open-book]');
+    if (button) openBook(button.dataset.openBook, 0);
+  });
+
+  els.bookGrid.addEventListener('pointerover', (event) => {
+    const button = event.target.closest('[data-open-book]');
+    if (!button) return;
+    const book = currentSeries().books.find((item) => item.id === button.dataset.openBook);
+    warmBookStart(book);
+  });
+
+  els.thumbnailStrip.addEventListener('click', (event) => {
+    const button = event.target.closest('[data-page]');
+    if (button) jumpToPage(Number(button.dataset.page));
+  });
+
+  els.stageShell.addEventListener('pointerdown', (event) => {
+    state.pointerStart = { x: event.clientX, y: event.clientY };
+  });
+
+  els.stageShell.addEventListener('pointerup', (event) => {
+    if (!state.pointerStart) return;
+    const dx = event.clientX - state.pointerStart.x;
+    const dy = event.clientY - state.pointerStart.y;
+    state.pointerStart = null;
+    if (Math.abs(dx) < 46 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+    if (dx < 0) nextPage();
+    if (dx > 0) prevPage();
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (state.view !== 'reader') return;
+    if (event.key === 'ArrowRight' || event.key === ' ') {
+      event.preventDefault();
+      nextPage();
+    }
+    if (event.key === 'ArrowLeft') {
+      event.preventDefault();
+      prevPage();
+    }
+    if (event.key === 'Escape') setSidebar(false);
+  });
+
+  window.addEventListener('hashchange', () => {
+    applyHashRoute();
+    render();
+  });
+}
+
+function collectElements() {
+  [
+    'appShell',
+    'sidebar',
+    'scrim',
+    'closeSidebarButton',
+    'openSidebarButton',
+    'seriesTabs',
+    'bookList',
+    'shelfButton',
+    'readerHomeButton',
+    'pdfButton',
+    'seriesName',
+    'currentBookTitle',
+    'shelfView',
+    'shelfHeading',
+    'shelfCount',
+    'bookGrid',
+    'readerView',
+    'bookKicker',
+    'readerTitle',
+    'pageBadge',
+    'stageShell',
+    'pageStack',
+    'pageImage',
+    'imageLoader',
+    'prevHotspot',
+    'nextHotspot',
+    'prevButton',
+    'nextButton',
+    'pageSlider',
+    'thumbnailStrip',
+    'toast',
+  ].forEach((id) => {
+    els[id] = $(id);
+  });
+}
+
+function init() {
+  collectElements();
+  restoreState();
+  applyHashRoute();
+  bindEvents();
+  render();
+  registerServiceWorker();
+}
+
+document.addEventListener('DOMContentLoaded', init);
