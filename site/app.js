@@ -12,7 +12,7 @@ const LIBRARY = {
     {
       id: 'seven-wonders',
       title: '世界七大奇迹',
-      subtitle: '从启航到金字塔与空中花园，慢慢收集每一次探险。',
+      subtitle: '从启航到金字塔、空中花园与奥林匹亚，慢慢收集每一次探险。',
       label: 'Seven Wonders',
       books: [
         {
@@ -41,6 +41,15 @@ const LIBRARY = {
           cover: './assets/seven-wonders/sky-garden/cover.jpg',
           pdf: null,
           pages: pagesWithCover('./assets/seven-wonders/sky-garden/cover.jpg', 'sky-garden', 24),
+        },
+        {
+          id: 'olympia',
+          title: '奥林匹亚的光之匙',
+          sequence: '第四章',
+          summary: '奇迹不只来自力量，也来自观看。',
+          cover: './assets/seven-wonders/olympia/cover.jpg',
+          pdf: './assets/seven-wonders/pdf/olympia.pdf',
+          pages: pagesWithCover('./assets/seven-wonders/olympia/cover.jpg', 'olympia', 24),
         },
       ],
     },
