@@ -7,12 +7,12 @@ const pagePaths = (folder, count) =>
 const pagesWithCover = (cover, folder, count) => [cover, ...pagePaths(folder, count)];
 
 const LIBRARY = {
-  updatedAt: '2026-05-11',
+  updatedAt: '2026-05-16',
   series: [
     {
       id: 'seven-wonders',
       title: '世界七大奇迹',
-      subtitle: '从启航到金字塔、空中花园与奥林匹亚，慢慢收集每一次探险。',
+      subtitle: '从启航到金字塔、空中花园、奥林匹亚与阿尔忒弥斯神庙，慢慢收集每一次探险。',
       label: 'Seven Wonders',
       books: [
         {
@@ -50,6 +50,15 @@ const LIBRARY = {
           cover: './assets/seven-wonders/olympia/cover.jpg',
           pdf: './assets/seven-wonders/pdf/olympia.pdf',
           pages: pagesWithCover('./assets/seven-wonders/olympia/cover.jpg', 'olympia', 24),
+        },
+        {
+          id: 'artemis-temple',
+          title: '月光下的结构之匙',
+          sequence: '第五章',
+          summary: '奇迹不只来自美丽，也来自支撑。',
+          cover: './assets/seven-wonders/artemis-temple/cover.jpg',
+          pdf: null,
+          pages: pagesWithCover('./assets/seven-wonders/artemis-temple/cover.jpg', 'artemis-temple', 24),
         },
       ],
     },
