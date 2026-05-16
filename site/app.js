@@ -12,7 +12,7 @@ const LIBRARY = {
     {
       id: 'seven-wonders',
       title: '世界七大奇迹',
-      subtitle: '从启航到金字塔、空中花园、奥林匹亚与阿尔忒弥斯神庙，慢慢收集每一次探险。',
+      subtitle: '从启航到金字塔、空中花园、奥林匹亚、阿尔忒弥斯神庙与摩索拉斯陵墓，慢慢收集每一次探险。',
       label: 'Seven Wonders',
       books: [
         {
@@ -60,13 +60,22 @@ const LIBRARY = {
           pdf: null,
           pages: pagesWithCover('./assets/seven-wonders/artemis-temple/cover.jpg', 'artemis-temple', 24),
         },
+        {
+          id: 'mausoleum',
+          title: '让记忆站起来的陵墓',
+          sequence: '第六章',
+          summary: '摩索拉斯陵墓与记忆之匙，把想念变成可以被看见的形状。',
+          cover: './assets/seven-wonders/mausoleum/cover.jpg',
+          pdf: null,
+          pages: pagesWithCover('./assets/seven-wonders/mausoleum/cover.jpg', 'mausoleum', 24),
+        },
       ],
     },
   ],
 };
 
 const STORAGE_KEY = 'comic-reader-state-v1';
-const TURN_DURATION = 430;
+const TURN_DURATION = 920;
 const PRELOAD_AHEAD = 5;
 const PRELOAD_BEHIND = 1;
 
@@ -446,6 +455,29 @@ function switchSeries(seriesId) {
   render();
 }
 
+function createPageTurnLayer(src, className, withBack = false) {
+  const sheet = document.createElement('div');
+  sheet.className = className;
+
+  const image = new Image();
+  image.src = src;
+  image.alt = '';
+  image.className = 'page-image page-turn-image';
+  sheet.append(image);
+
+  if (withBack) {
+    const back = document.createElement('span');
+    back.className = 'page-turn-back';
+
+    const shade = document.createElement('span');
+    shade.className = 'page-turn-shade';
+
+    sheet.append(back, shade);
+  }
+
+  return { sheet, image };
+}
+
 function animateToPage(nextIndex, direction) {
   const book = currentBook();
   const targetIndex = clampPage(nextIndex, book);
@@ -453,32 +485,26 @@ function animateToPage(nextIndex, direction) {
 
   const oldSrc = book.pages[state.pageIndex];
   const newSrc = book.pages[targetIndex];
-  const outgoing = new Image();
-  const incoming = new Image();
-  outgoing.src = oldSrc;
-  incoming.src = newSrc;
-  outgoing.alt = '';
-  incoming.alt = '';
-  outgoing.className = `page-image page-anim turn-out ${direction}`;
-  incoming.className = `page-image page-anim turn-in ${direction}`;
+  const under = createPageTurnLayer(newSrc, 'page-turn-layer page-turn-under');
+  const over = createPageTurnLayer(oldSrc, `page-turn-layer page-turn-over ${direction}`, true);
 
   state.animating = true;
   els.imageLoader.classList.add('is-visible');
   els.pageImage.classList.add('is-hidden');
-  els.pageStack.append(incoming, outgoing);
+  els.pageStack.append(under.sheet, over.sheet);
   state.pageIndex = targetIndex;
   updateReaderControls();
   saveState();
   updateHash();
 
-  incoming.onload = () => {
+  under.image.onload = () => {
     els.imageLoader.classList.remove('is-visible');
   };
-  incoming.onerror = () => {
+  under.image.onerror = () => {
     els.imageLoader.classList.remove('is-visible');
     showToast('这一页暂时无法载入');
   };
-  if (incoming.complete && incoming.naturalWidth > 0) {
+  if (under.image.complete && under.image.naturalWidth > 0) {
     els.imageLoader.classList.remove('is-visible');
   }
 
@@ -497,8 +523,8 @@ function animateToPage(nextIndex, direction) {
     els.pageImage.src = newSrc;
     els.pageImage.alt = `${book.title} 第${state.pageIndex + 1}页`;
     els.pageImage.classList.remove('is-hidden');
-    outgoing.remove();
-    incoming.remove();
+    over.sheet.remove();
+    under.sheet.remove();
     state.animating = false;
     if (els.pageImage.complete && els.pageImage.naturalWidth > 0) {
       els.imageLoader.classList.remove('is-visible');
