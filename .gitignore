@@ -9,3 +9,9 @@ Desktop.ini
 .cache/
 tmp/
 temp/
+
+# Comic factory: local state + secrets
+scripts/comic_factory/state/
+scripts/comic_factory/providers.json
+scripts/comic_factory/**/__pycache__/
+

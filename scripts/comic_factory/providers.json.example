@@ -1,0 +1,10 @@
+{
+  "custom": {
+    "endpoint": "https://YOUR-AZURE-OPENAI.openai.azure.com/openai/deployments/gpt-image-2/images/generations?api-version=2025-04-01-preview",
+    "api_key": "YOUR_KEY_HERE",
+    "auth_header": "api-key",
+    "default_size": "1024x1024",
+    "default_quality": "medium",
+    "concurrency": 5
+  }
+}

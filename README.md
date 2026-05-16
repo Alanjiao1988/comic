@@ -30,9 +30,90 @@ python -m http.server 5176
 
 ## 新增漫画
 
+### 手动方式（仍然支持）
+
 1. 在 `site/assets/<series>/<book>/` 下放入 `cover.png` 和 `page-01.png`、`page-02.png` 这样的页面图片。
 2. 在 `site/assets/<series>/pdf/` 下放入对应 PDF。
 3. 在 `site/app.js` 的 `LIBRARY.series` 中新增系列或书籍。
+
+### 自动方式（推荐）：comicbook.py 工厂流水线
+
+`scripts/comicbook.py` 是仓库自带的 Python CLI，把"主大纲 → 单本分镜 → 调 image-2
+→ 转 JPG → 改 app.js → 部署"全链路串起来，保留 **3 道人工 review gate**。任意
+agent（Copilot CLI / Codex / Claude）都可以手动调，它本身不调 LLM——只渲染 prompt
+模板、校验 JSON、跑 image-2、改文件。
+
+#### 一次性准备
+
+```powershell
+pip install -r scripts\comic_factory\requirements.txt   # jsonschema, Pillow, httpx
+# 默认 provider 走 ~/.codex/skills/.system/imagegen/scripts/image_gen.py，需要：
+$env:OPENAI_API_KEY = "<your key>"
+# 如果你要用自己的 image-2 HTTP 接口（如 Azure OpenAI 部署）：
+Copy-Item scripts\comic_factory\providers.json.example scripts\comic_factory\providers.json
+# 然后编辑 providers.json 填 endpoint 和 api_key（已 gitignored）
+```
+
+#### 5 个子命令 / 3 道 gate
+
+```powershell
+# ---------- Gate 1: 主大纲 ----------
+python scripts\comicbook.py outline-prompt `
+    --topic "世界七大奇迹" `
+    --slug seven-wonders `
+    --books 7 --age 6-8 --page-count 22 `
+    --style "warm cinematic painterly children's-book illustration"
+# 把输出 prompt 喂给你正在用的 LLM agent，让它返回符合 series.schema.json 的 JSON。
+# 把那段 JSON 存为 series.json：
+
+Get-Content series.json | python scripts\comicbook.py series-init --slug seven-wonders --topic "世界七大奇迹"
+# ★ Gate 1：检查 scripts\comic_factory\state\seven-wonders\series.json，确认满意再继续
+
+# ---------- Gate 2: 单本书分镜 ----------
+python scripts\comicbook.py book-prompt --series seven-wonders --book lighthouse
+# 同样把 prompt 喂给 LLM，让它返回 storyboard JSON，然后：
+
+Get-Content storyboard.json | python scripts\comicbook.py book-init --series seven-wonders --book lighthouse
+# ★ Gate 2：检查 state\seven-wonders\lighthouse\storyboard.json，逐页 review prompt
+
+# ---------- Gate 3: 生成 + 本地预览 ----------
+python scripts\comicbook.py generate `
+    --series seven-wonders --book lighthouse `
+    --provider codex          # 或 --provider custom 走你自己接口
+# 跑完会写 site/assets/seven-wonders/lighthouse/{cover,page-NN}.{png,jpg}
+# 单页重做：--pages cover,page-03,page-07
+# 只重做封面：--cover-only
+# 顺便出 PDF：--pdf
+
+# ★ Gate 3：本地起 server 预览
+cd site; python -m http.server 5176
+# 打开 http://localhost:5176 看效果
+
+# ---------- 发布 ----------
+python scripts\comicbook.py publish --series seven-wonders --book lighthouse --dry-run
+# 看 app.js diff；满意了再正式跑（不带 --dry-run）：
+python scripts\comicbook.py publish --series seven-wonders --book lighthouse
+# 会自动 patch site\app.js 并调 scripts\sync-azure.ps1
+# 如果只想 patch 不部署：--no-deploy
+```
+
+#### 文件去向
+
+- `scripts/comic_factory/`：工厂 Python 包（schemas、prompts、providers、postprocess、appjs_patch）。
+- `scripts/comic_factory/state/<series>/`：主大纲 / 分镜 JSON（gitignored，本地可重跑）。
+- `scripts/comic_factory/providers.json`：自定义 image-2 endpoint + 密钥（gitignored）。
+- `site/assets/<series>/<book>/`：PNG 原图 + JPG 优化图（沿用现有规范）。
+- `site/assets/<series>/pdf/<book>.pdf`：可选 PDF。
+
+#### 注意
+
+- `publish` 只支持 **更新 / 新增已存在系列里的书**。如果是全新系列，请先在
+  `site/app.js` 手动加一段空的 series 骨架（含 `id`、`title`、`books: []`），并把
+  顶部 `pagePaths` 中的 `seven-wonders` 替换/改写成系列感知的形式，然后再用 CLI
+  插入书目。
+- 当前默认 image-2 走 codex CLI，需要 `OPENAI_API_KEY`。若没有，请用 `--provider
+  custom` 配合 `providers.json` 走你自己的 HTTP 接口。
+
 
 部署使用 Azure Storage static website，当前目标资源组为 `comic`。
 
