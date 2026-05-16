@@ -75,7 +75,7 @@ const LIBRARY = {
 };
 
 const STORAGE_KEY = 'comic-reader-state-v1';
-const TURN_DURATION = 920;
+const TURN_DURATION = 1500;
 const PRELOAD_AHEAD = 5;
 const PRELOAD_BEHIND = 1;
 
@@ -472,7 +472,10 @@ function createPageTurnLayer(src, className, withBack = false) {
     const shade = document.createElement('span');
     shade.className = 'page-turn-shade';
 
-    sheet.append(back, shade);
+    const curl = document.createElement('span');
+    curl.className = 'page-turn-curl';
+
+    sheet.append(back, shade, curl);
   }
 
   return { sheet, image };

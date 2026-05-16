@@ -537,28 +537,30 @@ h1 {
 
 .page-turn-under {
   z-index: 2;
-  animation: pageUnderReveal 920ms cubic-bezier(0.18, 0.66, 0.18, 1) both;
+  animation: pageUnderReveal 1500ms linear both;
 }
 
 .page-turn-over {
   z-index: 3;
   backface-visibility: hidden;
-  box-shadow: 0 20px 32px rgba(54, 42, 26, 0.24);
-  will-change: transform, filter;
+  contain: layout paint;
+  box-shadow: 0 18px 28px rgba(54, 42, 26, 0.18);
+  will-change: transform;
 }
 
 .page-turn-over.next {
   transform-origin: left center;
-  animation: pageTurnNext 920ms cubic-bezier(0.18, 0.66, 0.18, 1) both;
+  animation: pageTurnNext 1500ms linear both;
 }
 
 .page-turn-over.prev {
   transform-origin: right center;
-  animation: pageTurnPrev 920ms cubic-bezier(0.18, 0.66, 0.18, 1) both;
+  animation: pageTurnPrev 1500ms linear both;
 }
 
 .page-turn-back,
-.page-turn-shade {
+.page-turn-shade,
+.page-turn-curl {
   position: absolute;
   inset: 0;
   border-radius: inherit;
@@ -583,80 +585,188 @@ h1 {
 }
 
 .page-turn-over.next .page-turn-shade {
-  background: linear-gradient(90deg, rgba(38, 31, 21, 0.42), rgba(38, 31, 21, 0.04) 44%, rgba(255, 255, 255, 0.28));
-  animation: pageTurnShade 920ms cubic-bezier(0.18, 0.66, 0.18, 1) both;
+  background: linear-gradient(90deg, rgba(38, 31, 21, 0.34), rgba(38, 31, 21, 0.08) 34%, rgba(255, 255, 255, 0.24) 62%, rgba(255, 255, 255, 0));
+  animation: pageTurnShade 1500ms linear both;
 }
 
 .page-turn-over.prev .page-turn-shade {
-  background: linear-gradient(270deg, rgba(38, 31, 21, 0.42), rgba(38, 31, 21, 0.04) 44%, rgba(255, 255, 255, 0.28));
-  animation: pageTurnShade 920ms cubic-bezier(0.18, 0.66, 0.18, 1) both;
+  background: linear-gradient(270deg, rgba(38, 31, 21, 0.34), rgba(38, 31, 21, 0.08) 34%, rgba(255, 255, 255, 0.24) 62%, rgba(255, 255, 255, 0));
+  animation: pageTurnShade 1500ms linear both;
+}
+
+.page-turn-curl {
+  z-index: 3;
+  opacity: 0;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 250, 238, 0.66) 42%,
+    rgba(64, 48, 30, 0.18) 56%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: translateX(42%) skewX(-9deg);
+  will-change: transform, opacity;
+}
+
+.page-turn-over.next .page-turn-curl {
+  animation: pageCurlNext 1500ms linear both;
+}
+
+.page-turn-over.prev .page-turn-curl {
+  background: linear-gradient(
+    270deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 250, 238, 0.66) 42%,
+    rgba(64, 48, 30, 0.18) 56%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  animation: pageCurlPrev 1500ms linear both;
 }
 
 @keyframes pageTurnNext {
   0% {
     transform: rotateY(0deg) translateX(0) translateZ(2px);
-    filter: brightness(1);
   }
-  34% {
-    transform: rotateY(-42deg) translateX(-1%) translateZ(18px);
-    filter: brightness(0.98);
+  12.5% {
+    transform: rotateY(-22deg) translateX(-0.4%) translateZ(8px);
   }
-  68% {
-    transform: rotateY(-122deg) translateX(-3%) translateZ(12px);
-    filter: brightness(0.92);
+  25% {
+    transform: rotateY(-44deg) translateX(-0.9%) translateZ(16px);
+  }
+  37.5% {
+    transform: rotateY(-66deg) translateX(-1.5%) translateZ(22px);
+  }
+  50% {
+    transform: rotateY(-90deg) translateX(-2.1%) translateZ(24px);
+  }
+  62.5% {
+    transform: rotateY(-112deg) translateX(-2.8%) translateZ(20px);
+  }
+  75% {
+    transform: rotateY(-134deg) translateX(-3.4%) translateZ(14px);
+  }
+  87.5% {
+    transform: rotateY(-156deg) translateX(-3.8%) translateZ(7px);
   }
   100% {
     transform: rotateY(-178deg) translateX(-4%) translateZ(0);
-    filter: brightness(0.86);
   }
 }
 
 @keyframes pageTurnPrev {
   0% {
     transform: rotateY(0deg) translateX(0) translateZ(2px);
-    filter: brightness(1);
   }
-  34% {
-    transform: rotateY(42deg) translateX(1%) translateZ(18px);
-    filter: brightness(0.98);
+  12.5% {
+    transform: rotateY(22deg) translateX(0.4%) translateZ(8px);
   }
-  68% {
-    transform: rotateY(122deg) translateX(3%) translateZ(12px);
-    filter: brightness(0.92);
+  25% {
+    transform: rotateY(44deg) translateX(0.9%) translateZ(16px);
+  }
+  37.5% {
+    transform: rotateY(66deg) translateX(1.5%) translateZ(22px);
+  }
+  50% {
+    transform: rotateY(90deg) translateX(2.1%) translateZ(24px);
+  }
+  62.5% {
+    transform: rotateY(112deg) translateX(2.8%) translateZ(20px);
+  }
+  75% {
+    transform: rotateY(134deg) translateX(3.4%) translateZ(14px);
+  }
+  87.5% {
+    transform: rotateY(156deg) translateX(3.8%) translateZ(7px);
   }
   100% {
     transform: rotateY(178deg) translateX(4%) translateZ(0);
-    filter: brightness(0.86);
   }
 }
 
 @keyframes pageTurnShade {
-  0%,
+  0% {
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.16;
+  }
+  40% {
+    opacity: 0.28;
+  }
+  60% {
+    opacity: 0.34;
+  }
+  80% {
+    opacity: 0.2;
+  }
   100% {
     opacity: 0;
   }
-  28% {
-    opacity: 0.24;
+}
+
+@keyframes pageCurlNext {
+  0% {
+    opacity: 0;
+    transform: translateX(42%) skewX(-9deg);
   }
-  56% {
-    opacity: 0.46;
+  18% {
+    opacity: 0.28;
+    transform: translateX(24%) skewX(-8deg);
   }
-  78% {
-    opacity: 0.18;
+  36% {
+    opacity: 0.42;
+    transform: translateX(7%) skewX(-6deg);
+  }
+  54% {
+    opacity: 0.52;
+    transform: translateX(-8%) skewX(-3deg);
+  }
+  72% {
+    opacity: 0.38;
+    transform: translateX(-24%) skewX(2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-42%) skewX(5deg);
+  }
+}
+
+@keyframes pageCurlPrev {
+  0% {
+    opacity: 0;
+    transform: translateX(-42%) skewX(9deg);
+  }
+  18% {
+    opacity: 0.28;
+    transform: translateX(-24%) skewX(8deg);
+  }
+  36% {
+    opacity: 0.42;
+    transform: translateX(-7%) skewX(6deg);
+  }
+  54% {
+    opacity: 0.52;
+    transform: translateX(8%) skewX(3deg);
+  }
+  72% {
+    opacity: 0.38;
+    transform: translateX(24%) skewX(-2deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(42%) skewX(-5deg);
   }
 }
 
 @keyframes pageUnderReveal {
   0% {
-    filter: brightness(0.9) saturate(0.96);
-    transform: scale(0.997);
+    opacity: 0.9;
   }
-  54% {
-    filter: brightness(0.95) saturate(0.98);
+  50% {
+    opacity: 0.96;
   }
   100% {
-    filter: brightness(1) saturate(1);
-    transform: scale(1);
+    opacity: 1;
   }
 }
 
