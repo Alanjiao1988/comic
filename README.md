@@ -129,3 +129,15 @@ python scripts\comicbook.py publish --series seven-wonders --book lighthouse
 ```powershell
 .\scripts\sync-azure.ps1
 ```
+
+部署脚本会在上传前恢复 Azure Static Website 的关键配置：
+
+- `publicNetworkAccess = Enabled`
+- Static Website `indexDocument = index.html`
+- Static Website `404 document = 404.html`
+
+上传后会自动运行健康检查；如果根站点、入口文件、脚本或关键图片无法返回 `200`，脚本会失败。也可以单独运行：
+
+```powershell
+.\scripts\check-azure.ps1
+```
