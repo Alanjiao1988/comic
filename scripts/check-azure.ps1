@@ -60,6 +60,7 @@ $requiredBlobs = @(
   "assets/seven-wonders/pdf/mausoleum.pdf",
   "assets/seven-wonders/pdf/rhodes.pdf",
   "assets/seven-wonders/pdf/alexandria.pdf",
+  "assets/seven-wonders/pdf/new-journey.pdf",
   "assets/seven-wonders/sky-garden/page-16.jpg",
   "assets/seven-wonders/sky-garden/page-17.jpg",
   "assets/seven-wonders/olympia/cover.jpg",
@@ -76,7 +77,9 @@ $requiredBlobs = @(
   "assets/seven-wonders/rhodes/page-24.jpg",
   "assets/seven-wonders/alexandria/cover.jpg",
   "assets/seven-wonders/alexandria/page-22.jpg",
-  "assets/seven-wonders/alexandria/page-24.jpg"
+  "assets/seven-wonders/alexandria/page-24.jpg",
+  "assets/seven-wonders/new-journey/cover.jpg",
+  "assets/seven-wonders/new-journey/page-16.jpg"
 )
 
 foreach ($blobName in $requiredBlobs) {
@@ -99,14 +102,15 @@ $httpChecks = @(
   @{ Url = $baseUrl; Contains = "<!doctype html>" },
   @{ Url = "$baseUrl/"; Contains = "<!doctype html>" },
   @{ Url = "$baseUrl/index.html"; Contains = "<!doctype html>" },
-  @{ Url = "$baseUrl/app.js"; Contains = "黑夜里的方向之匙" },
-  @{ Url = "$baseUrl/sw.js"; Contains = "comic-reader-20260517-rhodes-alexandria-v1" },
+  @{ Url = "$baseUrl/app.js"; Contains = "星空指引新的旅程" },
+  @{ Url = "$baseUrl/sw.js"; Contains = "comic-reader-20260517-new-journey-v1" },
   @{ Url = "$baseUrl/assets/seven-wonders/pdf/sky-garden.pdf"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/pdf/olympia.pdf"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/pdf/artemis-temple.pdf"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/pdf/mausoleum.pdf"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/pdf/rhodes.pdf"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/pdf/alexandria.pdf"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/pdf/new-journey.pdf"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/sky-garden/page-16.jpg"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/sky-garden/page-17.jpg"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/olympia/cover.jpg"; Contains = $null },
@@ -123,7 +127,9 @@ $httpChecks = @(
   @{ Url = "$baseUrl/assets/seven-wonders/rhodes/page-24.jpg"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/alexandria/cover.jpg"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/alexandria/page-22.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/alexandria/page-24.jpg"; Contains = $null }
+  @{ Url = "$baseUrl/assets/seven-wonders/alexandria/page-24.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/new-journey/cover.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/new-journey/page-16.jpg"; Contains = $null }
 )
 
 foreach ($check in $httpChecks) {

@@ -1,6 +1,8 @@
 'use strict';
 
 const pad = (value) => String(value).padStart(2, '0');
+const ROMAN_NUMERALS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const toRoman = (value) => ROMAN_NUMERALS[value] || String(value);
 const IMAGE_EXTENSION = 'jpg';
 const pagePaths = (folder, count) =>
   Array.from({ length: count }, (_, index) => `./assets/seven-wonders/${folder}/page-${pad(index + 1)}.${IMAGE_EXTENSION}`);
@@ -12,7 +14,7 @@ const LIBRARY = {
     {
       id: 'seven-wonders',
       title: '世界七大奇迹',
-      subtitle: '从启航到金字塔、空中花园、奥林匹亚、阿尔忒弥斯神庙、摩索拉斯陵墓、罗德岛巨像与亚历山大港灯塔，慢慢收集每一次探险。',
+      subtitle: '从启航到金字塔、空中花园、奥林匹亚、阿尔忒弥斯神庙、摩索拉斯陵墓、罗德岛巨像、亚历山大港灯塔与新的旅程，慢慢收集每一次探险。',
       label: 'Seven Wonders',
       books: [
         {
@@ -87,6 +89,15 @@ const LIBRARY = {
           pdf: './assets/seven-wonders/pdf/alexandria.pdf',
           pages: pagesWithCover('./assets/seven-wonders/alexandria/cover.jpg', 'alexandria', 24),
         },
+        {
+          id: 'new-journey',
+          title: '星空指引新的旅程',
+          sequence: '第九章',
+          summary: '七把钥匙之后，星空地图指向新的旅程。',
+          cover: './assets/seven-wonders/new-journey/cover.jpg',
+          pdf: './assets/seven-wonders/pdf/new-journey.pdf',
+          pages: pagesWithCover('./assets/seven-wonders/new-journey/cover.jpg', 'new-journey', 16),
+        },
       ],
     },
   ],
@@ -102,6 +113,7 @@ const preloadCache = new Map();
 const warmedBooks = new Set();
 let serviceWorkerRegistration = null;
 let renderedThumbnailBookKey = '';
+const collapsedSeriesIds = new Set();
 const state = {
   activeSeriesId: 'seven-wonders',
   activeBookId: 'voyage',
@@ -135,7 +147,7 @@ function saveState() {
     JSON.stringify({
       activeSeriesId: state.activeSeriesId,
       activeBookId: state.activeBookId,
-      pageIndex: state.pageIndex,
+      pageIndex: 0,
       view: state.view,
     }),
   );
@@ -150,7 +162,7 @@ function restoreState() {
     if (series && book) {
       state.activeSeriesId = series.id;
       state.activeBookId = book.id;
-      state.pageIndex = clampPage(Number(saved.pageIndex) || 0, book);
+      state.pageIndex = 0;
       state.view = saved.view === 'reader' ? 'reader' : 'shelf';
     }
   } catch {
@@ -161,13 +173,13 @@ function restoreState() {
 function applyHashRoute() {
   const hash = decodeURIComponent(location.hash.replace(/^#/, ''));
   if (!hash || hash === 'library') return;
-  const [seriesId, bookId, page] = hash.split('/');
+  const [seriesId, bookId] = hash.split('/');
   const series = LIBRARY.series.find((item) => item.id === seriesId);
   const book = series?.books.find((item) => item.id === bookId);
   if (!series || !book) return;
   state.activeSeriesId = series.id;
   state.activeBookId = book.id;
-  state.pageIndex = clampPage((Number(page) || 1) - 1, book);
+  state.pageIndex = 0;
   state.view = 'reader';
 }
 
@@ -176,7 +188,7 @@ function updateHash() {
     history.replaceState(null, '', '#library');
     return;
   }
-  const hash = `#${state.activeSeriesId}/${state.activeBookId}/${state.pageIndex + 1}`;
+  const hash = `#${state.activeSeriesId}/${state.activeBookId}`;
   history.replaceState(null, '', hash);
 }
 
@@ -296,17 +308,26 @@ function setSidebar(open) {
 function renderSidebar() {
   const series = currentSeries();
   els.seriesTabs.innerHTML = LIBRARY.series
-    .map(
-      (item) => `
-        <button class="series-tab ${item.id === state.activeSeriesId ? 'is-active' : ''}" type="button" data-series="${item.id}" role="tab" aria-selected="${item.id === state.activeSeriesId}">
-          <span>${item.title}</span>
+    .map((item, index) => {
+      const isActive = item.id === state.activeSeriesId;
+      const isCollapsed = collapsedSeriesIds.has(item.id);
+      return `
+        <button class="series-tab ${isActive ? 'is-active' : ''}" type="button" data-series-toggle="${item.id}" role="tab" aria-selected="${isActive}" aria-expanded="${!isCollapsed}">
+          <span class="series-title">
+            <span class="series-chevron" aria-hidden="true">${isCollapsed ? '›' : '⌄'}</span>
+            <span>${toRoman(index + 1)}. ${item.title}</span>
+          </span>
           <small>${item.books.length} 本</small>
         </button>
-      `,
-    )
+      `;
+    })
     .join('');
 
-  els.bookList.innerHTML = series.books
+  const isCollapsed = collapsedSeriesIds.has(series.id);
+  els.bookList.hidden = isCollapsed;
+  els.bookList.innerHTML = isCollapsed
+    ? ''
+    : series.books
     .map(
       (book) => `
         <button class="book-nav-item ${book.id === state.activeBookId ? 'is-active' : ''}" type="button" data-book="${book.id}">
@@ -470,7 +491,23 @@ function switchSeries(seriesId) {
   state.activeBookId = series.books[0].id;
   state.pageIndex = 0;
   state.view = 'shelf';
+  collapsedSeriesIds.delete(series.id);
   render();
+}
+
+function toggleSeries(seriesId) {
+  const series = LIBRARY.series.find((item) => item.id === seriesId);
+  if (!series) return;
+  if (state.activeSeriesId !== series.id) {
+    switchSeries(series.id);
+    return;
+  }
+  if (collapsedSeriesIds.has(series.id)) {
+    collapsedSeriesIds.delete(series.id);
+  } else {
+    collapsedSeriesIds.add(series.id);
+  }
+  renderSidebar();
 }
 
 function createPageTurnLayer(src, className, withBack = false) {
@@ -589,8 +626,8 @@ function bindEvents() {
   els.pageSlider.addEventListener('input', (event) => jumpToPage(Number(event.target.value) - 1));
 
   els.seriesTabs.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-series]');
-    if (button) switchSeries(button.dataset.series);
+    const button = event.target.closest('[data-series-toggle]');
+    if (button) toggleSeries(button.dataset.seriesToggle);
   });
 
   els.bookList.addEventListener('click', (event) => {
