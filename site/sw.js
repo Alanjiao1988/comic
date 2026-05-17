@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'comic-reader-20260516-page-turn-v3';
+const CACHE_NAME = 'comic-reader-20260517-books-pdf-v1';
 const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

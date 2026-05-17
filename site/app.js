@@ -39,7 +39,7 @@ const LIBRARY = {
           sequence: '第三章',
           summary: '腓尼基商人与水之匙，把孩子带进巴比伦空中花园的秘密。',
           cover: './assets/seven-wonders/sky-garden/cover.jpg',
-          pdf: null,
+          pdf: './assets/seven-wonders/pdf/sky-garden.pdf',
           pages: pagesWithCover('./assets/seven-wonders/sky-garden/cover.jpg', 'sky-garden', 24),
         },
         {
@@ -57,7 +57,7 @@ const LIBRARY = {
           sequence: '第五章',
           summary: '奇迹不只来自美丽，也来自支撑。',
           cover: './assets/seven-wonders/artemis-temple/cover.jpg',
-          pdf: null,
+          pdf: './assets/seven-wonders/pdf/artemis-temple.pdf',
           pages: pagesWithCover('./assets/seven-wonders/artemis-temple/cover.jpg', 'artemis-temple', 24),
         },
         {
@@ -66,7 +66,7 @@ const LIBRARY = {
           sequence: '第六章',
           summary: '摩索拉斯陵墓与记忆之匙，把想念变成可以被看见的形状。',
           cover: './assets/seven-wonders/mausoleum/cover.jpg',
-          pdf: null,
+          pdf: './assets/seven-wonders/pdf/mausoleum.pdf',
           pages: pagesWithCover('./assets/seven-wonders/mausoleum/cover.jpg', 'mausoleum', 24),
         },
       ],

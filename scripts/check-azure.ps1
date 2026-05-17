@@ -54,6 +54,9 @@ $requiredBlobs = @(
   "app.js",
   "styles.css",
   "sw.js",
+  "assets/seven-wonders/pdf/sky-garden.pdf",
+  "assets/seven-wonders/pdf/artemis-temple.pdf",
+  "assets/seven-wonders/pdf/mausoleum.pdf",
   "assets/seven-wonders/mausoleum/page-16.jpg"
 )
 
@@ -78,7 +81,10 @@ $httpChecks = @(
   @{ Url = "$baseUrl/"; Contains = "<!doctype html>" },
   @{ Url = "$baseUrl/index.html"; Contains = "<!doctype html>" },
   @{ Url = "$baseUrl/app.js"; Contains = "让记忆站起来的陵墓" },
-  @{ Url = "$baseUrl/sw.js"; Contains = "comic-reader-20260516-page-turn-v3" },
+  @{ Url = "$baseUrl/sw.js"; Contains = "comic-reader-20260517-books-pdf-v1" },
+  @{ Url = "$baseUrl/assets/seven-wonders/pdf/sky-garden.pdf"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/pdf/artemis-temple.pdf"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/pdf/mausoleum.pdf"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/mausoleum/page-16.jpg"; Contains = $null }
 )
 
