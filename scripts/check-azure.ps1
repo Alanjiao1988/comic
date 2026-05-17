@@ -55,8 +55,14 @@ $requiredBlobs = @(
   "styles.css",
   "sw.js",
   "assets/seven-wonders/pdf/sky-garden.pdf",
+  "assets/seven-wonders/pdf/olympia.pdf",
   "assets/seven-wonders/pdf/artemis-temple.pdf",
   "assets/seven-wonders/pdf/mausoleum.pdf",
+  "assets/seven-wonders/sky-garden/page-16.jpg",
+  "assets/seven-wonders/sky-garden/page-17.jpg",
+  "assets/seven-wonders/olympia/cover.jpg",
+  "assets/seven-wonders/olympia/page-12.jpg",
+  "assets/seven-wonders/olympia/page-14.jpg",
   "assets/seven-wonders/mausoleum/page-16.jpg"
 )
 
@@ -81,10 +87,16 @@ $httpChecks = @(
   @{ Url = "$baseUrl/"; Contains = "<!doctype html>" },
   @{ Url = "$baseUrl/index.html"; Contains = "<!doctype html>" },
   @{ Url = "$baseUrl/app.js"; Contains = "让记忆站起来的陵墓" },
-  @{ Url = "$baseUrl/sw.js"; Contains = "comic-reader-20260517-books-pdf-v1" },
+  @{ Url = "$baseUrl/sw.js"; Contains = "comic-reader-20260517-sky-olympia-refresh-v1" },
   @{ Url = "$baseUrl/assets/seven-wonders/pdf/sky-garden.pdf"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/pdf/olympia.pdf"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/pdf/artemis-temple.pdf"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/pdf/mausoleum.pdf"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/sky-garden/page-16.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/sky-garden/page-17.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/olympia/cover.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/olympia/page-12.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/olympia/page-14.jpg"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/mausoleum/page-16.jpg"; Contains = $null }
 )
 

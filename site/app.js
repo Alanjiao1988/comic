@@ -7,7 +7,7 @@ const pagePaths = (folder, count) =>
 const pagesWithCover = (cover, folder, count) => [cover, ...pagePaths(folder, count)];
 
 const LIBRARY = {
-  updatedAt: '2026-05-16',
+  updatedAt: '2026-05-17',
   series: [
     {
       id: 'seven-wonders',
