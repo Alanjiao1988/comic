@@ -12,7 +12,7 @@ const LIBRARY = {
     {
       id: 'seven-wonders',
       title: '世界七大奇迹',
-      subtitle: '从启航到金字塔、空中花园、奥林匹亚、阿尔忒弥斯神庙与摩索拉斯陵墓，慢慢收集每一次探险。',
+      subtitle: '从启航到金字塔、空中花园、奥林匹亚、阿尔忒弥斯神庙、摩索拉斯陵墓、罗德岛巨像与亚历山大港灯塔，慢慢收集每一次探险。',
       label: 'Seven Wonders',
       books: [
         {
@@ -68,6 +68,24 @@ const LIBRARY = {
           cover: './assets/seven-wonders/mausoleum/cover.jpg',
           pdf: './assets/seven-wonders/pdf/mausoleum.pdf',
           pages: pagesWithCover('./assets/seven-wonders/mausoleum/cover.jpg', 'mausoleum', 24),
+        },
+        {
+          id: 'rhodes',
+          title: '铜巨人与自由之匙',
+          sequence: '第七章',
+          summary: '罗德岛巨像与自由之匙，让孩子看见海风、工程与守护的力量。',
+          cover: './assets/seven-wonders/rhodes/cover.jpg',
+          pdf: './assets/seven-wonders/pdf/rhodes.pdf',
+          pages: pagesWithCover('./assets/seven-wonders/rhodes/cover.jpg', 'rhodes', 24),
+        },
+        {
+          id: 'alexandria',
+          title: '黑夜里的方向之匙',
+          sequence: '第八章',
+          summary: '亚历山大港灯塔与方向之匙，在黑夜和海风里点亮回家的路。',
+          cover: './assets/seven-wonders/alexandria/cover.jpg',
+          pdf: './assets/seven-wonders/pdf/alexandria.pdf',
+          pages: pagesWithCover('./assets/seven-wonders/alexandria/cover.jpg', 'alexandria', 24),
         },
       ],
     },

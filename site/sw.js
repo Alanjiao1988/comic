@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'comic-reader-20260517-sky-olympia-refresh-v1';
+const CACHE_NAME = 'comic-reader-20260517-rhodes-alexandria-v1';
 const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

@@ -58,12 +58,25 @@ $requiredBlobs = @(
   "assets/seven-wonders/pdf/olympia.pdf",
   "assets/seven-wonders/pdf/artemis-temple.pdf",
   "assets/seven-wonders/pdf/mausoleum.pdf",
+  "assets/seven-wonders/pdf/rhodes.pdf",
+  "assets/seven-wonders/pdf/alexandria.pdf",
   "assets/seven-wonders/sky-garden/page-16.jpg",
   "assets/seven-wonders/sky-garden/page-17.jpg",
   "assets/seven-wonders/olympia/cover.jpg",
   "assets/seven-wonders/olympia/page-12.jpg",
   "assets/seven-wonders/olympia/page-14.jpg",
-  "assets/seven-wonders/mausoleum/page-16.jpg"
+  "assets/seven-wonders/artemis-temple/page-02.jpg",
+  "assets/seven-wonders/artemis-temple/page-06.jpg",
+  "assets/seven-wonders/artemis-temple/page-12.jpg",
+  "assets/seven-wonders/artemis-temple/page-15.jpg",
+  "assets/seven-wonders/artemis-temple/page-16.jpg",
+  "assets/seven-wonders/mausoleum/page-16.jpg",
+  "assets/seven-wonders/rhodes/cover.jpg",
+  "assets/seven-wonders/rhodes/page-17.jpg",
+  "assets/seven-wonders/rhodes/page-24.jpg",
+  "assets/seven-wonders/alexandria/cover.jpg",
+  "assets/seven-wonders/alexandria/page-22.jpg",
+  "assets/seven-wonders/alexandria/page-24.jpg"
 )
 
 foreach ($blobName in $requiredBlobs) {
@@ -86,23 +99,37 @@ $httpChecks = @(
   @{ Url = $baseUrl; Contains = "<!doctype html>" },
   @{ Url = "$baseUrl/"; Contains = "<!doctype html>" },
   @{ Url = "$baseUrl/index.html"; Contains = "<!doctype html>" },
-  @{ Url = "$baseUrl/app.js"; Contains = "让记忆站起来的陵墓" },
-  @{ Url = "$baseUrl/sw.js"; Contains = "comic-reader-20260517-sky-olympia-refresh-v1" },
+  @{ Url = "$baseUrl/app.js"; Contains = "黑夜里的方向之匙" },
+  @{ Url = "$baseUrl/sw.js"; Contains = "comic-reader-20260517-rhodes-alexandria-v1" },
   @{ Url = "$baseUrl/assets/seven-wonders/pdf/sky-garden.pdf"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/pdf/olympia.pdf"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/pdf/artemis-temple.pdf"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/pdf/mausoleum.pdf"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/pdf/rhodes.pdf"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/pdf/alexandria.pdf"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/sky-garden/page-16.jpg"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/sky-garden/page-17.jpg"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/olympia/cover.jpg"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/olympia/page-12.jpg"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/olympia/page-14.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/mausoleum/page-16.jpg"; Contains = $null }
+  @{ Url = "$baseUrl/assets/seven-wonders/artemis-temple/page-02.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/artemis-temple/page-06.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/artemis-temple/page-12.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/artemis-temple/page-15.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/artemis-temple/page-16.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/mausoleum/page-16.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/rhodes/cover.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/rhodes/page-17.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/rhodes/page-24.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/alexandria/cover.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/alexandria/page-22.jpg"; Contains = $null },
+  @{ Url = "$baseUrl/assets/seven-wonders/alexandria/page-24.jpg"; Contains = $null }
 )
 
 foreach ($check in $httpChecks) {
   $probeUrl = "$($check.Url)?health=$stamp"
-  $response = Invoke-WebRequest -Uri $probeUrl -UseBasicParsing -TimeoutSec 30
+  $method = if ($check.Contains) { "Get" } else { "Head" }
+  $response = Invoke-WebRequest -Uri $probeUrl -UseBasicParsing -Method $method -TimeoutSec 30
   Assert-Ok ([int]$response.StatusCode -eq 200) "HTTP check failed: $($check.Url) returned $($response.StatusCode)."
   if ($check.Contains) {
     Assert-Ok ($response.Content.Contains($check.Contains)) "HTTP content check failed: $($check.Url) did not contain expected marker."
