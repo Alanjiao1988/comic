@@ -49,7 +49,7 @@ def _render_book_lines(
         f"{_BOOK_PROP_INDENT}summary: {_js_string(summary)},",
         f"{_BOOK_PROP_INDENT}cover: {_js_string(cover_path)},",
         f"{_BOOK_PROP_INDENT}pdf: {pdf_expr},",
-        f"{_BOOK_PROP_INDENT}pages: pagesWithCover({_js_string(cover_path)}, {_js_string(book_id)}, {page_count}),",
+        f"{_BOOK_PROP_INDENT}pages: pagesWithCover({_js_string(cover_path)}, {_js_string(book_id)}, {page_count}, {_js_string(series_slug)}),",
         f"{_BOOK_INDENT}}},",
     ]
 

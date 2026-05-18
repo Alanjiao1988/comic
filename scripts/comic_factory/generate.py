@@ -1,4 +1,8 @@
-"""generate subcommand: storyboard.json -> image-2 -> PNG -> JPG (+ optional PDF)."""
+"""generate subcommand: storyboard.json -> image-2 -> PNG -> JPG (+ optional PDF).
+
+Outputs go to ``drafts/<series>/<book>/`` (review-only). Approved books are
+later promoted to ``site/assets/<series>/<book>/`` by ``publish --approved``.
+"""
 
 from __future__ import annotations
 
@@ -11,6 +15,8 @@ from .core import (
     asset_book_dir,
     asset_pdf_dir,
     die,
+    draft_book_dir,
+    draft_pdf_dir,
     info,
     read_json,
     state_storyboard_file,
@@ -61,9 +67,9 @@ def cmd_generate(args: argparse.Namespace) -> int:
     if not jobs:
         die("no jobs selected")
 
-    out_dir = asset_book_dir(args.series, args.book)
+    out_dir = draft_book_dir(args.series, args.book)
     out_dir.mkdir(parents=True, exist_ok=True)
-    info(f"output dir: {out_dir}")
+    info(f"output dir: {out_dir}  (DRAFT — not on website until `publish --approved`)")
     info(f"provider:   {args.provider}")
     info(f"jobs:       {len(jobs)} ({', '.join(j.logical_name for j in jobs)})")
 
@@ -91,12 +97,14 @@ def cmd_generate(args: argparse.Namespace) -> int:
         info("converting PNG -> JPG")
         jpgs = convert_dir(out_dir, quality=args.jpg_quality)
         if args.pdf:
-            pdf_out = asset_pdf_dir(args.series) / f"{args.book}.pdf"
+            pdf_out = draft_pdf_dir(args.series) / f"{args.book}.pdf"
             assemble_pdf(jpgs, pdf_out)
 
     info("Gate 3 reached. Preview locally before publish:")
-    info("  cd projects/comic-reader/site && python -m http.server 5176")
-    info(f"  then check /assets/{args.series}/{args.book}/")
+    info("  cd projects/comic-reader && python -m http.server 5176 -d drafts")
+    info(f"  then browse /{args.series}/{args.book}/")
+    info("When (and only when) the user has explicitly approved, run:")
+    info(f"  python scripts/comicbook.py publish --series {args.series} --book {args.book} --approved")
     return 0 if not failed else 2
 
 
@@ -109,9 +117,13 @@ def register(subparsers: "argparse._SubParsersAction[argparse.ArgumentParser]") 
     p.add_argument("--book", required=True)
     p.add_argument(
         "--provider",
-        choices=["codex", "custom"],
+        choices=["codex", "codex-exec", "custom"],
         default="codex",
-        help="Image generator. codex shells out to image_gen.py; custom POSTs your endpoint.",
+        help=(
+            "Image generator. 'codex' shells out to image_gen.py (needs OPENAI_API_KEY). "
+            "'codex-exec' drives the built-in image_gen tool via `codex exec` "
+            "(reuses ChatGPT login, ~5-10 min/image). 'custom' POSTs your endpoint."
+        ),
     )
     p.add_argument("--concurrency", type=int, default=5)
     p.add_argument(

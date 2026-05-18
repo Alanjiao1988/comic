@@ -1,0 +1,100 @@
+{
+  "slug": "ancient-egypt",
+  "topic": "古文明传送门：古埃及篇——尼罗河谷的智慧之旅",
+  "title": "古文明传送门 · 古埃及篇",
+  "subtitle": "西蒙、米拉、托比和诺诺穿越传送门来到尼罗河谷，跟随智慧之神托特，一卷一卷破解这片土地上的古老智慧。",
+  "label": "Ancient Egypt",
+  "target_age": "6-8",
+  "art_style": "warm cinematic painterly children's-book illustration, four-panel 2x2 comic page layout with thick warm brown panel borders, hand-painted speech bubbles holding simplified Chinese dialog, a small wooden plaque labelled '第N组：<chapter title>' with a tiny anchor icon in the very top-left panel, soft volumetric golden-hour lighting, clean confident line work, subtle hieroglyph and lotus motifs decorating the frame edges, sandstone / lapis-lazuli blue / papyrus cream / nile-green / antique gold palette",
+  "negative_style": "no logos, no copyrighted characters, no scary faces, no violence, no real religious worship imagery, no Latin or English text in the panels, no modern objects",
+  "character_bible": [
+    {
+      "name": "西蒙 / Simon",
+      "description": "好奇的少年学者，约 8 岁，棕色蓬松卷发，棕色眼睛，米白色短袖外搭褐色背心和棕色单肩包，蓝绿色围巾，棕色短裤，皮凉鞋，常常拿着一支铅笔和一本小本子",
+      "anchor": "simon-scholar-blue-scarf"
+    },
+    {
+      "name": "米拉 / Mira",
+      "description": "勇敢的向导女孩，约 8 岁，黑色长辫子配金耳环，米白色编织连衣裙系深棕色腰带，橘色丝巾，棕色凉鞋，腰上挂着一个小皮包，手里展开一张地图",
+      "anchor": "mira-guide-orange-scarf"
+    },
+    {
+      "name": "托比 / Toby",
+      "description": "好奇的小发明家，约 7 岁，深棕色蓬卷发，米白色短袖配橄榄绿吊带短裤，绿色围巾，腰带上挂工具皮套和小绳索，棕色凉鞋，手里常拿着一只黄铜小齿轮或小指南针",
+      "anchor": "toby-inventor-olive-suspenders"
+    },
+    {
+      "name": "诺诺 / Nono",
+      "description": "聪明的棕色泰迪小狗，毛色巧克力色蓬松卷毛，脖子上挂铜色铃铛吊坠，灵敏又机智",
+      "anchor": "nono-brown-poodle-bell"
+    },
+    {
+      "name": "托特 / Thoth (古埃及文明使者)",
+      "description": "古埃及智慧之神托特的少年化亲切形象，约 12 岁外貌：身穿白色亚麻长袍配宽金项圈，腰带挂书吏板与芦苇笔，肩披一条带蓝色珠串的披帛，头戴一顶造型化的朱鹭头饰（用木雕风格的朱鹭面具盘在头顶，露出深色短发和友善的脸，不是真鸟头），眼线如古埃及壁画，态度温和、爱讲谜题，会发出柔和金色光芒",
+      "anchor": "thoth-young-ibis-scribe"
+    },
+    {
+      "name": "阿曼 / Aman (尼罗河老农)",
+      "description": "尼罗河边的老农夫，60 多岁，褐色皮肤，灰白短胡子，戴一条朴素的褐色头巾，身穿粗麻短袍系草绳腰带，腰上挂一只葫芦水壶，常常一脸忧愁但心地善良。第一卷的关键 NPC。",
+      "anchor": "aman-old-farmer"
+    }
+  ],
+  "books": [
+    {
+      "id": "nile-flood",
+      "title": "尼罗河的涨落",
+      "sequence": "第一卷",
+      "summary": "孩子们和托特一起在尼罗河边住下，用观察、刻度和星空找出洪水到来的规律。",
+      "page_count": 22,
+      "plot_synopsis": "传送门把四个旅人送到了金色的尼罗河谷。智慧之神托特化身少年使者出现，把他们带到河边小村。村民们正为今年的洪水迟迟不来而焦急——错过时间就误了播种。托特把这道难题交给孩子：'尼罗河每年都来，但每年来得不一样。你们能找到它的规律吗？' 西蒙一行人沿河扎营观察，记录水位、留意候鸟与日落颜色，最终在托特的提示下抬头看星空——发现天狼星偕日升那一刻，正是泛滥要来的信号。他们通知村民提前准备，洪水准时来到，村庄丰收。托特把'智慧之钥'的第一片交给孩子，并暗示下一站——回水之后，村民要为新出现的田界争吵了。"
+    },
+    {
+      "id": "land-survey",
+      "title": "村口的土地纠纷",
+      "sequence": "第二卷",
+      "summary": "洪水退去后田界全消失，两户村民争得面红耳赤——拉绳法和 3-4-5 直角救场。",
+      "page_count": 22,
+      "plot_synopsis": "洪水退去，村口两户邻居为新露出的湿润沃土吵翻了天——田界石都被冲走了，谁也不肯让。托特把孩子们带到现场，教他们如何用一条 12 节绳子拉出 3-4-5 的直角三角形，怎样用直角找出长方形地块的四个角，怎样把同一块地分成相等的两半。孩子们和'拉绳师'一起重画整村田界，化解纠纷。最后托特让他们用同样的方法算出整块谷地的面积，并指着远方金字塔：'下一站，去看看古埃及人把这种几何用到了多大的尺度。'"
+    },
+    {
+      "id": "pyramid-shadow",
+      "title": "金字塔到底有多高",
+      "sequence": "第三卷",
+      "summary": "孩子们站在金字塔脚下抬头看不到顶——用一根木棍和它的影子量出了真高度。",
+      "page_count": 22,
+      "plot_synopsis": "孩子们终于走到了吉萨金字塔脚下，仰头看不到顶。托比想爬上去量，差点被守卫拦下。托特用一根木棍在沙地上插下，让孩子们观察影子。当木棍的影长正好等于它自己的高度时，金字塔的影长也正好等于它的高度。孩子们用一条 100 节的长绳量出金字塔的影长，再加上半边底座的距离，算出真高度。托特顺势讲了相似三角形的更多用法：测河宽、测山高、测船到岸的距离。结尾托特带他们走进金字塔下的密室——里面写满了象形文字。'下一站：你们得先学会读它们。'"
+    },
+    {
+      "id": "hieroglyphs",
+      "title": "象形文字密码",
+      "sequence": "第四卷",
+      "summary": "为了读懂密室里的指引，孩子们进抄写学校学会象形文字和古埃及数字。",
+      "page_count": 22,
+      "plot_synopsis": "密室门上的象形文字写着开启下一道门的咒语，孩子们一个字都不认识。托特把他们送进神庙旁的抄写学校：芦苇笔、莎草纸、墨色调配，从单字符号开始。米拉学画莲花数字（1、10、100、1000、10000），西蒙学读人物名字的椭圆形王名圈，托比学算 ∩∩∩ ||| 和 ∩ |||| 的和，诺诺把墨水撞翻了又被原谅。学了几天，他们回到密室，正确读出咒语，门缓缓打开——一条通往星空观测台的长廊出现了。"
+    },
+    {
+      "id": "sky-calendar",
+      "title": "星空就是日历",
+      "sequence": "第五卷",
+      "summary": "孩子们爬上神庙顶端的观测台，跟着托特把星空读成一本一年 365 天的日历。",
+      "page_count": 22,
+      "plot_synopsis": "长廊尽头是一座神庙屋顶的星空观测台。托特让孩子们每晚记录天狼星的位置，慢慢拼出 365 天的年份——三季：泛滥、播种、收获；每季 4 月，每月 30 天，加 5 天'神圣之日'。还讲了 36 颗'十日星'怎么把夜晚分成时刻、北极星怎么帮神庙朝向。米拉用观测台的圆盘画出第一份'孩子版埃及历'。结尾托特指向远方的法老陵墓：'最后一道考验，在那里。'"
+    },
+    {
+      "id": "tomb-secrets",
+      "title": "法老陵墓的秘密",
+      "sequence": "第六卷",
+      "summary": "在法老陵墓里破解对称机关，学会用几何与对称守护珍贵的记忆。",
+      "page_count": 22,
+      "plot_synopsis": "孩子们进入法老陵墓——地砖刻满对称的莲花与三角形图案，托特警告：'踩错就触发机关。' 他们用前几卷学过的对称轴、几何、象形文字数字一路过关，途中还遇到一只想偷蜜枣的小狒狒成为新朋友。在陵墓深处他们看到工匠如何用石灰和亚麻布保存木乃伊、如何对齐通往北极星的小窗、如何用滑车搬动石棺。最后宝箱里没有金子，而是一卷被金粉装订的莎草纸——'智慧之钥'的最后一片。"
+    },
+    {
+      "id": "portal-next",
+      "title": "走向下一站文明",
+      "sequence": "第七卷",
+      "summary": "托特拼齐智慧之钥，方尖碑点亮新的传送门，把孩子们送向下一个文明。",
+      "page_count": 16,
+      "plot_synopsis": "回到尼罗河边，托特把孩子们一卷卷收集的'智慧之钥'碎片拼成一把完整的金色钥匙。它打开了方尖碑底的一道暗门，里面是一座新的传送门——发出柔和的青金色光。托特郑重把钥匙交给西蒙，并复盘一路所学：观察、丈量、影测、文字、星空、对称。四个孩子和诺诺与托特道别，跨进传送门——光一闪，画面切换到一片新的星空地图，远方浮现下一段文明的轮廓，等待他们解锁。"
+    }
+  ]
+}

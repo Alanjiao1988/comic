@@ -4,12 +4,12 @@ const pad = (value) => String(value).padStart(2, '0');
 const ROMAN_NUMERALS = ['', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
 const toRoman = (value) => ROMAN_NUMERALS[value] || String(value);
 const IMAGE_EXTENSION = 'jpg';
-const pagePaths = (folder, count) =>
-  Array.from({ length: count }, (_, index) => `./assets/seven-wonders/${folder}/page-${pad(index + 1)}.${IMAGE_EXTENSION}`);
-const pagesWithCover = (cover, folder, count) => [cover, ...pagePaths(folder, count)];
+const pagePaths = (folder, count, series = 'seven-wonders') =>
+  Array.from({ length: count }, (_, index) => `./assets/${series}/${folder}/page-${pad(index + 1)}.${IMAGE_EXTENSION}`);
+const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-05-17',
+  updatedAt: '2026-05-18',
   series: [
     {
       id: 'seven-wonders',
@@ -98,6 +98,14 @@ const LIBRARY = {
           pdf: './assets/seven-wonders/pdf/new-journey.pdf',
           pages: pagesWithCover('./assets/seven-wonders/new-journey/cover.jpg', 'new-journey', 16),
         },
+      ],
+    },
+    {
+      id: 'ancient-egypt',
+      title: '古文明传送门 · 古埃及篇',
+      subtitle: '西蒙、米拉、托比和诺诺穿越传送门来到尼罗河谷，跟随智慧之神托特，一卷一卷破解这片土地上的古老智慧。',
+      label: 'Ancient Egypt',
+      books: [
       ],
     },
   ],

@@ -77,6 +77,10 @@ def get_provider(name: str):
         from .providers import codex as mod
 
         return mod
+    if name == "codex-exec":
+        from .providers import codex_exec as mod
+
+        return mod
     if name == "custom":
         from .providers import custom as mod
 

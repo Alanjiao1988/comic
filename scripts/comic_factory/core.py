@@ -73,6 +73,34 @@ def asset_pdf_dir(slug: str) -> Path:
     return ASSETS_DIR / slug / "pdf"
 
 
+# --- Drafts (review-only, never auto-deployed to Azure) -------------------
+# Drafts live at repo root in `drafts/` so they show up nicely on GitHub for
+# human review. After explicit human approval (`publish --approved`), their
+# contents get *moved* to `site/assets/<series>/<book>/` and then synced.
+
+DRAFTS_DIR = REPO_DIR / "drafts"
+
+
+def draft_series_dir(slug: str) -> Path:
+    return DRAFTS_DIR / slug
+
+
+def draft_series_file(slug: str) -> Path:
+    return draft_series_dir(slug) / "series.json"
+
+
+def draft_book_dir(slug: str, book_id: str) -> Path:
+    return draft_series_dir(slug) / book_id
+
+
+def draft_storyboard_file(slug: str, book_id: str) -> Path:
+    return draft_book_dir(slug, book_id) / "storyboard.json"
+
+
+def draft_pdf_dir(slug: str) -> Path:
+    return draft_series_dir(slug) / "pdf"
+
+
 def read_json(path: Path) -> Any:
     if not path.exists():
         die(f"not found: {path}")
