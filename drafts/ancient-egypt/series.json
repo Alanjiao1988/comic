@@ -5,32 +5,32 @@
   "subtitle": "西蒙、米拉、托比和诺诺穿越传送门来到尼罗河谷，跟随智慧之神托特，一卷一卷破解这片土地上的古老智慧。",
   "label": "Ancient Egypt",
   "target_age": "6-8",
-  "art_style": "warm cinematic painterly children's-book illustration, four-panel 2x2 comic page layout with thick warm brown panel borders, hand-painted speech bubbles holding simplified Chinese dialog, a small wooden plaque labelled '第N组：<chapter title>' with a tiny anchor icon in the very top-left panel, soft volumetric golden-hour lighting, clean confident line work, subtle hieroglyph and lotus motifs decorating the frame edges, sandstone / lapis-lazuli blue / papyrus cream / nile-green / antique gold palette",
-  "negative_style": "no logos, no copyrighted characters, no scary faces, no violence, no real religious worship imagery, no Latin or English text in the panels, no modern objects",
+  "art_style": "warm cinematic painterly children's-book illustration in the visual style of the attached reference images 9.1.png (body panels) and cover.png (covers). Body pages are HORIZONTAL 16:9 (1536x864-ish) four-panel 2x2 comic pages with thick warm brown panel borders. Top-left of panel 1 always has a small wooden plaque labelled '第N组：<chapter title>' with a tiny iron anchor icon. Speech bubbles are hand-painted soft cream / papyrus shapes holding short Simplified Chinese dialog. Cover pages are SINGLE hero panels (NOT 4-panel grid) with the chapter title rendered directly on the image in large warm-gold glittering brush-stroke Chinese calligraphy near the top centre, plus a small beige scroll banner just below for the subtitle, plus a small wooden plaque top-left for the series label. Palette: sandstone / lapis-lazuli blue / papyrus cream / nile-green / antique-gold. Soft volumetric golden-hour lighting, clean confident line work, subtle hieroglyph and lotus motifs decorating frame edges.",
+  "negative_style": "NO logos, NO copyrighted characters, NO scary faces, NO violence, NO real religious worship imagery, NO Latin or English or pinyin text in body panels, NO modern objects. NEVER draw Thoth as a full bird head — he is a human boy wearing an ibis-shaped headdress; his human face must always be clearly visible under the headdress. NEVER add characters, animals, or objects that are not explicitly described in the panel prompt (no random cats, no extra people, no unscripted props). Keep the four kids' outfits IDENTICAL across every panel and every book (see character_bible).",
   "character_bible": [
     {
       "name": "西蒙 / Simon",
-      "description": "好奇的少年学者，约 8 岁，棕色蓬松卷发，棕色眼睛，米白色短袖外搭褐色背心和棕色单肩包，蓝绿色围巾，棕色短裤，皮凉鞋，常常拿着一支铅笔和一本小本子",
+      "description": "好奇的少年学者，约 8 岁；浅褐色皮肤，棕色蓬松短卷发（有几缕翘起的小卷），黑色大眼睛，左脸颊一颗小痣，露齿微笑；身穿米白色短袖宽松上衣，外套深棕色无袖皮背心（带 2 颗木扣），腰束褐色编织腰带；右肩斜挎一个棕色皮质书包（书包正面有古文明几何花纹刻印），腰侧挂一支磨光铜笔；脖子上松松围一条蓝绿色 / 蓝灰色三角形围巾，围巾下摆露出蓝色民族风纹样；下穿深褐色棉麻短裤到膝；脚穿棕色皮带凉鞋，鞋带绑到小腿；右手常握一支削尖的木铅笔；身上洋溢着探险家的好奇感。",
       "anchor": "simon-scholar-blue-scarf"
     },
     {
       "name": "米拉 / Mira",
-      "description": "勇敢的向导女孩，约 8 岁，黑色长辫子配金耳环，米白色编织连衣裙系深棕色腰带，橘色丝巾，棕色凉鞋，腰上挂着一个小皮包，手里展开一张地图",
+      "description": "勇敢的向导女孩，约 8 岁；浅褐色皮肤，乌黑长发编成右肩前的粗辫子，辫子上系一个浅米色蝴蝶结小布带，发际线戴薄薄一条深绿色额绳，两只耳朵各戴一只小金色圆环耳环；大眼睛黑亮微笑；身穿米白色棉麻短袖连衣裙，胸前与下摆有深棕色民族风方格 / 莲花刺绣，腰束深棕色宽布腰带打松散结；脖子上系一条橘色（暖橘色）三角丝巾；右肩斜挎一个棕色皮质小斜挎包（带小扣环），腰侧另挂一只小皮挎包；脚穿棕色皮带凉鞋；双手常展开一张莎草纸地图；性格沉稳能干。",
       "anchor": "mira-guide-orange-scarf"
     },
     {
       "name": "托比 / Toby",
-      "description": "好奇的小发明家，约 7 岁，深棕色蓬卷发，米白色短袖配橄榄绿吊带短裤，绿色围巾，腰带上挂工具皮套和小绳索，棕色凉鞋，手里常拿着一只黄铜小齿轮或小指南针",
+      "description": "好奇的小发明家，约 7 岁；浅褐色皮肤，黑色蓬松短卷发（比西蒙更浓密），圆脸大眼，露齿大笑；脖子上松松围一条蓝灰色三角围巾（围巾尾端飘出来）；身穿米白色棉麻短袖宽上衣，外套深棕色皮质工匠围裙背带；腰束宽棕色皮带，皮带上挂一个开口工具皮套（露出小工具）和一卷棕色细麻绳；下穿深棕色棉麻短裤到膝；脚穿棕色皮带凉鞋；手腕戴铜色护腕；右手常举一只大型黄铜舵轮 / 黄铜齿轮 / 小指南针；动作大、表情活泼；典型 maker 性格。",
       "anchor": "toby-inventor-olive-suspenders"
     },
     {
       "name": "诺诺 / Nono",
-      "description": "聪明的棕色泰迪小狗，毛色巧克力色蓬松卷毛，脖子上挂铜色铃铛吊坠，灵敏又机智",
+      "description": "聪明的棕色泰迪小狗（玩具贵宾犬幼犬大小），通体巧克力色蓬松卷毛，圆头大眼，黑色小鼻子，粉红色小舌头吐出；脖子上系一条深蓝色短皮项圈，项圈上挂一枚铜色圆形吊牌（吊牌上刻一个浅浮雕风格的太阳 / 罗盘图案）；四条小短腿，毛茸茸的小尾巴卷起来；表情灵敏机智，常常跟着孩子们一起跑或趴在地上闻味道。",
       "anchor": "nono-brown-poodle-bell"
     },
     {
       "name": "托特 / Thoth (古埃及文明使者)",
-      "description": "古埃及智慧之神托特的少年化亲切形象，约 12 岁外貌：身穿白色亚麻长袍配宽金项圈，腰带挂书吏板与芦苇笔，肩披一条带蓝色珠串的披帛，头戴一顶造型化的朱鹭头饰（用木雕风格的朱鹭面具盘在头顶，露出深色短发和友善的脸，不是真鸟头），眼线如古埃及壁画，态度温和、爱讲谜题，会发出柔和金色光芒",
+      "description": "古埃及智慧之神托特的少年化亲切形象，约 12 岁外貌。**最重要：托特的脸是 100% 人类男孩的脸**——两只人类的大眼睛（化古埃及壁画风格细黑眼线）、人类的鼻子、人类的微笑嘴巴、浅褐色皮肤；**他的脸前绝对不能有任何鸟喙！绝对不能画成朱鹭鸟头或鸟脸！****头顶上**戴一顶像帽子一样的扁平木雕风格朱鹭造型头饰——朱鹭的弯长喙只出现在头饰本身（也就是男孩前额上方那个雕像装饰里），从来不会延伸到男孩的脸前方。深褐色短发可以从头饰下方露出。身穿白色亚麻长袍（到小腿），外套一条宽金 wesekh 项圈，腰带挂一块小书吏木板和一支削好的芦苇笔，肩上偶尔披一条带蓝色珠串的米白色披帛；周身偶尔有一圈柔和的金色光晕；态度温和、爱讲谜题。若你画出鸟头托特视为严重错误，必须画人脸 + 头顶帽子。",
       "anchor": "thoth-young-ibis-scribe"
     },
     {

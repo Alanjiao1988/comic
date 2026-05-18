@@ -32,13 +32,58 @@ _DEFAULT_TIMEOUT_SECONDS = 1500  # 25 min/job; overridable via COMIC_CODEX_EXEC_
 _MIN_PNG_BYTES = 50_000
 _CODEX_CACHE_DIR = Path.home() / ".codex" / "generated_images"
 
+# Reference images that get attached to `codex exec` via `-i FILE` so the
+# multimodal model can SEE them while it composes the image_gen prompt.
+# Order matters: character poster is always first (most important = character
+# consistency), then the layout/style reference for this job type.
+#
+# - `character-poster.png`: attached for EVERY job (cover + every page) so the
+#   4 protagonists always match the same lineup sheet.
+# - `cover-style.jpg`: attached only for `cover` jobs (cover composition).
+# - `panel-style.jpg`: attached only for `page-NN` jobs (4-panel layout).
+#
+# These files live in <repo>/references/. Do not rename them — codex_exec
+# looks them up by filename. To swap in updated references, overwrite the
+# file in place.
+_REFERENCES_DIR = REPO_DIR / "references"
+_REF_CHARACTER = _REFERENCES_DIR / "character-poster.png"
+_REF_COVER_STYLE = _REFERENCES_DIR / "cover-style.jpg"
+_REF_PANEL_STYLE = _REFERENCES_DIR / "panel-style.jpg"
+
+
+def _reference_images_for(logical_name: str) -> List[Path]:
+    """Return the ordered list of reference images to attach for this job.
+
+    Silently skips any reference that does not exist on disk — useful for
+    older books or environments where references have not been set up yet.
+    """
+    refs: List[Path] = []
+    if _REF_CHARACTER.exists():
+        refs.append(_REF_CHARACTER)
+    if logical_name == "cover":
+        if _REF_COVER_STYLE.exists():
+            refs.append(_REF_COVER_STYLE)
+    else:
+        if _REF_PANEL_STYLE.exists():
+            refs.append(_REF_PANEL_STYLE)
+    return refs
+
+
 _PROMPT_TEMPLATE = """You are running headless inside `codex exec`. Do these steps in order and then stop. Do not deviate.
+
+You have been given {num_refs} reference image(s) via `-i` attachments. They are, in order:
+{ref_descriptions}
+
+STEP 0 (study refs): Before calling image_gen, internalize the attached references. The output image MUST visually match:
+- Character appearance, hair, skin tone, clothing colors, accessories, and ages from the CHARACTER POSTER reference — every protagonist (Simon / Mira / Toby / Nono-the-brown-poodle) must be instantly recognizable as the same person/dog across the whole series.
+- Aspect ratio, panel layout, framing style, color palette, line-art treatment, speech-bubble shape, and chapter title woodblock from the {layout_ref_label} reference.
+- If the prompt below describes a character differently from the poster, the poster wins.
 
 STEP 1: Call the built-in image_gen tool exactly ONCE with these arguments:
 - model: gpt-image-2
 - size: {size}
 - quality: {quality}
-- prompt: the text between the markers <<<PROMPT and PROMPT>>> below, verbatim. Do not translate, paraphrase, summarize, or shorten it. Pass it character-for-character including any Chinese text.
+- prompt: the text between the markers <<<PROMPT and PROMPT>>> below, verbatim. Do not translate, paraphrase, summarize, or shorten it. Pass it character-for-character including any Chinese text. The attached reference images are your ground truth for visual style; the prompt text describes what should happen IN that style.
 
 <<<PROMPT
 {image_prompt}
@@ -152,11 +197,34 @@ def _run_one(
     # Use forward slashes in the prompt body so backslash escapes don't bite
     # the agent on either OS.
     target_str = str(target_png).replace("\\", "/")
+
+    refs = _reference_images_for(job.logical_name)
+    is_cover = job.logical_name == "cover"
+    layout_ref_label = "COVER-STYLE" if is_cover else "PANEL-STYLE (4-panel comic layout)"
+    if refs:
+        ref_lines: List[str] = []
+        for idx, ref in enumerate(refs, start=1):
+            if ref.name.startswith("character-poster"):
+                label = "CHARACTER POSTER (definitive look of Simon / Mira / Toby + Nono the brown poodle)"
+            elif ref.name.startswith("cover-style"):
+                label = "COVER-STYLE (how a series cover should be composed)"
+            elif ref.name.startswith("panel-style"):
+                label = "PANEL-STYLE (4-panel 2x2 comic layout with woodblock title + cream speech bubbles)"
+            else:
+                label = ref.stem
+            ref_lines.append(f"  {idx}. {ref.name} — {label}")
+        ref_descriptions = "\n".join(ref_lines)
+    else:
+        ref_descriptions = "  (none — references/ directory is empty)"
+
     prompt = _PROMPT_TEMPLATE.format(
         size=job.size,
         quality=job.quality,
         image_prompt=job.prompt,
         target_path=target_str,
+        num_refs=len(refs),
+        ref_descriptions=ref_descriptions,
+        layout_ref_label=layout_ref_label,
     )
 
     # Capture the agent's final message to a temp file (much more reliable than
@@ -174,10 +242,18 @@ def _run_one(
             str(REPO_DIR),
             "-o",
             str(last_msg_file),
-            "-",  # read prompt from stdin to bypass argv quoting issues
         ]
+        # Attach reference images BEFORE the prompt-from-stdin marker so the
+        # agent sees them as part of the initial multimodal context.
+        for ref in refs:
+            cmd.extend(["-i", str(ref)])
+        cmd.append("-")  # read prompt from stdin to bypass argv quoting issues
 
-        info(f"codex-exec start: {job.logical_name} ({job.size} {job.quality})")
+        ref_summary = ", ".join(r.name for r in refs) if refs else "no refs"
+        info(
+            f"codex-exec start: {job.logical_name} ({job.size} {job.quality}) "
+            f"[refs: {ref_summary}]"
+        )
         run_started_at = time.time()
         try:
             proc = subprocess.run(
