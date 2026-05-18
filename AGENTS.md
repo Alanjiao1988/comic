@@ -126,7 +126,7 @@ echo $YOUR_STORYBOARD_JSON | python scripts/comicbook.py book-init --series <slu
 # ★ Gate 2：把 drafts/<slug>/<book-id>/storyboard.json 发给用户 review，等明确批准
 
 # --- Gate 3 视觉 review ---
-python scripts/comicbook.py generate --series <slug> --book <book-id> --provider codex-exec --concurrency 1
+python scripts/comicbook.py generate --series <slug> --book <book-id> --provider codex-exec --concurrency 4
 #   局部重做：--pages cover,page-03,page-17
 #   只换封面：--cover-only
 #   顺便 PDF：--pdf
@@ -143,9 +143,13 @@ python scripts/comicbook.py publish --series <slug> --book <book-id> --approved
 
 ## 关键技术约束
 
-1. **`codex-exec` provider 必须 `--concurrency 1`**。它通过 cache rescue 找
-   `image_gen` 真正写出来的 PNG（agent 自己的 copy 不可信），多并发会让 rescue
-   挑错 PNG。不要跟其它 `codex exec` 同时跑，会污染 cache。
+1. **`codex-exec` provider 并行安全（concurrency ≥ 2 可用）**。`_rescue_from_cache`
+   用全局锁 + 已认领 session_dir 集合保证不会有两个 worker 撞到同一个 cache PNG。
+   推荐 `--concurrency 4` 跑批量生成；并行 4 张大约能把生成速度提到 ~3x（不是 4x
+   因为 codex agent 也有共享配额）。注意：并行下 **story 映射偶发互换**仍可能发生
+   （worker A 拿到 worker B 的 PNG，反之亦然），所以 Gate 3 视觉 review 时要确认
+   page-NN.png 的剧情和 storyboard.json 对得上；如果不对，用 `--pages page-NN`
+   单页重生即可。
 2. **每个 prompt 里第一次出现某角色都要带 anchor**，比如
    `Simon (simon-scholar-blue-scarf)`。否则 image-2 经常画错衣服。
 3. **正文每页必须 1536x864 高质（16:9）**；封面也是 1536x864 高质——image_gen 会归一到

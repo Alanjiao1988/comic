@@ -19,10 +19,11 @@ import os
 import shutil
 import subprocess
 import tempfile
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from pathlib import Path
-from typing import Dict, List, Optional
+from typing import Dict, List, Optional, Set
 
 from ..core import REPO_DIR, die, info, warn
 from ..jobs import GenerationJob, GenerationResult
@@ -31,6 +32,23 @@ from ..jobs import GenerationJob, GenerationResult
 _DEFAULT_TIMEOUT_SECONDS = 1500  # 25 min/job; overridable via COMIC_CODEX_EXEC_TIMEOUT
 _MIN_PNG_BYTES = 50_000
 _CODEX_CACHE_DIR = Path.home() / ".codex" / "generated_images"
+
+# Concurrency-safety state for cache rescue. Codex writes each invocation's
+# generated PNG into ``~/.codex/generated_images/<session-uuid>/ig_*.png``.
+# When multiple `codex exec` subprocesses run in parallel and finish near the
+# same time, naive "newest PNG since started_at" rescue can pick the SAME PNG
+# for two different workers (we've seen identical MD5 across page-14 and
+# page-16). The lock + claimed-set below serializes the *claim* phase so each
+# session dir is mapped to at most one worker.
+#
+# NOTE: this still does not guarantee correct *story* mapping (if worker A
+# enters the lock just before worker B and the candidates list contains both
+# A's and B's UUID dirs, we pick by FIFO mtime, which may swap them). Visual
+# review at Gate 3 must still catch wrong-page-content issues. The real win
+# here is "no two workers ever overwrite their target_png with byte-identical
+# data" — which IS the catastrophic bug.
+_rescue_lock = threading.Lock()
+_claimed_session_dirs: Set[Path] = set()
 
 # Reference images that get attached to `codex exec` via `-i FILE` so the
 # multimodal model can SEE them while it composes the image_gen prompt.
@@ -136,33 +154,63 @@ def _rescue_from_cache(target_png: Path, since_mtime: float) -> Optional[Path]:
     salvage the real image by picking the newest PNG in the cache that was
     written after we kicked off the exec call.
 
+    Concurrency safety: candidates are grouped by their containing session
+    UUID directory, and the *claim* of a session_dir is done under
+    ``_rescue_lock``. A session_dir that has already been claimed by another
+    worker is skipped. This guarantees no two workers ever copy the same
+    cache PNG to two different target paths (the catastrophic identical-MD5
+    bug we observed with concurrency>1).
+
     Returns the rescued path (already copied to ``target_png``) on success,
     or ``None`` if no usable cached PNG was found.
     """
     if not _CODEX_CACHE_DIR.exists():
         return None
 
-    candidates: List[Path] = []
-    for png in _CODEX_CACHE_DIR.rglob("*.png"):
-        try:
-            st = png.stat()
-        except OSError:
-            continue
-        # Small grace window in case clocks drift between subprocess start
-        # and the cache file's mtime being committed.
-        if st.st_mtime + 5 < since_mtime:
-            continue
-        if st.st_size < _MIN_PNG_BYTES:
-            continue
-        candidates.append(png)
+    # Phase 1 (under lock): find an unclaimed session dir whose newest PNG
+    # was written after `since_mtime`, then atomically claim it.
+    claimed_png: Optional[Path] = None
+    with _rescue_lock:
+        candidates: List[tuple] = []  # (session_dir, png, mtime)
+        for session_dir in _CODEX_CACHE_DIR.iterdir():
+            if not session_dir.is_dir():
+                continue
+            if session_dir in _claimed_session_dirs:
+                continue
+            best_png: Optional[Path] = None
+            best_mtime = 0.0
+            for png in session_dir.glob("*.png"):
+                try:
+                    st = png.stat()
+                except OSError:
+                    continue
+                # Small grace window in case clocks drift between subprocess
+                # start and the cache file's mtime being committed.
+                if st.st_mtime + 5 < since_mtime:
+                    continue
+                if st.st_size < _MIN_PNG_BYTES:
+                    continue
+                if st.st_mtime > best_mtime:
+                    best_mtime = st.st_mtime
+                    best_png = png
+            if best_png is not None:
+                candidates.append((session_dir, best_png, best_mtime))
 
-    if not candidates:
-        return None
+        if not candidates:
+            return None
 
-    candidates.sort(key=lambda p: p.stat().st_mtime, reverse=True)
-    newest = candidates[0]
+        # FIFO: oldest unclaimed PNG goes to this rescue call. Under
+        # ThreadPoolExecutor, the worker that completed its subprocess first
+        # also enters this lock first, so oldest-first preserves the
+        # subprocess-completion ↔ rescue-call ordering reasonably well.
+        candidates.sort(key=lambda x: x[2])
+        chosen_session_dir, chosen_png, _ = candidates[0]
+        _claimed_session_dirs.add(chosen_session_dir)
+        claimed_png = chosen_png
+
+    # Phase 2 (outside lock): verify PNG magic and copy to target.
     try:
-        with newest.open("rb") as fh:
+        with claimed_png.open("rb") as fh:
             if fh.read(8) != b"\x89PNG\r\n\x1a\n":
                 return None
     except OSError:
@@ -170,12 +218,12 @@ def _rescue_from_cache(target_png: Path, since_mtime: float) -> Optional[Path]:
 
     try:
         target_png.parent.mkdir(parents=True, exist_ok=True)
-        shutil.copyfile(newest, target_png)
+        shutil.copyfile(claimed_png, target_png)
     except OSError as exc:
-        warn(f"codex-exec rescue: failed to copy {newest} -> {target_png}: {exc}")
+        warn(f"codex-exec rescue: failed to copy {claimed_png} -> {target_png}: {exc}")
         return None
 
-    info(f"codex-exec rescue: recovered {target_png.name} from cache ({newest})")
+    info(f"codex-exec rescue: recovered {target_png.name} from cache ({claimed_png})")
     return target_png
 
 
