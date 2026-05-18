@@ -106,6 +106,15 @@ const LIBRARY = {
       subtitle: '西蒙、米拉、托比和诺诺穿越传送门来到尼罗河谷，跟随智慧之神托特，一卷一卷破解这片土地上的古老智慧。',
       label: 'Ancient Egypt',
       books: [
+        {
+          id: 'nile-flood',
+          title: '尼罗河的涨落',
+          sequence: '第一卷',
+          summary: '孩子们和托特一起在尼罗河边住下，用观察、刻度和星空找出洪水到来的规律。',
+          cover: './assets/ancient-egypt/nile-flood/cover.jpg',
+          pdf: './assets/ancient-egypt/pdf/nile-flood.pdf',
+          pages: pagesWithCover('./assets/ancient-egypt/nile-flood/cover.jpg', 'nile-flood', 22, 'ancient-egypt'),
+        },
       ],
     },
   ],
