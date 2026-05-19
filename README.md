@@ -125,7 +125,8 @@ python scripts\comicbook.py publish --series seven-wonders --book lighthouse
 - Resource group: `comic`
 - Location: `eastasia`
 - Storage account: `comicreader199280`
-- Website URL: `https://comicreader199280.z7.web.core.windows.net/`
+- Primary website URL: `https://comicreader199280-cn-fwa9hjdpdpbkdpb0.b02.azurefd.net/`
+- Direct Azure Static Website URL: `https://comicreader199280.z7.web.core.windows.net/`
 
 重新同步站点文件：
 
@@ -139,7 +140,7 @@ python scripts\comicbook.py publish --series seven-wonders --book lighthouse
 - Static Website `indexDocument = index.html`
 - Static Website `404 document = 404.html`
 
-上传后会自动运行健康检查；如果根站点、入口文件、脚本或关键图片无法返回 `200`，脚本会失败。也可以单独运行：
+上传后会自动清理 Azure Front Door 缓存，并运行 Azure 配置、`$web` Blob 与 Front Door 健康检查；如果主入口的根站点、入口文件、脚本或关键图片无法返回 `200`，脚本会失败。直连 Azure Static Website 域名也会被探测，但该域名在部分网络可能发生连接重置，失败时只输出警告。也可以单独运行：
 
 ```powershell
 .\scripts\check-azure.ps1

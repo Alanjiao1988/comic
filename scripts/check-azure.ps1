@@ -1,10 +1,13 @@
 param(
   [string]$ResourceGroup = "comic",
   [string]$StorageAccountName = "comicreader199280",
-  [string]$WebsiteUrl = "https://comicreader199280.z7.web.core.windows.net/"
+  [string]$WebsiteUrl = "https://comicreader199280-cn-fwa9hjdpdpbkdpb0.b02.azurefd.net/",
+  [string[]]$AdditionalWebsiteUrls = @(),
+  [string[]]$OptionalWebsiteUrls = @("https://comicreader199280.z7.web.core.windows.net/")
 )
 
 $ErrorActionPreference = "Stop"
+$ProgressPreference = "SilentlyContinue"
 
 function Assert-Ok {
   param(
@@ -96,50 +99,92 @@ foreach ($blobName in $requiredBlobs) {
   Assert-Ok ($exists -eq "true") "Required blob is missing from `$web: $blobName"
 }
 
-$baseUrl = $WebsiteUrl.TrimEnd("/")
-$stamp = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
-$httpChecks = @(
-  @{ Url = $baseUrl; Contains = "<!doctype html>" },
-  @{ Url = "$baseUrl/"; Contains = "<!doctype html>" },
-  @{ Url = "$baseUrl/index.html"; Contains = "<!doctype html>" },
-  @{ Url = "$baseUrl/app.js"; Contains = "星空指引新的旅程" },
-  @{ Url = "$baseUrl/sw.js"; Contains = "comic-reader-20260518-ipad-shelf-v1" },
-  @{ Url = "$baseUrl/assets/seven-wonders/pdf/sky-garden.pdf"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/pdf/olympia.pdf"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/pdf/artemis-temple.pdf"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/pdf/mausoleum.pdf"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/pdf/rhodes.pdf"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/pdf/alexandria.pdf"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/pdf/new-journey.pdf"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/sky-garden/page-16.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/sky-garden/page-17.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/olympia/cover.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/olympia/page-12.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/olympia/page-14.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/artemis-temple/page-02.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/artemis-temple/page-06.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/artemis-temple/page-12.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/artemis-temple/page-15.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/artemis-temple/page-16.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/mausoleum/page-16.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/rhodes/cover.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/rhodes/page-17.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/rhodes/page-24.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/alexandria/cover.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/alexandria/page-22.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/alexandria/page-24.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/new-journey/cover.jpg"; Contains = $null },
-  @{ Url = "$baseUrl/assets/seven-wonders/new-journey/page-16.jpg"; Contains = $null }
+$relativeHttpChecks = @(
+  @{ Path = ""; Contains = "<!doctype html>" },
+  @{ Path = "/"; Contains = "<!doctype html>" },
+  @{ Path = "/index.html"; Contains = "<!doctype html>" },
+  @{ Path = "/app.js"; Contains = "星空指引新的旅程" },
+  @{ Path = "/sw.js"; Contains = "comic-reader-20260518-ipad-shelf-v1" },
+  @{ Path = "/assets/seven-wonders/pdf/sky-garden.pdf"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/pdf/olympia.pdf"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/pdf/artemis-temple.pdf"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/pdf/mausoleum.pdf"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/pdf/rhodes.pdf"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/pdf/alexandria.pdf"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/pdf/new-journey.pdf"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/sky-garden/page-16.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/sky-garden/page-17.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/olympia/cover.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/olympia/page-12.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/olympia/page-14.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/artemis-temple/page-02.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/artemis-temple/page-06.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/artemis-temple/page-12.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/artemis-temple/page-15.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/artemis-temple/page-16.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/mausoleum/page-16.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/rhodes/cover.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/rhodes/page-17.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/rhodes/page-24.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/alexandria/cover.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/alexandria/page-22.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/alexandria/page-24.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/new-journey/cover.jpg"; Contains = $null },
+  @{ Path = "/assets/seven-wonders/new-journey/page-16.jpg"; Contains = $null }
 )
 
-foreach ($check in $httpChecks) {
-  $probeUrl = "$($check.Url)?health=$stamp"
-  $method = if ($check.Contains) { "Get" } else { "Head" }
-  $response = Invoke-WebRequest -Uri $probeUrl -UseBasicParsing -Method $method -TimeoutSec 30
-  Assert-Ok ([int]$response.StatusCode -eq 200) "HTTP check failed: $($check.Url) returned $($response.StatusCode)."
-  if ($check.Contains) {
-    Assert-Ok ($response.Content.Contains($check.Contains)) "HTTP content check failed: $($check.Url) did not contain expected marker."
+function Test-WebsiteHttpChecks {
+  param(
+    [string]$BaseWebsiteUrl,
+    [string]$Label,
+    [switch]$Optional
+  )
+
+  $baseUrl = $BaseWebsiteUrl.TrimEnd("/")
+  $stamp = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
+
+  foreach ($check in $relativeHttpChecks) {
+    $url = "$baseUrl$($check.Path)"
+    $probeUrl = "{0}?health={1}" -f $url, $stamp
+    $method = if ($check.Contains) { "Get" } else { "Head" }
+    try {
+      $response = Invoke-WebRequest -Uri $probeUrl -UseBasicParsing -Method $method -TimeoutSec 30
+    } catch {
+      $message = "$Label HTTP check failed: $url could not be reached. $($_.Exception.Message)"
+      if ($Optional) {
+        Write-Warning $message
+        return $false
+      }
+      throw $message
+    }
+    Assert-Ok ([int]$response.StatusCode -eq 200) "$Label HTTP check failed: $url returned $($response.StatusCode)."
+    if ($check.Contains) {
+      Assert-Ok ($response.Content.Contains($check.Contains)) "$Label HTTP content check failed: $url did not contain expected marker."
+    }
+  }
+
+  Write-Host "$Label health check passed: $baseUrl"
+  return $true
+}
+
+$requiredWebsiteUrls = @($WebsiteUrl)
+foreach ($additionalUrl in $AdditionalWebsiteUrls) {
+  if (-not [string]::IsNullOrWhiteSpace($additionalUrl)) {
+    $requiredWebsiteUrls += $additionalUrl
   }
 }
 
-Write-Host "Azure Static Website health check passed: $baseUrl"
+$requiredWebsiteUrls = @($requiredWebsiteUrls |
+  Where-Object { -not [string]::IsNullOrWhiteSpace($_) } |
+  Select-Object -Unique)
+
+for ($i = 0; $i -lt $requiredWebsiteUrls.Count; $i++) {
+  $label = if ($i -eq 0) { "Primary website" } else { "Additional website" }
+  [void](Test-WebsiteHttpChecks -BaseWebsiteUrl $requiredWebsiteUrls[$i] -Label $label)
+}
+
+foreach ($optionalUrl in $OptionalWebsiteUrls) {
+  if (-not [string]::IsNullOrWhiteSpace($optionalUrl) -and $requiredWebsiteUrls -notcontains $optionalUrl) {
+    [void](Test-WebsiteHttpChecks -BaseWebsiteUrl $optionalUrl -Label "Optional direct Azure Static Website" -Optional)
+  }
+}

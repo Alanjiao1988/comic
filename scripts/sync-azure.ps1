@@ -1,7 +1,12 @@
 param(
   [string]$ResourceGroup = "comic",
   [string]$StorageAccountName = "comicreader199280",
-  [string]$SourcePath = "$PSScriptRoot\..\site"
+  [string]$SourcePath = "$PSScriptRoot\..\site",
+  [string]$OriginWebsiteUrl = "https://comicreader199280.z7.web.core.windows.net/",
+  [string]$FrontDoorProfileName = "comicreader-afd",
+  [string]$FrontDoorEndpointName = "comicreader199280-cn",
+  [string]$FrontDoorUrl = "https://comicreader199280-cn-fwa9hjdpdpbkdpb0.b02.azurefd.net/",
+  [switch]$SkipFrontDoorPurge
 )
 
 $ErrorActionPreference = "Stop"
@@ -34,6 +39,31 @@ az storage blob upload-batch `
   --overwrite true `
   -o table
 
+if (-not $SkipFrontDoorPurge -and
+    -not [string]::IsNullOrWhiteSpace($FrontDoorProfileName) -and
+    -not [string]::IsNullOrWhiteSpace($FrontDoorEndpointName)) {
+  az afd endpoint purge `
+    --resource-group $ResourceGroup `
+    --profile-name $FrontDoorProfileName `
+    --endpoint-name $FrontDoorEndpointName `
+    --content-paths "/*" `
+    -o none
+  if ($LASTEXITCODE -ne 0) {
+    throw "Front Door purge failed for endpoint: $FrontDoorEndpointName"
+  }
+}
+
+$primaryWebsiteUrl = $OriginWebsiteUrl
+$optionalWebsiteUrls = @()
+if (-not [string]::IsNullOrWhiteSpace($FrontDoorUrl)) {
+  $primaryWebsiteUrl = $FrontDoorUrl
+  if (-not [string]::IsNullOrWhiteSpace($OriginWebsiteUrl) -and $OriginWebsiteUrl -ne $FrontDoorUrl) {
+    $optionalWebsiteUrls += $OriginWebsiteUrl
+  }
+}
+
 & "$PSScriptRoot\check-azure.ps1" `
   -ResourceGroup $ResourceGroup `
-  -StorageAccountName $StorageAccountName
+  -StorageAccountName $StorageAccountName `
+  -WebsiteUrl $primaryWebsiteUrl `
+  -OptionalWebsiteUrls $optionalWebsiteUrls
