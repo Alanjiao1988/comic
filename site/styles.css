@@ -20,6 +20,10 @@
   box-sizing: border-box;
 }
 
+[hidden] {
+  display: none !important;
+}
+
 html,
 body {
   margin: 0;
@@ -177,6 +181,7 @@ h1 {
   display: grid;
   gap: 10px;
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
   padding-right: 2px;
 }
 
@@ -344,6 +349,7 @@ h1 {
 .reader-view {
   min-height: 0;
   overflow: auto;
+  -webkit-overflow-scrolling: touch;
 }
 
 .shelf-view {
@@ -876,6 +882,7 @@ input[type="range"] {
   min-height: 70px;
   overflow-x: auto;
   overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
   padding: 2px 0 5px;
   scroll-snap-type: x proximity;
 }

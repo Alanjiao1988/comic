@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-05-18',
+  updatedAt: '2026-05-19',
   series: [
     {
       id: 'seven-wonders',
@@ -115,6 +115,15 @@ const LIBRARY = {
           pdf: './assets/ancient-egypt/pdf/nile-flood.pdf',
           pages: pagesWithCover('./assets/ancient-egypt/nile-flood/cover.jpg', 'nile-flood', 22, 'ancient-egypt'),
         },
+        {
+          id: 'land-survey',
+          title: '土地的丈量',
+          sequence: '第二卷',
+          summary: '洪水退去后田界全消失，两户村民争得面红耳赤——12 节绳子拉出 3-4-5 直角，孩子们重新丈量田地。',
+          cover: './assets/ancient-egypt/land-survey/cover.jpg',
+          pdf: './assets/ancient-egypt/pdf/land-survey.pdf',
+          pages: pagesWithCover('./assets/ancient-egypt/land-survey/cover.jpg', 'land-survey', 22, 'ancient-egypt'),
+        },
       ],
     },
   ],
@@ -131,6 +140,7 @@ const warmedBooks = new Set();
 let serviceWorkerRegistration = null;
 let renderedThumbnailBookKey = '';
 const collapsedSeriesIds = new Set();
+let pageTurnTimer = null;
 const state = {
   activeSeriesId: 'seven-wonders',
   activeBookId: 'voyage',
@@ -322,6 +332,22 @@ function setSidebar(open) {
   els.scrim.hidden = !open;
 }
 
+function isDrawerSidebar() {
+  return window.matchMedia?.('(max-width: 1190px)').matches ?? false;
+}
+
+function cancelPageTurn() {
+  if (pageTurnTimer) {
+    window.clearTimeout(pageTurnTimer);
+    pageTurnTimer = null;
+  }
+  state.animating = false;
+  state.pointerStart = null;
+  els.pageStack.querySelectorAll('.page-turn-layer').forEach((layer) => layer.remove());
+  els.pageImage.classList.remove('is-hidden');
+  els.imageLoader.classList.remove('is-visible');
+}
+
 function renderSidebar() {
   const series = currentSeries();
   els.seriesTabs.innerHTML = LIBRARY.series
@@ -496,9 +522,14 @@ function openBook(bookId, pageIndex = 0) {
 }
 
 function goToShelf() {
+  cancelPageTurn();
   state.view = 'shelf';
-  setSidebar(false);
+  collapsedSeriesIds.delete(state.activeSeriesId);
   render();
+  setSidebar(isDrawerSidebar());
+  requestAnimationFrame(() => {
+    els.shelfView.scrollTop = 0;
+  });
 }
 
 function switchSeries(seriesId) {
@@ -587,7 +618,10 @@ function animateToPage(nextIndex, direction) {
     .then(() => els.imageLoader.classList.remove('is-visible'))
     .catch(() => null);
 
-  window.setTimeout(() => {
+  if (pageTurnTimer) window.clearTimeout(pageTurnTimer);
+  pageTurnTimer = window.setTimeout(() => {
+    pageTurnTimer = null;
+    if (state.view !== 'reader') return;
     els.pageImage.onload = () => {
       els.imageLoader.classList.remove('is-visible');
     };

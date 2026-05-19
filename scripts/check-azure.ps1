@@ -103,7 +103,7 @@ $httpChecks = @(
   @{ Url = "$baseUrl/"; Contains = "<!doctype html>" },
   @{ Url = "$baseUrl/index.html"; Contains = "<!doctype html>" },
   @{ Url = "$baseUrl/app.js"; Contains = "星空指引新的旅程" },
-  @{ Url = "$baseUrl/sw.js"; Contains = "comic-reader-20260517-new-journey-v1" },
+  @{ Url = "$baseUrl/sw.js"; Contains = "comic-reader-20260518-ipad-shelf-v1" },
   @{ Url = "$baseUrl/assets/seven-wonders/pdf/sky-garden.pdf"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/pdf/olympia.pdf"; Contains = $null },
   @{ Url = "$baseUrl/assets/seven-wonders/pdf/artemis-temple.pdf"; Contains = $null },
