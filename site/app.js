@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-05-19',
+  updatedAt: '2026-05-20',
   series: [
     {
       id: 'seven-wonders',
@@ -132,6 +132,15 @@ const LIBRARY = {
           cover: './assets/ancient-egypt/pyramid-shadow/cover.jpg',
           pdf: './assets/ancient-egypt/pdf/pyramid-shadow.pdf',
           pages: pagesWithCover('./assets/ancient-egypt/pyramid-shadow/cover.jpg', 'pyramid-shadow', 22, 'ancient-egypt'),
+        },
+        {
+          id: 'hieroglyphs',
+          title: '象形文字密码',
+          sequence: '第四卷',
+          summary: '为了读懂密室里的指引，孩子们进抄写学校学会象形文字和古埃及数字。',
+          cover: './assets/ancient-egypt/hieroglyphs/cover.jpg',
+          pdf: './assets/ancient-egypt/pdf/hieroglyphs.pdf',
+          pages: pagesWithCover('./assets/ancient-egypt/hieroglyphs/cover.jpg', 'hieroglyphs', 22, 'ancient-egypt'),
         },
       ],
     },
