@@ -1,0 +1,103 @@
+{
+  "slug": "two-rivers",
+  "topic": "古文明穿越之旅：两河文明篇——泥板、城市与星空的谜题之旅",
+  "title": "古文明穿越之旅 · 两河文明篇",
+  "subtitle": "西蒙、米拉、托比和诺诺跟随会说话的小泥板泥泥，从乌鲁克城到泥板图书馆，按时间轴破解两河文明留下的城市、文字、运河、星空、贸易、规则与故事之谜。",
+  "label": "Two Rivers",
+  "target_age": "6-8",
+  "art_style": "warm cinematic painterly children's-book illustration in the visual style of the attached reference images. Body pages are HORIZONTAL 16:9 (1536x864-ish) four-panel 2x2 comic pages with thick warm brown panel borders. Top-left of panel 1 always has a small clay-tablet plaque labelled '第N组：<chapter title>' with a tiny reed-stylus icon. Speech bubbles are hand-painted soft cream / clay-white shapes holding short Simplified Chinese dialog. Cover pages are SINGLE hero panels (NOT 4-panel grid) with the chapter title rendered directly on the image in large warm-gold glittering brush-stroke Chinese calligraphy near the top centre, plus a small beige scroll banner just below for the subtitle, plus a small clay-tablet plaque top-left for the series label. Palette: sun-baked clay, river blue, reed green, lapis lazuli, warm bronze and starlight gold. Soft volumetric golden-hour lighting, clean confident line work, subtle cuneiform, reed, date-palm and zigzag river motifs decorating frame edges.",
+  "negative_style": "NO logos, NO copyrighted characters, NO scary faces, NO violence, NO real religious worship imagery, NO Latin or English or pinyin text in body panels, NO modern objects. Avoid claiming one civilization invented everything alone; show borrowing, trade and time differences clearly. Do not make the Hittites a major focus in this series; they may appear only as a distant future clue. NEVER add characters, animals, or objects that are not explicitly described in the panel prompt. Keep the four kids' outfits IDENTICAL across every panel and every book (see character_bible).",
+  "character_bible": [
+    {
+      "name": "西蒙 / Simon",
+      "description": "好奇的少年学者，约 8 岁；浅褐色皮肤，棕色蓬松短卷发（有几缕翘起的小卷），黑色大眼睛，左脸颊一颗小痣，露齿微笑；身穿米白色短袖宽松上衣，外套深棕色无袖皮背心（带 2 颗木扣），腰束褐色编织腰带；右肩斜挎一个棕色皮质书包（书包正面有古文明几何花纹刻印），腰侧挂一支磨光铜笔；脖子上松松围一条蓝绿色 / 蓝灰色三角形围巾，围巾下摆露出蓝色民族风纹样；下穿深褐色棉麻短裤到膝；脚穿棕色皮带凉鞋，鞋带绑到小腿；右手常握一支削尖的木铅笔；身上洋溢着探险家的好奇感。",
+      "anchor": "simon-scholar-blue-scarf"
+    },
+    {
+      "name": "米拉 / Mira",
+      "description": "勇敢的向导女孩，约 8 岁；浅褐色皮肤，乌黑长发编成右肩前的粗辫子，辫子上系一个浅米色蝴蝶结小布带，发际线戴薄薄一条深绿色额绳，两只耳朵各戴一只小金色圆环耳环；大眼睛黑亮微笑；身穿米白色棉麻短袖连衣裙，胸前与下摆有深棕色民族风方格 / 莲花刺绣，腰束深棕色宽布腰带打松散结；脖子上系一条橘色（暖橘色）三角丝巾；右肩斜挎一个棕色皮质小斜挎包（带小扣环），腰侧另挂一只小皮挎包；脚穿棕色皮带凉鞋；双手常展开一张莎草纸地图；性格沉稳能干。",
+      "anchor": "mira-guide-orange-scarf"
+    },
+    {
+      "name": "托比 / Toby",
+      "description": "好奇的小发明家，约 7 岁；浅褐色皮肤，黑色蓬松短卷发（比西蒙更浓密），圆脸大眼，露齿大笑；脖子上松松围一条蓝灰色三角围巾（围巾尾端飘出来）；身穿米白色棉麻短袖宽上衣，外套深棕色皮质工匠围裙背带；腰束宽棕色皮带，皮带上挂一个开口工具皮套（露出小工具）和一卷棕色细麻绳；下穿深棕色棉麻短裤到膝；脚穿棕色皮带凉鞋；手腕戴铜色护腕；右手常举一只大型黄铜舵轮 / 黄铜齿轮 / 小指南针；动作大、表情活泼；典型 maker 性格。",
+      "anchor": "toby-inventor-olive-suspenders"
+    },
+    {
+      "name": "诺诺 / Nono",
+      "description": "聪明的棕色泰迪小狗（玩具贵宾犬幼犬大小），通体巧克力色蓬松卷毛，圆头大眼，黑色小鼻子，粉红色小舌头吐出；脖子上系一条深蓝色短皮项圈，项圈上挂一枚铜色圆形吊牌（吊牌上刻一个浅浮雕风格的太阳 / 罗盘图案）；四条小短腿，毛茸茸的小尾巴卷起来；表情灵敏机智，常常跟着孩子们一起跑或趴在地上闻味道。",
+      "anchor": "nono-brown-poodle-bell"
+    },
+    {
+      "name": "泥泥 / Nini (会说话的小泥板)",
+      "description": "一块圆角长方形的小泥板，约手掌大小，暖棕色陶土质感，边缘有细小裂纹和压痕；表面会浮现可爱的楔形文字表情和箭头线索；没有人类四肢，但能轻轻飘起、翻面、发出柔和的金色光点；性格健忘又热心，说话像谜语老师，常用最短的线索带孩子们观察证据。",
+      "anchor": "nini-talking-clay-tablet"
+    }
+  ],
+  "books": [
+    {
+      "id": "uruk-first-city",
+      "title": "两条大河和最早的城市",
+      "sequence": "第一卷",
+      "summary": "孩子们跟着泥泥来到乌鲁克，用世界时间轴和城市线索解开“城市为什么会出现”的第一个谜题。",
+      "page_count": 22,
+      "plot_synopsis": "传送门把孩子们送到幼发拉底河和底格里斯河之间，泥泥先展示一张公元前3000年前后的世界小地图：埃及刚统一，印度河文明刚兴起，中国仍在新石器晚期。第一道谜题藏在乌鲁克城门、粮仓、神庙平台、泥砖街道和分工人群里。孩子们发现早期城市不是突然出现的奇迹，而是河流、农田、粮食管理、手工业和共同生活一步步组织起来的结果；乌尔作为另一座著名城市在结尾出现，留下下一卷的泥板线索。"
+    },
+    {
+      "id": "clay-tablet-counting",
+      "title": "泥板上的小钉子字",
+      "sequence": "第二卷",
+      "summary": "一张丢失的仓库清单让孩子们发现，楔形文字最早是为了记账和管理物品。",
+      "page_count": 22,
+      "plot_synopsis": "泥泥带孩子们进入苏美尔书吏学校，老师给出谜题：没有纸、没有铅笔，怎样记住几只羊、几袋麦、多少罐油？孩子们从小陶筹、封泥球、图画记号一路推到芦苇笔压出的楔形文字。结尾他们读懂一块简单泥板，明白文字一开始并不主要是写诗，而是帮助城市记账、分配和保存证据。"
+    },
+    {
+      "id": "canal-salt-puzzle",
+      "title": "运河里的水路大作战",
+      "sequence": "第三卷",
+      "summary": "孩子们修复堵住的水渠，也看见长期灌溉带来的盐碱化，让文明的脆弱性第一次显现。",
+      "page_count": 22,
+      "plot_synopsis": "苏美尔农田边，上游和下游的人都说自己的田更需要水，泥泥给出“让每块田都喝到水”的分水谜题。孩子们用闸门、沟渠和水位标记帮助大家公平引水，却在一块发白的田里发现盐碱化的线索。故事用儿童能理解的方式说明：灌溉帮助城市成长，也可能慢慢伤害土地；文明需要聪明地照顾环境。"
+    },
+    {
+      "id": "wheel-plow-animals",
+      "title": "会转的轮子和会拉车的牛",
+      "sequence": "第四卷",
+      "summary": "从陶轮、车轮到犁和驯化动物，孩子们破解“为什么转起来就省力”的发明谜题。",
+      "page_count": 22,
+      "plot_synopsis": "集市前的泥罐和粮袋堆成小山，托比想靠力气搬完却累得坐下。泥泥把线索分成三段：陶轮让陶罐更圆，车轮让运输更省力，犁和牛、驴让耕地更有效率。故事避免把车轮说成单一文明独占的发明，而是把重点放在人类在不同地方不断试验工具、动物和运输方式，两河文明保存了很多早期证据。"
+    },
+    {
+      "id": "ziggurat-star-clock",
+      "title": "通向星星的阶梯塔",
+      "sequence": "第五卷",
+      "summary": "孩子们登上阶梯塔观察天空，发现巴比伦人的60进制、星座和时间观念仍留在今天的钟表里。",
+      "page_count": 22,
+      "plot_synopsis": "时间轴跳到更晚的巴比伦，泥泥提醒孩子们：这不是第一卷同一时代的人。阶梯塔顶没有可怕仪式，而是一场安静的观星任务：记录月亮、金星和星群的位置，破解“为什么一小时有60分、圆一圈有360度”的谜题。孩子们把埃及的365天太阳历和巴比伦的阴阳历、60进制时间并排比较，理解今天的日历和时间来自多个古代文明的共同遗产。"
+    },
+    {
+      "id": "faraway-seal-market",
+      "title": "热闹集市的远方印章",
+      "sequence": "第六卷",
+      "summary": "一枚陌生印章把孩子们带进贸易谜题，也为后续印度河文明埋下伏笔。",
+      "page_count": 22,
+      "plot_synopsis": "乌尔的集市上，泥泥让孩子们找出“从远方来的小图案”。他们观察羊毛、铜、青金石、木材、香料和印章，学会贸易让城市获得本地没有的东西。故事特别埋下真实线索：类似印度河文明的印章曾在乌尔一带出土，孩子们虽然还不知道摩亨佐-达罗在哪里，却记住了这位“远方朋友”的符号。"
+    },
+    {
+      "id": "laws-on-stone",
+      "title": "规则写在石头上",
+      "sequence": "第七卷",
+      "summary": "孩子们比较乌尔纳姆法典和汉谟拉比法典，理解法律如何从“写下来”开始慢慢追求更公平。",
+      "page_count": 22,
+      "plot_synopsis": "时间轴来到古巴比伦，城里发生一场小纠纷：同样的损坏，为什么不同身份的人赔偿不同？泥泥先指出乌尔纳姆法典比汉谟拉比法典更早，再带孩子们看见汉谟拉比法典是已知最早的成文法典之一，但不是最早，也并不完全平等。故事重点不是美化古代法律，而是让孩子理解：把规则公开写下来，是人们让权力和纠纷有证据可查的一步；更公平的规则需要很长时间继续改变。远方赫梯人的名字只作为未来历史的轻轻一闪，不展开讲。"
+    },
+    {
+      "id": "library-of-gilgamesh",
+      "title": "泥板图书馆和故事王",
+      "sequence": "第八卷",
+      "summary": "在亚述巴尼拔图书馆里，孩子们找到《吉尔伽美什史诗》，看见故事如何保存、传播、失传又被重新读懂。",
+      "page_count": 22,
+      "plot_synopsis": "最后一站来到更晚的新亚述，泥泥在开头强调：这和苏美尔早期城市相隔了很久很久。孩子们在泥板图书馆里寻找“故事王”，发现真正的主角是《吉尔伽美什史诗》：古老英雄故事、洪水传说和人类对生命的思考，都通过泥板被保存和改写。结尾用一张公元前500年前后的世界小地图收束：苏美尔人早已消失，但60进制、故事和楔形文字影响仍在；楔形文字后来失传，直到近代才被重新破译，提醒孩子知识需要传承也可能被重新发现。"
+    }
+  ]
+}

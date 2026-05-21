@@ -102,7 +102,7 @@ const LIBRARY = {
     },
     {
       id: 'ancient-egypt',
-      title: '古文明传送门 · 古埃及篇',
+      title: '古文明穿越之旅 · 古埃及篇',
       subtitle: '西蒙、米拉、托比和诺诺穿越传送门来到尼罗河谷，跟随智慧之神托特，一卷一卷破解这片土地上的古老智慧。',
       label: 'Ancient Egypt',
       books: [
