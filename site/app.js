@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-05-20',
+  updatedAt: '2026-05-21',
   series: [
     {
       id: 'seven-wonders',
@@ -159,6 +159,15 @@ const LIBRARY = {
           cover: './assets/ancient-egypt/mummies-myths/cover.jpg',
           pdf: './assets/ancient-egypt/pdf/mummies-myths.pdf',
           pages: pagesWithCover('./assets/ancient-egypt/mummies-myths/cover.jpg', 'mummies-myths', 22, 'ancient-egypt'),
+        },
+        {
+          id: 'tomb-secrets',
+          title: '法老陵墓的秘密',
+          sequence: '第七卷',
+          summary: '在法老陵墓里破解对称机关，学会用几何与对称守护珍贵的记忆。',
+          cover: './assets/ancient-egypt/tomb-secrets/cover.jpg',
+          pdf: './assets/ancient-egypt/pdf/tomb-secrets.pdf',
+          pages: pagesWithCover('./assets/ancient-egypt/tomb-secrets/cover.jpg', 'tomb-secrets', 22, 'ancient-egypt'),
         },
       ],
     },
