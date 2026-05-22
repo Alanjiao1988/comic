@@ -56,8 +56,10 @@ async def _one(
         "size": job.size,
         "quality": job.quality,
         "n": 1,
-        "response_format": "b64_json",
     }
+    response_format = cfg.get("response_format", "b64_json")
+    if response_format:
+        payload["response_format"] = response_format
     if job.seed is not None:
         payload["seed"] = job.seed
 
