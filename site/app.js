@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-05-22',
+  updatedAt: '2026-05-23',
   series: [
     {
       id: 'seven-wonders',
@@ -203,6 +203,15 @@ const LIBRARY = {
           cover: './assets/two-rivers/canal-salt-puzzle/cover.jpg',
           pdf: './assets/two-rivers/pdf/canal-salt-puzzle.pdf',
           pages: pagesWithCover('./assets/two-rivers/canal-salt-puzzle/cover.jpg', 'canal-salt-puzzle', 22, 'two-rivers'),
+        },
+        {
+          id: 'wheel-plow-animals',
+          title: '会转的轮子和会拉车的牛',
+          sequence: '第四卷',
+          summary: '从陶轮、车轮到犁和驯化动物，孩子们破解“为什么转起来就省力”的发明谜题。',
+          cover: './assets/two-rivers/wheel-plow-animals/cover.jpg',
+          pdf: './assets/two-rivers/pdf/wheel-plow-animals.pdf',
+          pages: pagesWithCover('./assets/two-rivers/wheel-plow-animals/cover.jpg', 'wheel-plow-animals', 22, 'two-rivers'),
         },
       ],
     },
