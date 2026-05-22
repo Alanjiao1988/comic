@@ -17,6 +17,25 @@ if (-not (Test-Path -LiteralPath $SourcePath)) {
 
 $container = '$web'
 
+# --- precheck + autorepair -------------------------------------------------
+# Runs the health runbook in -Repair mode against the platform-level settings
+# that have historically drifted on us (publicNetworkAccess flipped by
+# Defender / Policy auto-remediation, static website disabled, AFD endpoint
+# stopped). SkipHttpProbe because we haven't deployed yet — HTTP probes
+# happen at the end via check-azure.ps1.
+& "$PSScriptRoot\runbook-azure-health.ps1" `
+  -ResourceGroup $ResourceGroup `
+  -StorageAccountName $StorageAccountName `
+  -FrontDoorProfileName $FrontDoorProfileName `
+  -FrontDoorEndpointName $FrontDoorEndpointName `
+  -FrontDoorUrl $FrontDoorUrl `
+  -OriginWebsiteUrl $OriginWebsiteUrl `
+  -Repair `
+  -SkipHttpProbe
+if ($LASTEXITCODE -ne 0) {
+  throw "Pre-deploy runbook (runbook-azure-health.ps1 -Repair) reported failures it could not fix. Aborting deploy."
+}
+
 az storage account update `
   --name $StorageAccountName `
   --resource-group $ResourceGroup `

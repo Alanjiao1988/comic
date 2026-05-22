@@ -159,7 +159,10 @@ python scripts/comicbook.py publish --series <slug> --book <book-id> --approved
 5. **`publish --dry-run` 总要先跑一遍**让用户看 app.js diff，再让用户拍板加 `--approved`。
 6. **Azure storage account 网络规则**：第一次 `publish --approved` 报
    "request may be blocked by network rules" 时，等 30 秒重试一次即可
-   （`sync-azure.ps1` 第一行会把 public-network-access 设成 Enabled，传播需要时间）。
+   （`sync-azure.ps1` 第一行会调用 `scripts/runbook-azure-health.ps1 -Repair`，
+   把 `publicNetworkAccess` / `defaultAction` / 静态网站 / AFD endpoint
+   重新拉回基线；传播需要时间）。手工应急修复：
+   `pwsh scripts/runbook-azure-health.ps1 -Repair -PurgeFrontDoorOnRepair`。
 7. **资源命名约定**：
    - 草稿：`drafts/<series>/<book>/cover.{png,jpg}`、`page-NN.{png,jpg}`、
      PDF 在 `drafts/<series>/pdf/<book>.pdf`。
