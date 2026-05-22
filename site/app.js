@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-05-21',
+  updatedAt: '2026-05-22',
   series: [
     {
       id: 'seven-wonders',
@@ -168,6 +168,23 @@ const LIBRARY = {
           cover: './assets/ancient-egypt/tomb-secrets/cover.jpg',
           pdf: './assets/ancient-egypt/pdf/tomb-secrets.pdf',
           pages: pagesWithCover('./assets/ancient-egypt/tomb-secrets/cover.jpg', 'tomb-secrets', 22, 'ancient-egypt'),
+        },
+      ],
+    },
+    {
+      id: 'two-rivers',
+      title: '古文明穿越之旅 · 两河流域篇',
+      subtitle: '西蒙、米拉、托比和诺诺穿越传送门来到底格里斯河与幼发拉底河之间，跟随泥板上的智者，破解人类最早的城市与文字。',
+      label: 'Two Rivers',
+      books: [
+        {
+          id: 'uruk-first-city',
+          title: '两条大河和最早的城市',
+          sequence: '第一卷',
+          summary: '孩子们跟着泥泥来到乌鲁克，用世界时间轴和城市线索解开“城市为什么会出现”的第一个谜题。',
+          cover: './assets/two-rivers/uruk-first-city/cover.jpg',
+          pdf: './assets/two-rivers/pdf/uruk-first-city.pdf',
+          pages: pagesWithCover('./assets/two-rivers/uruk-first-city/cover.jpg', 'uruk-first-city', 22, 'two-rivers'),
         },
       ],
     },
