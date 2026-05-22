@@ -29,7 +29,7 @@
 
 ## 文明使者
 
-**托特 / Thoth**（`thoth-young-ibis-scribe`）——见 `素材库/人物/配角/README.md`
+**托特 / Thoth**（`thoth-young-ibis-scribe`）——见 `references/素材库/人物/配角/README.md`
 **最关键的反向约束：绝对不画鸟头！** 必须是 12 岁人类男孩 + 头顶朱鹭头饰。
 
 ## NPC
@@ -45,9 +45,9 @@
 
 ## 代表参考图
 
-- `素材库/风格/封面/ancient-egypt__nile-flood__cover.jpg`
-- `素材库/风格/封面/ancient-egypt__hieroglyphs__cover.jpg`
-- `素材库/风格/封面/ancient-egypt__mummies-myths__cover.jpg`
-- `素材库/风格/正文/ancient-egypt__nile-flood__page-01.jpg`
-- `素材库/风格/正文/ancient-egypt__hieroglyphs__page-03.jpg`
-- `素材库/风格/正文/ancient-egypt__mummies-myths__page-07.jpg`
+- `references/素材库/风格/封面/ancient-egypt__nile-flood__cover.jpg`
+- `references/素材库/风格/封面/ancient-egypt__hieroglyphs__cover.jpg`
+- `references/素材库/风格/封面/ancient-egypt__mummies-myths__cover.jpg`
+- `references/素材库/风格/正文/ancient-egypt__nile-flood__page-01.jpg`
+- `references/素材库/风格/正文/ancient-egypt__hieroglyphs__page-03.jpg`
+- `references/素材库/风格/正文/ancient-egypt__mummies-myths__page-07.jpg`

@@ -4,6 +4,9 @@
 > `scripts/comic_factory/providers/codex_exec.py` 在每次调用 `codex exec` 时会
 > 自动用 `-i <path>` 把这里的对应文件挂到模型上下文里。
 
+> 📚 写新书 storyboard 前，请先翻一下 [`references/素材库/`](素材库/README.md) —
+> 跨多套书的角色 / 物品 / 风格速查库（4 主角 + 诺诺 + NPC + 道具 + 系列签名 + plaque 演化）。
+
 ## 用途
 
 | 文件 | 哪些 job 会用 | 含义 |

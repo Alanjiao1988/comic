@@ -34,7 +34,7 @@
 ## 文明使者
 
 **泥泥 / Nini**（`nini-talking-clay-tablet`）——**会说话的小泥板**（不是动物、不是人）
-详见 `素材库/人物/配角/README.md`
+详见 `references/素材库/人物/配角/README.md`
 
 ## 调性
 

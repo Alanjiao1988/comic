@@ -27,7 +27,7 @@
 
 ## 三型代表特写图
 
-在 `素材库/风格/plaque/` 目录下，已自动裁出左上四分之一（包含 plaque）：
+在 `references/素材库/风格/plaque/` 目录下，已自动裁出左上四分之一（包含 plaque）：
 
 - `seven-wonders_new-journey_page-01_plaque.jpg` — 木牌 + 铁锚 icon（基线参考）
 - `seven-wonders_pyramids_page-01_plaque.jpg` — 木牌延续

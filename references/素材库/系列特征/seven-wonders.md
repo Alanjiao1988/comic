@@ -41,8 +41,8 @@
 
 ## 代表参考图
 
-- `素材库/风格/封面/seven-wonders__new-journey__cover.jpg`（**最权威基线**，cover-style 源头）
-- `素材库/风格/封面/seven-wonders__pyramids__cover.jpg`
-- `素材库/风格/封面/seven-wonders__alexandria__cover.jpg`
-- `素材库/风格/正文/seven-wonders__new-journey__page-01.jpg`（**panel-style 源头**）
-- `素材库/风格/正文/seven-wonders__pyramids__page-05.jpg`
+- `references/素材库/风格/封面/seven-wonders__new-journey__cover.jpg`（**最权威基线**，cover-style 源头）
+- `references/素材库/风格/封面/seven-wonders__pyramids__cover.jpg`
+- `references/素材库/风格/封面/seven-wonders__alexandria__cover.jpg`
+- `references/素材库/风格/正文/seven-wonders__new-journey__page-01.jpg`（**panel-style 源头**）
+- `references/素材库/风格/正文/seven-wonders__pyramids__page-05.jpg`
