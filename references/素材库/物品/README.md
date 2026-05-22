@@ -23,24 +23,18 @@
 |---|---|---|
 | 金色智慧钥匙 / 穿越装置 | 所有系列封面（卷封面"金色魔法物体"） | `穿越装置.md` |
 | 传送门（拱形发光石门 / obelisk 暗门） | 各系列结束卷 | 同上 |
-| 木牌 plaque（左上角 "第N组：标题"） | 所有正文页第 1 格 | 见 `references/素材库/风格/plaque-演化.md` |
+| plaque（左上角 "第N组：标题"） | 所有正文页第 1 格 | 见 `../风格/正文四格风格.md`，材质（木/石/泥）由各系列 `drafts/<series>/series.json` 控制 |
 
-## 系列特有的"会说话/会指路"物品 / NPC-道具
+## 文明特定的道具与 NPC（**不在本库**）
 
-| 物品 | 系列 | 说明 |
-|---|---|---|
-| 泥泥 / Nini | two-rivers | 会说话的小泥板（同时是 NPC，见 `人物/配角/`）|
-| 托特的书吏木板 + 芦苇笔 | ancient-egypt | 托特腰带挂的小道具 |
-| 阿曼的葫芦水壶 | ancient-egypt 卷一 | 老农招牌 |
-| 娜拉的彩色珠串项圈 + 一卷亚麻布 | ancient-egypt 卷六 | 祭司学徒招牌 |
+只在某一系列出现的物品和 NPC——如：
 
-## 文明特征物品（不算"随身"，是系列签名物）
+- ancient-egypt：托特书吏木板、阿曼葫芦水壶、娜拉珠串、莎草纸卷 / hieroglyph 石刻 / 黄金面具 …
+- seven-wonders：大金字塔 / 亚历山大灯塔 / 罗德岛太阳神 …
+- two-rivers：泥泥（会说话的小泥板 NPC）、泥板 / 楔形芦苇笔 / 阶梯塔 / 运河闸门 …
 
-| 物品 | 系列 | 用途 |
-|---|---|---|
-| 莎草纸卷 / hieroglyph 石刻 / 木乃伊布带 / 黄金面具 / 太阳船 | ancient-egypt | 见 `系列特征/ancient-egypt.md` |
-| 大金字塔 / 亚历山大灯塔 / 罗德岛太阳神 / 宙斯像 / 阿尔忒弥斯神庙 / 摩索拉斯陵 / 巴比伦空中花园 | seven-wonders | 见 `系列特征/seven-wonders.md` |
-| 泥板 / 楔形文字芦苇笔 / 阶梯塔 / 泥砖 / 印章滚筒 / 运河闸门 | two-rivers | 见 `系列特征/two-rivers.md` |
+→ 都写在对应系列的 `drafts/<series>/series.json` 的 `character_bible` 段，
+或某本书的 `drafts/<series>/<book>/storyboard.json` 里。本库不重复。
 
 ## 物品命名约定（写 prompt 时）
 
