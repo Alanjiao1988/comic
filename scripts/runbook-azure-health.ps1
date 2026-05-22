@@ -111,7 +111,7 @@ function Test-StorageNetwork {
 
   $needsRepair = $false
   if ($account.publicNetworkAccess -ne "Enabled") {
-    Add-Finding -Severity (if($Repair){'warn'}else{'fail'}) -Check "storage.publicNetworkAccess" `
+    Add-Finding -Severity ($Repair ? 'warn' : 'fail') -Check "storage.publicNetworkAccess" `
       -Message "is '$($account.publicNetworkAccess)', expected 'Enabled'."
     $needsRepair = $true
   } else {
@@ -119,7 +119,7 @@ function Test-StorageNetwork {
   }
 
   if ($account.defaultAction -ne "Allow") {
-    Add-Finding -Severity (if($Repair){'warn'}else{'fail'}) -Check "storage.networkRuleSet.defaultAction" `
+    Add-Finding -Severity ($Repair ? 'warn' : 'fail') -Check "storage.networkRuleSet.defaultAction" `
       -Message "is '$($account.defaultAction)', expected 'Allow'."
     $needsRepair = $true
   } else {
@@ -164,21 +164,21 @@ function Test-StaticWebsite {
 
   $needsRepair = $false
   if (-not $sw.enabled) {
-    Add-Finding -Severity (if($Repair){'warn'}else{'fail'}) -Check "staticWebsite.enabled" `
+    Add-Finding -Severity ($Repair ? 'warn' : 'fail') -Check "staticWebsite.enabled" `
       -Message "Static Website is disabled."
     $needsRepair = $true
   } else {
     Add-Finding -Severity 'ok' -Check "staticWebsite.enabled" -Message "enabled."
   }
   if ($sw.indexDocument -ne "index.html") {
-    Add-Finding -Severity (if($Repair){'warn'}else{'fail'}) -Check "staticWebsite.indexDocument" `
+    Add-Finding -Severity ($Repair ? 'warn' : 'fail') -Check "staticWebsite.indexDocument" `
       -Message "is '$($sw.indexDocument)', expected 'index.html'."
     $needsRepair = $true
   } else {
     Add-Finding -Severity 'ok' -Check "staticWebsite.indexDocument" -Message "index.html."
   }
   if ($sw.errorDocument_404Path -ne "404.html") {
-    Add-Finding -Severity (if($Repair){'warn'}else{'fail'}) -Check "staticWebsite.errorDocument_404Path" `
+    Add-Finding -Severity ($Repair ? 'warn' : 'fail') -Check "staticWebsite.errorDocument_404Path" `
       -Message "is '$($sw.errorDocument_404Path)', expected '404.html'."
     $needsRepair = $true
   } else {
@@ -228,7 +228,7 @@ function Test-FrontDoorEndpoint {
     Add-Finding -Severity 'warn' -Check "afd.endpoint.provisioningState" -Message "is '$($ep.prov)'."
   }
   if ($ep.state -ne "Enabled") {
-    Add-Finding -Severity (if($Repair){'warn'}else{'fail'}) -Check "afd.endpoint.enabledState" `
+    Add-Finding -Severity ($Repair ? 'warn' : 'fail') -Check "afd.endpoint.enabledState" `
       -Message "is '$($ep.state)', expected 'Enabled'."
     if ($Repair) {
       az afd endpoint update `
