@@ -175,7 +175,7 @@ if (-not $SkipFrontDoorPurge -and
     -ExplicitPaths $PurgePaths `
     -UploadedFiles $uploadedFiles `
     -UseIncrementalSync $useIncrementalSync
-  Write-Host ("Front Door purge: {0}" -f ($purgeTargets -join ", ")) -ForegroundColor Cyan
+  Write-Host ("Front Door purge (async): {0}" -f ($purgeTargets -join ", ")) -ForegroundColor Cyan
 
   $purgeArgs = @(
     "afd", "endpoint", "purge",
@@ -183,7 +183,7 @@ if (-not $SkipFrontDoorPurge -and
     "--profile-name", $FrontDoorProfileName,
     "--endpoint-name", $FrontDoorEndpointName,
     "--content-paths"
-  ) + $purgeTargets + @("-o", "none")
+  ) + $purgeTargets + @("--no-wait", "-o", "none")
 
   & az @purgeArgs
   if ($LASTEXITCODE -ne 0) {

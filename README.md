@@ -150,6 +150,7 @@ python scripts\comicbook.py publish --series seven-wonders --book lighthouse --a
 - 只上传这些文件（或这些目录下的文件）
 - 只 purge 对应的 Front Door 路径
 - 不再对整个 `site/` 做全量上传和 `/*` 全站 purge
+- Front Door purge 会异步提交，通常比原来的长轮询返回更快
 
 部署脚本会在上传前恢复 Azure Static Website 的关键配置：
 
