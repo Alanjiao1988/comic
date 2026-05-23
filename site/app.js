@@ -251,6 +251,14 @@ const LIBRARY = {
         },
       ],
     },
+    {
+      id: 'indus-valley',
+      title: '古文明穿越之旅 · 古印度篇',
+      subtitle: '西蒙、米拉、托比和诺诺接续两河篇的远方方形印章，来到印度河流域，跟随穆罗和米娜瓦探索摩亨佐-达罗、哈拉帕与古城里的工程智慧。',
+      label: 'Ancient India',
+      books: [
+      ],
+    },
   ],
 };
 
