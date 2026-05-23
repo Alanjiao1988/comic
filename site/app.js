@@ -257,6 +257,15 @@ const LIBRARY = {
       subtitle: '西蒙、米拉、托比和诺诺接续两河篇的远方方形印章，来到印度河流域，跟随穆罗和米娜瓦探索摩亨佐-达罗、哈拉帕与古城里的工程智慧。',
       label: 'Ancient India',
       books: [
+        {
+          id: 'twin-cities-seal-portal',
+          title: '方印开启双子城',
+          sequence: '第一卷',
+          summary: '两河篇留下的方形印章发光，孩子们来到印度河边，第一次认识摩亨佐-达罗和哈拉帕的上城与下城。',
+          cover: './assets/indus-valley/twin-cities-seal-portal/cover.jpg',
+          pdf: './assets/indus-valley/pdf/twin-cities-seal-portal.pdf',
+          pages: pagesWithCover('./assets/indus-valley/twin-cities-seal-portal/cover.jpg', 'twin-cities-seal-portal', 22, 'indus-valley'),
+        },
       ],
     },
   ],

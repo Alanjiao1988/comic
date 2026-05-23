@@ -8,6 +8,7 @@ param(
   [string]$FrontDoorUrl = "https://comicreader199280-cn-fwa9hjdpdpbkdpb0.b02.azurefd.net/",
   [switch]$SkipFrontDoorPurge,
   [string[]]$IncludePaths = @(),
+  [string]$IncludePathsFile = "",
   [string[]]$PurgePaths = @()
 )
 
@@ -19,6 +20,14 @@ if (-not (Test-Path -LiteralPath $SourcePath)) {
 
 $container = '$web'
 $sourceRoot = (Resolve-Path -LiteralPath $SourcePath).Path
+
+if (-not [string]::IsNullOrWhiteSpace($IncludePathsFile)) {
+  if (-not (Test-Path -LiteralPath $IncludePathsFile)) {
+    throw "Include paths file not found: $IncludePathsFile"
+  }
+  $IncludePaths += Get-Content -LiteralPath $IncludePathsFile |
+    Where-Object { -not [string]::IsNullOrWhiteSpace($_) }
+}
 
 function Normalize-RelativeSitePath {
   param([string]$PathValue)

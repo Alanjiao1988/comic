@@ -11,6 +11,7 @@ synced.
 from __future__ import annotations
 
 import argparse
+import tempfile
 import shutil
 import subprocess
 import sys
@@ -182,20 +183,26 @@ def cmd_publish(args: argparse.Namespace) -> int:
         die(f"sync script not found: {SYNC_AZURE_PS1}")
     pwsh = _pwsh_executable()
     include_paths = _deploy_include_paths(args.series, args.book, book_files, has_pdf)
-    cmd = [
-        pwsh,
-        "-NoProfile",
-        "-ExecutionPolicy",
-        "Bypass",
-        "-File",
-        str(SYNC_AZURE_PS1),
-        "-IncludePaths",
-        *include_paths,
-    ]
-    info(f"running: {' '.join(cmd)}")
-    proc = subprocess.run(cmd)
-    if proc.returncode != 0:
-        die(f"sync-azure.ps1 exited with code {proc.returncode}")
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", delete=False, suffix=".txt") as fh:
+        fh.write("\n".join(include_paths) + "\n")
+        include_paths_file = fh.name
+    try:
+        cmd = [
+            pwsh,
+            "-NoProfile",
+            "-ExecutionPolicy",
+            "Bypass",
+            "-File",
+            str(SYNC_AZURE_PS1),
+            "-IncludePathsFile",
+            include_paths_file,
+        ]
+        info(f"running: {' '.join(cmd)}")
+        proc = subprocess.run(cmd)
+        if proc.returncode != 0:
+            die(f"sync-azure.ps1 exited with code {proc.returncode}")
+    finally:
+        Path(include_paths_file).unlink(missing_ok=True)
     info(
         "deployed. Site: https://comicreader199280.z7.web.core.windows.net/ "
         "(may take a moment to propagate)"
