@@ -1,0 +1,108 @@
+{
+  "slug": "indus-valley",
+  "topic": "古文明穿越之旅：古印度 · 印度河流域篇（成熟哈拉帕期，约 BCE 2600-1900）——从两河远方方形印章接力，探访摩亨佐-达罗、哈拉帕与未解读文字之谜。",
+  "title": "古文明穿越之旅 · 印度河流域篇",
+  "subtitle": "西蒙、米拉、托比和诺诺接续两河篇的远方方形印章，跟随会蹦跶的小印章穆罗和城市向导米娜瓦，走进摩亨佐-达罗与哈拉帕，发现泥砖网格城、排水系统、大公共浴池、未解读文字、标准砝码、串珠工坊、远途贸易与文明变迁的线索。",
+  "label": "Indus Valley",
+  "target_age": "6-8",
+  "art_style": "warm cinematic painterly children's-book illustration in the visual style of the attached reference images. Body pages are HORIZONTAL 16:9 (1536x864-ish) four-panel 2x2 comic pages with thick warm brown panel borders. Top-left of panel 1 always has a small square seal-shaped plaque labelled '第N组：<chapter title>' with a tiny bead-and-seal icon. Speech bubbles are hand-painted soft cream / clay-white shapes holding short Simplified Chinese dialog. Cover pages are SINGLE hero panels (NOT 4-panel grid) with the chapter title rendered directly on the image in large warm-gold glittering brush-stroke Chinese calligraphy near the top centre, plus a small beige scroll banner just below for the subtitle, plus a small square-seal plaque top-left for the series label. Palette lock: warm sandstone yellow + indigo-blue watercolor + carnelian orange, with baked mud-brick terracotta, pale river blue, shell white and muted copper. Architecture lock: rectangular mud-brick buildings, flat roofs, square courtyards, upper-town / lower-town silhouettes, grid streets, covered drains, wells, Great Bath steps, granary platforms, bead workshops and river / sea trade docks. Decoration lock: square seal borders, unicorn-bull / zebu-style seal motifs, tiny undeciphered Indus marks as abstract signs only, carnelian bead strings, shell bangles, pipal / bodhi leaf silhouettes, wave-and-dot drainage patterns. Mood is clean, bright, investigative, cooperative and kid-safe; show evidence, maps, measuring weights and hands-on workshops rather than palaces or battles.",
+  "negative_style": "NO logos, NO copyrighted characters, NO scary faces, NO violence, NO battles, NO sacrifice, NO real religious worship imagery, NO modern objects, NO Latin or English or pinyin text in body panels. Reject over-saturated 'curry color' palettes; keep warm sandstone, indigo watercolor and carnelian accents. NO modern India stereotypes or later clothing / architecture: no sari, no lehenga, no bindi, no nose ring, no Bollywood poses, no temple domes, no Taj-Mahal-like domes, no modern markets, no smartphones or cameras. NO later Hindu or Buddhist symbols: no om sign, no swastika, no Shiva lingam, no Buddha image, no stupas, no Vedic fire altar focus. Do not draw Devanagari, Sanskrit, Brahmi, Arabic, Persian or readable modern scripts; Indus marks must stay tiny, abstract and undeciphered. Do not claim the Indus script has been read; characters may observe and make careful guesses only. Do not portray named kings, armies, priests, caste, or empire politics. Avoid claiming one civilization invented everything alone; show trade, comparison, uncertainty and environmental change carefully. NEVER add characters, animals, or objects that are not explicitly described in the panel prompt. Keep the three human kids' outfits (Simon, Mira, Toby) IDENTICAL across every panel and every book, and keep Nono's appearance IDENTICAL — Nono is a small BROWN POODLE DOG at the kids' feet, NOT a 4th human child. CRITICAL: each named character (Simon / Mira / Toby / Nono / Muhro / Minawa / NPC) may appear AT MOST ONCE per panel; NEVER draw the same character twice in one panel. When a scene shows 'the kids' or 'children', that means EXACTLY 3 recurring human kids (Simon, Mira, Toby), not 4. Nono is a DOG, not a child.",
+  "character_bible": [
+    {
+      "name": "西蒙 / Simon",
+      "description": "physical: 好奇的少年学者，约 8 岁，身高约 125 厘米；浅褐色皮肤，棕色蓬松短卷发（有几缕翘起的小卷），黑色大眼睛，左脸颊一颗小痣，露齿微笑；身穿米白色短袖宽松上衣，外套深棕色无袖皮背心（带 2 颗木扣），腰束褐色编织腰带；右肩斜挎一个棕色皮质书包（书包正面有古文明几何花纹刻印），腰侧挂一支磨光铜笔；脖子上松松围一条蓝绿色 / 蓝灰色三角形围巾，围巾下摆露出蓝色民族风纹样；下穿深褐色棉麻短裤到膝；脚穿棕色皮带凉鞋，鞋带绑到小腿。personality: 细心、爱记录、会把陌生符号画下来再比较证据。signature_prop: 削尖木铅笔 + 棕色皮质书包里的方形印章临摹纸。do_not: 不要改发型、肤色、服装、围巾颜色或左脸小痣；不要穿现代衣服、盔甲、印度本地服饰或王子装；不要让他读懂印度河文字，只能观察和猜测。",
+      "anchor": "simon-scholar-blue-scarf"
+    },
+    {
+      "name": "米拉 / Mira",
+      "description": "physical: 勇敢的向导女孩，约 8 岁，身高约 123 厘米；浅褐色皮肤，乌黑长发编成右肩前的粗辫子，辫子上系一个浅米色蝴蝶结小布带，发际线戴薄薄一条深绿色额绳，两只耳朵各戴一只小金色圆环耳环；大眼睛黑亮微笑；身穿米白色棉麻短袖连衣裙，胸前与下摆有深棕色民族风方格 / 莲花刺绣，腰束深棕色宽布腰带打松散结；脖子上系一条橘色三角丝巾；右肩斜挎棕色皮质小斜挎包，腰侧另挂一只小皮挎包；脚穿棕色皮带凉鞋。personality: 沉稳、会看地图、常把大问题拆成路线和观察点。signature_prop: 莎草纸地图 + 保存两河方形印章线索的小地图袋。do_not: 不要改成现代女孩、不要戴莎丽/纱巾/额点/鼻环/寺庙首饰；不要把橘色围巾画成红色或粉色；不要让她成为本地公主或祭司。",
+      "anchor": "mira-guide-orange-scarf"
+    },
+    {
+      "name": "托比 / Toby",
+      "description": "physical: 好奇的小发明家，约 7 岁，身高约 118 厘米；浅褐色皮肤，黑色蓬松短卷发（比西蒙更浓密），圆脸大眼，露齿大笑；脖子上松松围一条蓝灰色三角围巾；身穿米白色棉麻短袖宽上衣，外套深棕色皮质工匠围裙背带；腰束宽棕色皮带，皮带上挂一个开口工具皮套和一卷棕色细麻绳；下穿深褐色棉麻短裤到膝；脚穿棕色皮带凉鞋；手腕戴铜色护腕。personality: 爱动手、爱比较工具和结构，看到排水沟、砝码和玩具车会立刻想拆解原理。signature_prop: 大型黄铜齿轮 / 小指南针 + 一小段测量麻绳。do_not: 不要画成西蒙的双胞胎；托比没有脸颊痣、不是棕发、不是皮背心；不要穿现代工装、盔甲或本地王族衣服；不要让他发明超出时代的机器。",
+      "anchor": "toby-inventor-olive-suspenders"
+    },
+    {
+      "name": "诺诺 / Nono",
+      "description": "physical: 聪明的棕色泰迪小狗（玩具贵宾犬幼犬大小），肩高约 25 厘米；通体巧克力色蓬松卷毛，圆头大眼，黑色小鼻子，粉红色小舌头吐出；脖子上系深蓝色短皮项圈，项圈上挂一枚铜色圆形吊牌（吊牌上刻浅浮雕太阳 / 罗盘图案）；四条小短腿，毛茸茸小尾巴卷起来。personality: 灵敏机智，靠嗅觉发现印章、排水口和串珠工坊的线索；不会说人话，但会用动作提醒大家。signature_prop: 深蓝项圈 + 铜色圆形太阳罗盘吊牌，会在方形印章靠近时轻轻发光。do_not: 诺诺永远是小狗，不是人类小孩，不会直立行走，不穿衣服，不戴头巾或首饰，不出现对话气泡；不要把它画成白狗、黄狗、狼、狐狸或玩具熊。",
+      "anchor": "nono-brown-poodle-bell"
+    },
+    {
+      "name": "穆罗 / Muhro (会说话的独角兽方形印章)",
+      "description": "physical: 本篇核心本地文明使者；一枚手掌大小、约 8 厘米见方的方形皂石印章，奶白石灰色表面带柔和靛蓝水彩阴影，四角圆润，边缘有轻微磨损；正面刻着印度河式'独角兽'公牛侧影、一个小祭台形符号和 4-5 个无法解读的短小几何刻痕，刻痕只像图案不构成可读文字；背面有小凸钮；没有人类四肢，但能像小石子一样轻轻蹦跶、翻面，并从刻线里发出温暖金光。personality: 俏皮、爱卖关子、比两河泥泥更活泼，会把印章图案'变出来'演示给孩子看，但总提醒大家'不能乱翻译'。signature_prop: 方形独角兽印章本体 + 空中浮现的靛蓝印痕。do_not: 不要画成真正活牛、长角怪兽、圆筒印章、金属徽章、手机图标或护身符；不要添加人类手脚、翅膀、皇冠、宗教光环或可读文字；不要出现 Devanagari / 梵文 / 现代印度符号；不要让穆罗直接读懂印度河文字。",
+      "anchor": "muhro-square-unicorn-seal"
+    },
+    {
+      "name": "米娜瓦 / Minawa (印度河城市小向导)",
+      "description": "physical: 印度河流域小女孩，约 8 岁，身高约 122 厘米；小麦色皮肤，黑色微卷长发分成两条低低的短辫，辫尾用靛蓝棉线扎住；大眼睛、鼻梁圆润、笑容清爽；身穿未染本白棉麻及膝短袍，领口和下摆有很窄的靛蓝几何边，腰间系一条细棕绳；脖子戴一串红玉髓橙、贝壳白和青金石蓝交错的小珠项链；左手腕戴两只朴素小铜镯，右肩背一个小棉布工具袋，脚穿简单棕色皮凉鞋。personality: 亲切、实际、城市方向感极好，擅长带大家走网格街道、看排水口、拜访串珠工坊；遇到未知问题会说'我们先看证据'。signature_prop: 红玉髓串珠样本 + 小方形石砝码。do_not: 不要给她穿莎丽、纱丽披肩、现代校服、宝莱坞服装、王族珠宝、额点、鼻环、华丽金冠或寺庙舞者服；不要让她做宗教手势、成为公主/女祭司/女神；不要画成成人；不要使用任何后世印度教或佛教符号。",
+      "anchor": "minawa-indus-bead-guide"
+    }
+  ],
+  "books": [
+    {
+      "id": "twin-cities-seal-portal",
+      "title": "方印开启双子城",
+      "sequence": "第一卷",
+      "summary": "两河篇留下的方形印章发光，孩子们来到印度河边，第一次认识摩亨佐-达罗和哈拉帕的上城与下城。",
+      "page_count": 22,
+      "plot_synopsis": "入口接续两河 Book 6《热闹集市的远方印章》和 Book 8《泥板图书馆和故事王》：米拉地图袋里的方形印章临摹图、诺诺的太阳罗盘吊牌与泥泥留下的'远方朋友'线索一起发光。会蹦跶的方形印章穆罗出现，把大家送到成熟哈拉帕期的印度河流域（约 BCE 2600-1900），并介绍城市小向导米娜瓦。孩子们在同一张时间轴和地图上比较摩亨佐-达罗与哈拉帕，发现两座相距很远的城市都有上城 / 下城、方正街区、泥砖平台和相似规划，明白'双子城'不是复制粘贴，而是共享城市习惯与技术网络。结尾他们站在一条整齐街道前，穆罗提示：真正厉害的线索藏在脚下的砖和水道里。"
+    },
+    {
+      "id": "brick-drain-city",
+      "title": "会排水的泥砖城市",
+      "sequence": "第二卷",
+      "summary": "标准烧砖、网格街道、家用水井和覆盖排水沟，让孩子们看见城市规划怎样照顾公共卫生。",
+      "page_count": 22,
+      "plot_synopsis": "一场突来的小雨让托比担心泥砖街道会变成泥汤，米娜瓦却带大家沿着直街、横巷、门前台阶和盖板排水沟一路观察。孩子们用一块块 1:2:4 比例的标准烧砖拼出墙角，比较大小统一的砖为什么容易修路、盖房和维护水道。诺诺在一户人家的浴室排水口前闻到线索，穆罗把地下排水沟的剖面变成安全的小模型，让大家理解'全城地下都有水路在工作'不是魔法，而是很多家庭和街区一起遵守的工程规则。结尾他们把堵住的小沟清开，城市雨后仍然干净，下一条水线通向一座更大的公共浴池。"
+    },
+    {
+      "id": "great-bath-granary",
+      "title": "大浴池和大粮仓",
+      "sequence": "第三卷",
+      "summary": "孩子们在大公共浴池和粮仓平台旁学习，公共空间需要许多人一起维护和分工。",
+      "page_count": 22,
+      "plot_synopsis": "穆罗带孩子们走上摩亨佐-达罗上城的大公共浴池台阶，水面映出靛蓝天空，旁边有换衣小间、砖砌池壁和排水口。故事避免把它说成确定的宗教仪式，而是让孩子从防水砖缝、进水出水、清扫工具和排队规则中理解公共空间怎样服务集体生活。随后米娜瓦带大家看粮仓 / 大平台的可能功能：谷物、搬运、通风、记录和分配都需要合作。结尾西蒙写下'我们不一定知道他们怎么称呼这里，但能看见他们怎样一起生活'，穆罗提示下一卷要面对更难的问题：印章上的小符号谁也读不懂。"
+    },
+    {
+      "id": "unread-seal-script",
+      "title": "读不懂的方形印章",
+      "sequence": "第四卷",
+      "summary": "方形印章和印度河文字至今未被解读，孩子们学会区分'证据'与'猜测'。",
+      "page_count": 22,
+      "plot_synopsis": "孩子们来到印章工匠的小摊，看见独角兽样公牛、瘤牛、犀牛、象、鱼形符号和短短几枚几何刻痕。穆罗兴奋地把图案投到空中，却认真声明：'我能演示图案，不能乱翻译文字。'西蒙、米拉和托比把印章与两河圆筒印章放在同一张比较表上，猜测它们可能与身份、货物、地点或管理有关，但每个猜测都贴上'可能'标签。结尾他们给孩子读者留下一个小侦探任务：未解读不等于没意义，真正的考古需要耐心、证据和诚实。"
+    },
+    {
+      "id": "weights-bead-workshop",
+      "title": "砝码和串珠工坊",
+      "sequence": "第五卷",
+      "summary": "标准砝码、度量衡和红玉髓串珠工坊，把贸易前的'量一量'变成可见的数学游戏。",
+      "page_count": 22,
+      "plot_synopsis": "米娜瓦把大家带进串珠工坊：红玉髓被加热、切割、打孔、磨圆，贝壳和青金石蓝珠排成颜色节奏。托比想随手换珠子，却发现每袋材料都要先放在天平上，用一组小石砝码称量；西蒙注意到不同城市出土的砝码大小很有规律。孩子们通过'两小块等于一大块'的游戏理解标准度量衡怎样减少争吵、帮助工匠和商人合作。结尾一串红玉髓橙珠、青金石蓝珠和方形印章一起装进货包，准备顺着河流走向海边。"
+    },
+    {
+      "id": "sea-route-to-ur",
+      "title": "单峰牛印章去远方",
+      "sequence": "第六卷",
+      "summary": "从河港到海湾，孩子们追踪一枚单峰牛 / 独角兽印章怎样经过远途贸易来到两河的乌尔。",
+      "page_count": 22,
+      "plot_synopsis": "这一卷直接回应两河篇的远方印章伏笔：穆罗让自己的一枚印痕与乌尔集市的方形印章临摹图重合，孩子们终于确认'远方朋友'来自印度河流域。米娜瓦带他们从河边码头到海边港口，观察船只、贝壳、棉布、铜、红玉髓、青金石和装货泥封；地图上出现印度河、波斯湾与两河之间的交换路线。故事强调贸易不是单向征服，而是许多港口、商人和工匠接力交换本地没有的东西。结尾一枚方形单峰牛 / 独角兽印章的印痕被安全封在货包上，画面轻轻闪回乌尔市场，完成两河 Book 6 的回环。"
+    },
+    {
+      "id": "children-toys-cart",
+      "title": "孩子们的玩具车",
+      "sequence": "第七卷",
+      "summary": "动物玩具、双轮小车、弹珠和跳格子游戏，让孩子们看见古城里的儿童也会玩、会想象、会学习。",
+      "page_count": 22,
+      "plot_synopsis": "考古线索不只来自大建筑：诺诺在一条小巷里发现泥土动物玩具、带轮小车、圆圆弹珠和刻在地上的游戏格。米娜瓦邀请西蒙、米拉、托比一起玩安全的古城儿童游戏：推双轮小车绕过砖块、用弹珠比距离、在方格里跳来跳去，同时比较哪些规则和今天的游戏相像。穆罗把玩具车和真实牛车并排演示，孩子们发现玩具能模仿大人的世界，也能帮助孩子练习观察、合作和想象。结尾大家把一颗小弹珠放进回忆袋，穆罗的笑容却慢慢变安静：城市也会长大、改变、搬家。"
+    },
+    {
+      "id": "river-changes-clue",
+      "title": "河流改道的告别谜",
+      "sequence": "第八卷",
+      "summary": "印度河文明的衰落没有单一答案；河流改道、气候变化和城市网络改变，让人们把文化带向新的地方。",
+      "page_count": 22,
+      "plot_synopsis": "终卷用温柔的侦探方式讲'文明衰落之谜'：孩子们回到时间轴，看见一些城市变小、一些街道安静、一些人带着种子、珠子、陶器习惯和故事迁往新的村镇。穆罗和米娜瓦解释，学者仍在研究可能原因：河流改道、季风和气候变化、贸易路线调整、城市维护变难；不要把它说成突然消失或单一灾难。故事轻轻留扣到后续：印度河之后，南亚会进入新的历史阶段（未来可开'古印度第二阶段 · 吠陀篇'，但本卷不画后世宗教符号）；同时远方地图亮起下一站候选——黄河商周的青铜与甲骨，或安纳托利亚赫梯的铁与条约，具体由后续审阅决定。结尾明确 cross-series continuity：本篇接续两河 Book 6 / Book 8 的远方印章伏笔，并把主线停在 Gate 1，大纲待用户批准后才进入单卷分镜。"
+    }
+  ]
+}
