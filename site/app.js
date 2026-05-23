@@ -223,6 +223,15 @@ const LIBRARY = {
           pages: pagesWithCover('./assets/two-rivers/ziggurat-star-clock/cover.jpg', 'ziggurat-star-clock', 22, 'two-rivers'),
         },
         {
+          id: 'faraway-seal-market',
+          title: '热闹集市的远方印章',
+          sequence: '第六卷',
+          summary: '一枚陌生印章把孩子们带进贸易谜题，也为后续印度河文明埋下伏笔。',
+          cover: './assets/two-rivers/faraway-seal-market/cover.jpg',
+          pdf: './assets/two-rivers/pdf/faraway-seal-market.pdf',
+          pages: pagesWithCover('./assets/two-rivers/faraway-seal-market/cover.jpg', 'faraway-seal-market', 22, 'two-rivers'),
+        },
+        {
           id: 'laws-on-stone',
           title: '规则写在石头上',
           sequence: '第七卷',
