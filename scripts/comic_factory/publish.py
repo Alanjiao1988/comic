@@ -39,11 +39,11 @@ def _pwsh_executable() -> str:
     return ""  # unreachable
 
 
-def _promote_draft_to_assets(series: str, book: str) -> bool:
+def _promote_draft_to_assets(series: str, book: str) -> tuple[List[str], bool]:
     """Move drafts/<series>/<book>/* into site/assets/<series>/<book>/* and PDF.
 
-    Returns True if a PDF was promoted, False otherwise. Refuses to clobber
-    an existing live asset directory unless it's empty.
+    Returns the moved book filenames and whether a PDF was promoted. Refuses to
+    clobber an existing live asset directory unless it's empty.
     """
 
     src_book = draft_book_dir(series, book)
@@ -91,7 +91,19 @@ def _promote_draft_to_assets(series: str, book: str) -> bool:
         except OSError:
             pass
 
-    return has_pdf
+    return moved, has_pdf
+
+
+def _live_book_files(book_dir: Path) -> List[str]:
+    return sorted(child.name for child in book_dir.iterdir() if child.is_file())
+
+
+def _deploy_include_paths(series: str, book: str, book_files: List[str], has_pdf: bool) -> List[str]:
+    paths = [f"assets/{series}/{book}/{name}" for name in book_files]
+    if has_pdf:
+        paths.append(f"assets/{series}/pdf/{book}.pdf")
+    paths.append("app.js")
+    return paths
 
 
 def cmd_publish(args: argparse.Namespace) -> int:
@@ -142,10 +154,11 @@ def cmd_publish(args: argparse.Namespace) -> int:
             f"Run `generate` first."
         )
     if src_cover.exists():
-        has_pdf = _promote_draft_to_assets(args.series, args.book)
+        book_files, has_pdf = _promote_draft_to_assets(args.series, args.book)
     else:
         # Idempotent re-publish path (drafts were already promoted earlier).
         info(f"draft already promoted; re-using existing {dst_book}")
+        book_files = _live_book_files(dst_book)
         has_pdf = (asset_pdf_dir(args.series) / f"{args.book}.pdf").exists()
     info(f"PDF for this book: {'yes' if has_pdf else 'no'}")
 
@@ -168,7 +181,17 @@ def cmd_publish(args: argparse.Namespace) -> int:
     if not SYNC_AZURE_PS1.exists():
         die(f"sync script not found: {SYNC_AZURE_PS1}")
     pwsh = _pwsh_executable()
-    cmd = [pwsh, "-NoProfile", "-ExecutionPolicy", "Bypass", "-File", str(SYNC_AZURE_PS1)]
+    include_paths = _deploy_include_paths(args.series, args.book, book_files, has_pdf)
+    cmd = [
+        pwsh,
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        str(SYNC_AZURE_PS1),
+        "-IncludePaths",
+        *include_paths,
+    ]
     info(f"running: {' '.join(cmd)}")
     proc = subprocess.run(cmd)
     if proc.returncode != 0:

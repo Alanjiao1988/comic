@@ -95,8 +95,8 @@ cd site; python -m http.server 5176
 # ---------- 发布 ----------
 python scripts\comicbook.py publish --series seven-wonders --book lighthouse --dry-run
 # 看 app.js diff；满意了再正式跑（不带 --dry-run）：
-python scripts\comicbook.py publish --series seven-wonders --book lighthouse
-# 会自动 patch site\app.js 并调 scripts\sync-azure.ps1
+python scripts\comicbook.py publish --series seven-wonders --book lighthouse --approved
+# 会自动 patch site\app.js，并只同步这一本书的变更文件到 Azure
 # 如果只想 patch 不部署：--no-deploy
 ```
 
@@ -133,6 +133,23 @@ python scripts\comicbook.py publish --series seven-wonders --book lighthouse
 ```powershell
 .\scripts\sync-azure.ps1
 ```
+
+只同步某次 hotfix / 某一本书的变更文件：
+
+```powershell
+.\scripts\sync-azure.ps1 `
+  -IncludePaths `
+    "app.js" `
+    "assets/ancient-egypt/tomb-secrets/page-01.jpg" `
+    "assets/ancient-egypt/tomb-secrets/page-01.png" `
+    "assets/ancient-egypt/tomb-secrets/storyboard.json"
+```
+
+传入 `-IncludePaths` 时，脚本会：
+
+- 只上传这些文件（或这些目录下的文件）
+- 只 purge 对应的 Front Door 路径
+- 不再对整个 `site/` 做全量上传和 `/*` 全站 purge
 
 部署脚本会在上传前恢复 Azure Static Website 的关键配置：
 
