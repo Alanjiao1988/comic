@@ -5,6 +5,8 @@
 > prompt、改 `app.js`、跑 `az` 命令，而是按下面的流水线驱动
 > `scripts/comicbook.py` 这条 CLI。
 
+> **📘 长期规划路线图**：起草新系列前，先读 [`docs/series-roadmap.md`](docs/series-roadmap.md)，它定义了"古文明之旅"整套书的篇章顺序、slug 命名、教育主题线，以及跨篇角色一致性原则。
+
 ## 这个 repo 是什么
 
 `comic-reader` 是给小孩看的漫画书阅读站，已部署到
