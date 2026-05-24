@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-05-24',
+  updatedAt: '2026-05-25',
   series: [
     {
       id: 'seven-wonders',
@@ -272,7 +272,7 @@ const LIBRARY = {
           sequence: '第二卷',
           summary: '标准烧砖、网格街道、家用水井和覆盖排水沟，让孩子们看见城市规划怎样照顾公共卫生。',
           cover: './assets/indus-valley/brick-drain-city/cover.jpg',
-          pdf: './assets/indus-valley/pdf/brick-drain-city.pdf',
+          pdf: null,
           pages: pagesWithCover('./assets/indus-valley/brick-drain-city/cover.jpg', 'brick-drain-city', 22, 'indus-valley'),
         },
       ],
