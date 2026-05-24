@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-05-23',
+  updatedAt: '2026-05-24',
   series: [
     {
       id: 'seven-wonders',
@@ -265,6 +265,15 @@ const LIBRARY = {
           cover: './assets/indus-valley/twin-cities-seal-portal/cover.jpg',
           pdf: './assets/indus-valley/pdf/twin-cities-seal-portal.pdf',
           pages: pagesWithCover('./assets/indus-valley/twin-cities-seal-portal/cover.jpg', 'twin-cities-seal-portal', 22, 'indus-valley'),
+        },
+        {
+          id: 'brick-drain-city',
+          title: '会排水的泥砖城市',
+          sequence: '第二卷',
+          summary: '标准烧砖、网格街道、家用水井和覆盖排水沟，让孩子们看见城市规划怎样照顾公共卫生。',
+          cover: './assets/indus-valley/brick-drain-city/cover.jpg',
+          pdf: './assets/indus-valley/pdf/brick-drain-city.pdf',
+          pages: pagesWithCover('./assets/indus-valley/brick-drain-city/cover.jpg', 'brick-drain-city', 22, 'indus-valley'),
         },
       ],
     },
