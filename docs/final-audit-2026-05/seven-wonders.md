@@ -20,7 +20,7 @@
 
 ---
 
-## 🔴 11 处确认的 HARD 错误（按书+页定位）
+## 🔴 9 处确认的 HARD 错误（按书+页定位）
 
 | # | 书 | 页 | 错误 | 类型 |
 |---|---|---|---|---|
@@ -29,12 +29,12 @@
 | 3 | artemis-temple | p15 | 阿尔忒弥斯被画成活体神，没用神像表现 | 历史/叙事 |
 | 4 | artemis-temple | p22 | 4 个孩子同框 | 角色违规 |
 | 5 | pyramids | p08 | 阿努比斯被画成活体神 | 历史错误 |
-| 6 | pyramids | p15 | 分镜标签里出现阿拉伯数字 "1 2 3 4 5" | 文字违规 |
-| 7 | pyramids | p20 | 格内编号错"1、1、3、4"（重复1） | 文字违规 |
-| 8 | mausoleum | 整册 | 整册画风跑成 chibi / 萌系，与系列基线断裂 | 风格违规 |
-| 9 | new-journey | cover | 直接克隆了 `cover-style.jpg` | 设计违规 |
-| 10 | new-journey | p16 | **黑斗篷持杖人物，不适合 6-8 岁** | 🚨 安全违规 |
-| 11 | alexandria | p22 | 4 个孩子同框 | 角色违规 |
+| 6 | mausoleum | 整册 | 整册画风跑成 chibi / 萌系，与系列基线断裂 | 风格违规 |
+| 7 | new-journey | cover | 直接克隆了 `cover-style.jpg` | 设计违规 |
+| 8 | new-journey | p16 | **黑斗篷持杖人物，不适合 6-8 岁** | 🚨 安全违规 |
+| 9 | alexandria | p22 | 4 个孩子同框 | 角色违规 |
+
+> 已按新口径降级移除：page-15/p20/olympia p17 等"分镜内出现阿拉伯数字标签"。孩子级别不影响阅读主题。
 
 ---
 
@@ -48,8 +48,6 @@
 - cover：标题"章"非"卷"；金字塔无阶梯（正确）但石灰岩外壳不明显
 - page-01：标题区为卷轴+圆徽章，不是规定的左上木牌
 - page-02~19：全系列角色漂移共性问题，米拉无右肩辫
-- **page-15**：阿拉伯数字 "1 2 3 4 5" 入分镜标签
-- **page-20**：格位编号错误"1、1、3、4"
 - page-21：托比手持书本而非工具
 - page-22：西蒙新增未定义铜徽章；金字塔幻象历史正确
 
@@ -64,7 +62,6 @@
 
 ### olympia（第四卷 奥林匹亚）
 - cover：三主角改成希腊服装；西蒙黑发无痣；米拉无橘围巾；托比无工匠装备（角色漂移）
-- page-17：格内多余 "1/2/3/4" 编号入图（**文字违规**）
 - page-12：宙斯像室内、坐姿、金象牙表现正确（亮点）
 - 其他页：模型自加了赫尔墨斯/尼刻/赫准斯托斯/猫头鹰等背景配角，按"环境一致"标准不视为问题
 
@@ -167,7 +164,7 @@
 
 封面规则：单张 16:9 主英雄构图，不是分镜格；标题精确为「第N卷：<标题>」金色大字；左上必须有系列木牌；只能 3 孩子 + 1 狗，不允许第 4 个孩子。
 
-正文页规则：16:9 横版 2×2 四格漫画；暖棕色边框；左上木牌（图内）"第N组：<标题>"；羊皮纸对话框；**仅简体中文**；禁止拉丁字母、拼音、乱码、镜像字、阿拉伯数字。
+正文页规则：16:9 横版 2×2 四格漫画；暖棕色边框；左上木牌（图内）"第N组：<标题>"；羊皮纸对话框；对话框尽量用简体中文。**允许**：少量符合时代的非中文符号、主角带来的现代道具上的文字、单词级拉丁字符、分镜内的小段数字标签。**禁止**：大段乱码、镜像中文、长串无意义字符堆叠。
 
 绝对禁止：
 - 同一格主角重复出现（4 个孩子同框 = 违规）
@@ -181,6 +178,8 @@
 - 诺诺被画成猫/狼/熊/孩子
 - 多余的腿/尾/手指
 - 黑斗篷神秘人、骷髅、暴力意象
+
+说明：孩子们是穿越者，他们随身的现代道具（磁罗盘、笔记本、铅笔、望远镜等）出现在画面里是合理的，不视为穿越违和。
 
 历史锁：
 - 金字塔：光滑石灰岩外壳，非阶梯式，无金顶
@@ -208,7 +207,7 @@ Keep these four anchors IDENTICAL in every image (regenerate if violated):
 
 Covers: single 16:9 hero image (NOT panels), title EXACTLY "第N卷：<标题>" in large golden Chinese text, series wooden plaque in top-left. ONLY 3 children + 1 dog. NEVER a 4th child.
 
-Body pages: 16:9 horizontal 2x2 comic, warm brown borders, upper-left in-image wooden plaque "第N组：<标题>", parchment speech bubbles, SIMPLIFIED CHINESE ONLY. NO Latin letters, NO pinyin, NO gibberish, NO mirrored text, NO Arabic digits in panel labels.
+Body pages: 16:9 horizontal 2x2 comic, warm brown borders, upper-left in-image wooden plaque "第N组：<标题>", parchment speech bubbles. Speech bubbles SHOULD use SIMPLIFIED CHINESE. ALLOWED: small period-appropriate non-Chinese symbols, short text on modern props the time-traveler kids brought, single-word Latin labels, small numeric labels inside panels. FORBIDDEN: large gibberish blocks, mirrored Chinese, long meaningless character runs.
 
 ABSOLUTELY FORBIDDEN:
 - Duplicated main characters in one panel
@@ -223,7 +222,7 @@ ABSOLUTELY FORBIDDEN:
 - Extra limbs, extra tails, wrong fingers
 - Black-cloaked mysterious figures, skeletons, violent imagery
 
-Note: background NPCs and minor characters are FINE as long as they match the historical era/location.
+Note: background NPCs and minor characters are FINE as long as they match the historical era/location. The kids are TIME-TRAVELERS — modern objects they personally carry (magnetic compass, notebook, pencil, binoculars) are intentional and NOT anachronisms.
 
 Historical locks:
 - Pyramids: smooth limestone casing, NOT step pyramid, NO golden capstone

@@ -8,15 +8,14 @@
 
 ---
 
-## 🚨 系列级共性问题（3 类）
+## 🚨 系列级共性问题（2 类）
 
 | # | 问题 | 影响范围 | 严重度 |
 |---|---|---|---|
 | 1 | **泥泥（系列使者）100% 拟人化** | 8/8 全部 | 🔴 严重（核心 IP bug） |
-| 2 | 跨系列污染：蓝色发光罗盘钥匙（来自七大奇迹） | 第 4 卷 | 🔴 严重 |
-| 3 | 托比围巾色漂移（蓝灰→绿/橄榄） | 多卷散发 | 🟡 中 |
+| 2 | 托比围巾色漂移（蓝灰→绿/橄榄） | 多卷散发 | 🟡 中 |
 
-> **审稿口径说明**：参见 [`README.md`](./README.md) 7 类问题标准。模型自加的背景 NPC（祭司/书吏/商人，符合两河时代）不视为问题。
+> **审稿口径说明**：参见 [`README.md`](./README.md) 7 类问题标准。模型自加的背景 NPC（祭司/书吏/商人，符合两河时代）不视为问题。主角随身的现代/穿越道具（含七大奇迹延续的蓝色罗盘钥匙）也不视为问题 —— 孩子本身是穿越者，跨系列携带剧情道具合理。
 
 ---
 
@@ -33,10 +32,10 @@
 
 **影响**：核心角色识别完全错位 — 孩子会把泥泥当成一个"小人"，而非两河文明的代表器物。
 
-### P0 · 第 4 卷（wheel-plow-animals）— 跨系列污染
+### P0 · 第 4 卷（wheel-plow-animals）— 已按新口径降级
 
-- **封面 + p22**：出现了**蓝色发光罗盘钥匙** — 这是七大奇迹系列的核心道具，跨系列污染
-- 应替换为两河文明本身的关键意象（如轮子、犁、家畜或楔形文字泥板）
+- 封面 + p22 出现的蓝色发光罗盘钥匙是七大奇迹延续到本系列的剧情道具，孩子作为穿越者随身携带合理，**不再作为修复项**
+- 泥泥从泥板里伸出手臂的问题归入上面 P0·泥泥拟人化批次
 
 ### P0 · 第 6 卷（faraway-seal-market）— 印章类型 + 角色逻辑
 
@@ -60,9 +59,8 @@
 - 泥泥拟人化（共性）
 
 ### 第 4 卷 · 轮子犁与家畜（wheel-plow-animals）
-- **cover**：🚨 蓝色发光罗盘钥匙（跨系列污染）
-- **p22**：🚨 罗盘钥匙再次出现
-- 泥泥从泥板里伸出手臂
+- 蓝色发光罗盘钥匙作为穿越者随身道具，按新口径不视为问题
+- 泥泥从泥板里伸出手臂（归入 P0·泥泥拟人化批次）
 
 ### 第 5 卷 · 法律与社会
 - **cover**：米拉戴**月桂叶头饰**（希腊化，与两河文明无关）— 应是无饰发型或两河式发带
@@ -97,10 +95,9 @@
 
 ### P0 — 必修
 1. **泥泥去拟人化**：全系列扫描，所有出现泥泥的页面重生 — 泥泥必须是一块带楔形文字的扁平黏土板，无脸、无四肢、无手臂
-2. **第 4 卷 cover + p22**：去除蓝色发光罗盘钥匙
-3. **第 6 卷 cover**：方形印章 → 圆筒印章
-4. **第 7 卷 cover**：汉谟拉比石碑补顶部沙马什授法浮雕
-5. **第 8 卷 cover**：补 lamassu 带翼人面公牛
+2. **第 6 卷 cover**：方形印章 → 圆筒印章
+3. **第 7 卷 cover**：汉谟拉比石碑补顶部沙马什授法浮雕
+4. **第 8 卷 cover**：补 lamassu 带翼人面公牛
 
 ### P1 — 单页/局部修
 - 第 2 卷 cover：壁画从埃及风改为两河风
@@ -133,16 +130,17 @@
 
 封面规则：单张 16:9 主英雄构图，突出本卷标志物（轮犁/印章/石碑/lamassu 等）。标题精确为「第N卷：<标题>」金色大字。
 
-正文页规则：16:9 横版 2×2 四格漫画，**仅简体中文**，禁止拉丁字母、拼音、阿拉伯数字入分镜标签。
+正文页规则：16:9 横版 2×2 四格漫画，对话框尽量用简体中文。**允许**：少量符合时代的非中文符号、主角带来的现代道具上的小段文字、单词级拉丁字符、分镜内的小段数字标签。**禁止**：大段乱码、镜像中文、长串无意义字符堆叠。
 
 绝对禁止（两河特定）：
 - 泥泥被画成卡通人/方块小人/有脸/有手臂
-- 跨系列污染道具（七大奇迹的蓝色发光罗盘钥匙、印度河的方形印章作为两河主角等）
 - 方形印章作为两河主角展示（两河是**圆筒印章 cylinder seal**）
 - 米拉月桂叶头饰
 - 托比围巾任何颜色不是蓝灰
 - 4 个或以上孩子同框
 - 与主角发型/服装高度相似的 NPC
+
+说明：孩子们是穿越者，他们随身的现代/穿越道具（磁罗盘、笔记本、蓝色罗盘钥匙等）出现在画面里是合理的，不视为穿越违和。
 
 历史锁：
 - 印章：两河文明 = 圆筒印章（在湿黏土上滚出连续浮雕图案）。方形印章 = 印度河文明，禁止混用
@@ -171,16 +169,17 @@ Character anchors (MUST be identical in every image):
 
 Covers: single 16:9 hero image, featuring the volume's hero artifact (wheeled plow / cylinder seal / Hammurabi stele / lamassu). Title EXACTLY "第N卷：<标题>".
 
-Body pages: 16:9 horizontal 2x2 comic, SIMPLIFIED CHINESE ONLY. NO Latin letters, NO pinyin, NO Arabic digits in panel labels.
+Body pages: 16:9 horizontal 2x2 comic. Speech bubbles SHOULD use SIMPLIFIED CHINESE. ALLOWED: small period-appropriate non-Chinese symbols, short text on modern props the time-traveler kids brought, single-word Latin labels, small numeric labels inside panels. FORBIDDEN: large gibberish blocks, mirrored Chinese, long meaningless character runs.
 
 ABSOLUTELY FORBIDDEN (Mesopotamia-specific):
 - Nini drawn as cartoon person / blocky creature / with face / with arms / with limbs
-- Cross-series contamination props (the blue glowing compass key from the Seven Wonders series; square stamp seals as Mesopotamian centerpiece)
 - Square stamp seal as the Mesopotamian hero artifact (Mesopotamia uses CYLINDER SEALS)
 - Mira wearing laurel wreath
 - Toby's scarf in any color other than blue-gray
 - 4 or more children in one frame
 - NPCs that look too similar to main characters
+
+Note: the kids are TIME-TRAVELERS. Modern/time-traveler props they personally carry (magnetic compass, notebook, the blue glowing compass-key from Seven Wonders, etc.) appearing in frame are intentional and NOT anachronisms.
 
 Historical locks:
 - Seals: Mesopotamia = CYLINDER SEAL (rolled across wet clay to make a continuous relief). Square stamp seals = Indus Valley civilization; NEVER mix
@@ -200,7 +199,7 @@ Note: background NPCs (priests, scribes, merchants) are FINE as long as they loo
 
 1. ✅ 先 view 并重生 `references/cover-style.jpg` + `panel-style.jpg`（如需）
 2. **P0 修泥泥**：写一个专项 prompt 扫全系列，所有有泥泥的页面重生
-3. P0 修 4 个封面：第 4 卷（去罗盘钥匙）+ 第 6 卷（圆筒印章）+ 第 7 卷（沙马什浮雕）+ 第 8 卷（lamassu）
+3. P0 修 3 个封面：第 6 卷（圆筒印章）+ 第 7 卷（沙马什浮雕）+ 第 8 卷（lamassu）
 4. P1 修第 2/5 卷 cover + 第 6 卷泥泥台词
 5. P2 系列级扫页：托比围巾
 
@@ -242,5 +241,5 @@ Note: background NPCs (priests, scribes, merchants) are FINE as long as they loo
 
 - **Nono**：本轮零问题，无需返工。
 - **主角分身**：3 例集中在群体俯身/拥挤构图，建议在分镜阶段限定每格仅一名同发色男孩；上述 3 格可在重出版本中重绘。
-- 其余 7 项已记录的系列级问题（Nini 拟人化、罗盘污染、托比围巾色漂移等）维持原状，不在本次扫查范围内。
+- 其余已记录的系列级问题（Nini 拟人化、托比围巾色漂移等）维持原状，不在本次扫查范围内。
 

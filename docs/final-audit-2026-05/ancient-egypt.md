@@ -28,26 +28,27 @@
 
 ---
 
-## 🔴 5 处确认的 HARD 错误（按卷+页定位）
+## 🔴 3 处确认的 HARD 错误（按卷+页定位）
 
-> **说明**：孩子级别难以辨识的历史细节（如奥西里斯戴白冠 hedjet 而非羽冠 Atef）不列入 HARD，仅在 P1 / P2 中提及。
+> **说明**：以下两类不视为问题 —
+> ① **不影响主题的拉丁文字**（如 "Sopdet" 这类单词级文字）
+> ② **主角持有的现代/穿越道具**（如托比的磁罗盘 — 孩子们本身是穿越者，带现代道具合理）
+>
+> 孩子级别难以辨识的历史细节（如奥西里斯戴白冠 hedjet 而非羽冠 Atef）也不列入 HARD，仅 P1/P2 提及。
 
 | # | 卷 | 页 | 错误 | 类型 |
 |---|---|---|---|---|
-| 1 | 1 | p17 | 对话框出现拉丁字母 "Sopdet" | 文字违规 |
-| 2 | 3 | 全册 | 吉萨金字塔被画成阶梯式（家长一眼可辨） | 历史错误 |
-| 3 | 5 | p02/p18/p20、卷 6 p13、卷 7 p13 | 托比手持**磁罗盘** — 古埃及没有磁罗盘（指南针是中国发明） | 历史错误 |
-| 4 | 5 | p20 | 日历盘上有 "N" 指北箭头+阿拉伯数字 | 文字违规 + 历史错误 |
-| 5 | 6 | p13 | 使用**沙漏** — 古埃及只有水钟（沙漏与古埃及"现代感"违和） | 历史错误 |
-| 6 | 6 | p22 | 托特头顶**漏画了**朱鹭立饰（孩子靠这个识别托特） | 角色违规 |
-| 7 | 全 7 卷 | cover | 5 人合影替代单一英雄构图 | 设计违规 |
+| 1 | 3 | 全册 | 吉萨金字塔被画成阶梯式（家长一眼可辨） | 历史错误 |
+| 2 | 6 | p13 | 场景使用**沙漏**（非主角持有，是古埃及场景器物） — 古埃及只有水钟 | 历史错误 |
+| 3 | 6 | p22 | 托特头顶**漏画了**朱鹭立饰（孩子靠这个识别托特） | 角色违规 |
+| 4 | 全 7 卷 | cover | 5 人合影替代单一英雄构图 | 设计违规 |
 
 ---
 
 ## 📕 逐卷详细问题清单
 
 ### 卷 1 · 尼罗河启程
-- **p17**：对话框中出现拉丁字母 "Sopdet"（应该是天狼星的中文转写或纯图像）
+- p17：对话框出现 "Sopdet" 拉丁字。**按新口径不视为问题**
 - 其他页：基础正常
 
 ### 卷 2 · 法老与王权
@@ -63,18 +64,18 @@
 - 涂改/学童学习场景表现好
 
 ### 卷 5 · 神话与众神
-- **p02 / p18 / p20**：托比手持**磁罗盘**（历史错误，磁罗盘是汉代发明）
-- **p20**：日历盘上有 "N" 指北箭头+阿拉伯数字（应是埃及历法符号）
+- 托比手持磁罗盘（p02/p18/p20）：**按"穿越者带现代道具"标准不视为问题**
+- p20 日历盘上的 "N" 字母与阿拉伯数字：**按新口径不视为问题**
 
 ### 卷 6 · 死亡与来世
-- p07：奥西里斯**戴白冠 hedjet**（上下埃及王冠）— 实际应戴**羽冠 Atef**。**孩子级别不易辨识，列为 P2 锦上添花**
-- **p13**：场景使用**沙漏** — 古埃及只用水钟 clepsydra；同时该页托比还拿着磁罗盘
+- p07：奥西里斯戴白冠 hedjet 而非羽冠 Atef。**孩子级别不易辨识，仅 P2 锦上添花**
+- **p13**：场景使用**沙漏**（**这是场景器物，非主角持有 — 仍视为历史错误**），古埃及只用水钟 clepsydra
 - **p22**：托特头顶**朱鹭立饰漏画** — 这是孩子识别托特的关键标志，漏掉后托特看起来像普通鸟头人
 - Nara 头顶有时被错加朱鹭立饰，与托特混淆
 
 ### 卷 7 · 收束与新启程
-- **p13**：托比磁罗盘再次出现
-- 出现**小狒狒**伙伴反复出场 — **按"环境一致"标准，狒狒在古埃及完全合理**，但建议正式收编（写入 character_bible）以便后续保持外貌一致
+- 托比磁罗盘（p13）：**按穿越者标准不视为问题**
+- 出现**小狒狒**伙伴反复出场 — 狒狒在古埃及完全合理，但建议正式收编（写入 character_bible）以便后续保持外貌一致
 
 ### 全 7 卷封面
 - **统一违例**：每卷封面都画成 5 人合影（西蒙/米拉/托比/诺诺/托特），不符合"单一英雄构图"规则
@@ -91,7 +92,7 @@
 | 吉萨金字塔 | ❌ 错 | 卷 3 画成阶梯式 |
 | 卢克索/卡纳克神庙 | ✅ 对 | 表现良好 |
 | 木乃伊制作 | ✅ 对 | 流程基本正确 |
-| 计时器物 | ❌ 错 | 卷 6 用沙漏（应水钟）；多卷磁罗盘（应无） |
+| 计时器物 | ⚠️ 部分 | 卷 6 用沙漏（场景器物，应水钟）；主角持磁罗盘按"穿越者道具"标准不视为问题 |
 | 王冠 | ⚠️ 部分 | 奥西里斯应戴 Atef 不是 Hedjet |
 | 阿努比斯主持判审场景 | ✅ 对 | 真理之羽+心脏天平正确 |
 
@@ -102,11 +103,9 @@
 ### P0 — 必修
 1. **全 7 卷封面重做**：单一英雄构图 + 本卷标志物
 2. **卷 6 部分修**：
-   - p13 沙漏 → 水钟 clepsydra + 删磁罗盘
+   - p13 沙漏（场景器物）→ 水钟 clepsydra
    - p22 托特补朱鹭立饰
-3. **卷 5 删磁罗盘**（p02 / p18 / p20）+ p20 日历盘去 "N" 字母
-4. **卷 1 p17** 去 Sopdet 拉丁字
-5. **卷 3 金字塔形态修正**：阶梯式 → 光滑面（家长一眼可辨）
+3. **卷 3 金字塔形态修正**：阶梯式 → 光滑面（家长一眼可辨）
 
 ### P1 — 系列级扫页
 - 全系列托比围巾色统一为蓝灰
@@ -139,12 +138,10 @@
 
 封面规则：单张 16:9 主英雄构图（不是 5 人合影、不是分镜），突出本卷标志物（卷 3 大金字塔、卷 4 莎草纸书吏、卷 6 死亡审判等）。标题精确为「第N卷：<标题>」金色大字。
 
-正文页规则：16:9 横版 2×2 四格漫画，**仅简体中文**，禁止拉丁字母（包括 "Sopdet"、"N"、"S"、"E"、"W"）、拼音、乱码、阿拉伯数字入分镜标签。
+正文页规则：16:9 横版 2×2 四格漫画，对话框尽量用简体中文。**允许**：少量符合时代的非中文符号、主角带来的现代道具上的小段文字、单词级拉丁字符。**禁止**：大段乱码、镜像中文、长串无意义字符堆叠。
 
 绝对禁止（古埃及特定）：
-- 磁罗盘（汉代发明，古埃及没有）
-- 沙漏（古埃及只用水钟 clepsydra）
-- 任何指北字母 N/S/E/W
+- 沙漏作为**场景器物**（古埃及只用水钟 clepsydra；主角自带的不算）
 - 吉萨金字塔画成阶梯式（应光滑面/直边）
 - 奥西里斯戴白冠 hedjet（应戴羽冠 Atef：双羽+王冠+太阳盘）
 - 托特漏画头顶朱鹭立饰
@@ -153,12 +150,14 @@
 - 4 个或以上孩子同框
 - 与主角发型/服装高度相似的 NPC
 
+说明：孩子们是穿越者，**他们随身的现代道具**（磁罗盘、笔记本、铅笔、望远镜等）出现在画面里是合理的，不视为穿越违和。
+
 历史锁：
 - 神祇正确组合：阿努比斯（豺头/胡狼头）、荷鲁斯（鹰头）、托特（朱鹭头+立饰）、奥西里斯（绿肤+Atef 冠+权杖+连枷）、伊西斯（牛角+日盘）
 - 死亡审判：阿努比斯主持，真理之羽（玛阿特之羽）对应心脏天平，旁有阿米特怪兽
-- 文字：象形文字必须是真正象形元素（不是天书）；圣书体/僧侣体/世俗体可混用，但不要混进腓尼基/拉丁字母
+- 文字：象形文字必须是真正象形元素（不是天书）；圣书体/僧侣体/世俗体可混用
 - 建筑：吉萨大金字塔光滑直边；阶梯金字塔只在塞加拉左塞尔语境出现
-- 计时：日晷或水钟 clepsydra，不要沙漏
+- 计时：场景中的计时器物应是日晷或水钟 clepsydra，不要沙漏
 - 王冠系统：白冠 hedjet（上埃及）、红冠 deshret（下埃及）、双冠 pschent（合一）、Atef（奥西里斯专属）、Nemes 头巾（图坦卡蒙式）
 ```
 
@@ -179,12 +178,10 @@ Character anchors (MUST be identical in every image):
 
 Covers: single 16:9 hero image (NOT a 5-person group photo, NOT panels), featuring the volume's hero artifact (e.g., Vol 3 = Great Pyramid; Vol 4 = scribe with papyrus; Vol 6 = weighing of the heart). Title EXACTLY "第N卷：<标题>".
 
-Body pages: 16:9 horizontal 2x2 comic, SIMPLIFIED CHINESE ONLY. NO Latin letters (including "Sopdet", "N", "S", "E", "W"), NO pinyin, NO gibberish, NO Arabic digits in panel labels.
+Body pages: 16:9 horizontal 2x2 comic. Speech bubbles SHOULD use SIMPLIFIED CHINESE. ALLOWED: small amounts of period-appropriate non-Chinese symbols, short text on modern props the time-traveler kids brought, single-word Latin labels. FORBIDDEN: large gibberish blocks, mirrored Chinese, long meaningless character runs.
 
 ABSOLUTELY FORBIDDEN (Egypt-specific):
-- Magnetic compass (invented in Han China, did NOT exist in ancient Egypt)
-- Hourglass (Egypt used only water clocks / clepsydra)
-- Any cardinal-direction letters N/S/E/W
+- Hourglass as a SCENE prop (Egypt used only water clocks / clepsydra; props the kids personally carry don't count)
 - Giza pyramids drawn as step pyramids (must be smooth-faced / straight-edged)
 - Osiris wearing white crown HEDJET (must wear ATEF: two feathers + crown + sun disc)
 - Thoth missing his head ibis crest
@@ -193,12 +190,14 @@ ABSOLUTELY FORBIDDEN (Egypt-specific):
 - 4 or more children in one frame
 - NPCs that look too similar to main characters
 
+Note: the kids are TIME-TRAVELERS. Modern objects they personally carry (magnetic compass, notebook, pencil, binoculars, etc.) appearing in frame are intentional and NOT considered anachronisms.
+
 Historical locks:
 - Deities: Anubis (jackal head), Horus (falcon head), Thoth (ibis head + crest), Osiris (green skin + Atef crown + crook + flail), Isis (cow horns + sun disc)
 - Weighing of the heart: presided by Anubis, feather of Ma'at vs heart on scales, Ammit beast nearby
-- Writing: hieroglyphs must use real hieroglyphic elements (no gibberish); hieratic/demotic OK; NEVER mix with Phoenician/Latin letters
+- Writing: hieroglyphs must use real hieroglyphic elements (no gibberish); hieratic/demotic OK
 - Architecture: Giza Great Pyramid is smooth-faced; step pyramids only in Saqqara/Djoser context
-- Timekeeping: sundials or water clock (clepsydra), NEVER hourglass
+- Timekeeping: scene timekeeping props should be sundials or water clock (clepsydra), NOT hourglass
 - Crown system: White Hedjet (Upper Egypt), Red Deshret (Lower Egypt), Pschent (double), Atef (Osiris only), Nemes headdress (Tutankhamun-style)
 ```
 
@@ -207,7 +206,7 @@ Historical locks:
 ## 🔁 推荐执行顺序
 
 1. ✅ 先 view 并重生 `references/cover-style.jpg` + `panel-style.jpg`（如需）
-2. P0 修：全 7 卷封面 + 卷 6 三页 + 卷 5 四页 + 卷 1 p17 + 卷 3 金字塔形态
+2. P0 修：全 7 卷封面 + 卷 6 三页 + 卷 3 金字塔形态
 3. P1 系列级扫页：托比围巾 + Nara 朱鹭立饰
 4. 发布前用最终质检 prompt 再扫一遍
 

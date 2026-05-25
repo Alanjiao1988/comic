@@ -148,7 +148,7 @@
 
 封面规则：单张 16:9 主英雄构图，突出本册标志物（双城+印章/砖墙+排水沟/未解印章石）。标题精确为「第N册：<标题>」金色大字。
 
-正文页规则：16:9 横版 2×2 四格漫画，**仅简体中文**，禁止拉丁字母、拼音、阿拉伯数字入分镜标签。
+正文页规则：16:9 横版 2×2 四格漫画，对话框尽量用简体中文。**允许**：少量符合时代的非中文符号、主角带来的现代道具上的小段文字、单词级拉丁字符、分镜内的小段数字标签。**禁止**：大段乱码、镜像中文、长串无意义字符堆叠。
 
 绝对禁止（印度河特定）：
 - 穆罗画成小兽/独角兽宝宝/麒麟宝宝/有脸/有四肢/有角
@@ -166,6 +166,8 @@
 - 真半圆拱、穹顶、寺庙尖顶（印度河用叠涩拱+平顶）
 - 4 个或以上孩子同框
 - 与主角发型/服装高度相似的 NPC
+
+说明：孩子们是穿越者，他们随身的现代/穿越道具（磁罗盘、笔记本、铅笔等）出现在画面里是合理的，不视为穿越违和。
 
 历史锁：
 - 时间：公元前 2600-1900 年（晚于古埃及早王朝、与古王国同期）
@@ -198,7 +200,7 @@ Character anchors (MUST be identical in every image):
 
 Covers: single 16:9 hero image, featuring the volume's hero artifact (twin cities + seal / brick wall + drains / unread seal stone). Title EXACTLY "第N册：<标题>".
 
-Body pages: 16:9 horizontal 2x2 comic, SIMPLIFIED CHINESE ONLY. NO Latin letters, NO pinyin, NO Arabic digits in panel labels.
+Body pages: 16:9 horizontal 2x2 comic. Speech bubbles SHOULD use SIMPLIFIED CHINESE. ALLOWED: small period-appropriate non-Chinese symbols, short text on modern props the time-traveler kids brought, single-word Latin labels, small numeric labels inside panels. FORBIDDEN: large gibberish blocks, mirrored Chinese, long meaningless character runs.
 
 ABSOLUTELY FORBIDDEN (Indus Valley-specific):
 - Muro drawn as a creature / baby unicorn / qilin cub / with face / with limbs / with horn
@@ -216,6 +218,8 @@ ABSOLUTELY FORBIDDEN (Indus Valley-specific):
 - True semicircular arches, domes, temple spires (Indus uses corbel arches + flat roofs)
 - 4 or more children in one frame
 - NPCs that look too similar to main characters
+
+Note: the kids are TIME-TRAVELERS. Modern/time-traveler props they personally carry (magnetic compass, notebook, pencil) appearing in frame are intentional and NOT anachronisms.
 
 Historical locks:
 - Time: 2600-1900 BCE (contemporary with Egyptian Old Kingdom)
