@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-05-25',
+  updatedAt: '2026-05-26',
   series: [
     {
       id: 'seven-wonders',
@@ -283,6 +283,15 @@ const LIBRARY = {
           cover: './assets/indus-valley/unread-seal-script/cover.jpg',
           pdf: null,
           pages: pagesWithCover('./assets/indus-valley/unread-seal-script/cover.jpg', 'unread-seal-script', 22, 'indus-valley'),
+        },
+        {
+          id: 'weights-bead-workshop',
+          title: '砝码和串珠工坊',
+          sequence: '第四卷',
+          summary: '标准砝码、度量衡和红玉髓串珠工坊，把贸易前的\'量一量\'变成可见的数学游戏。',
+          cover: './assets/indus-valley/weights-bead-workshop/cover.jpg',
+          pdf: null,
+          pages: pagesWithCover('./assets/indus-valley/weights-bead-workshop/cover.jpg', 'weights-bead-workshop', 22, 'indus-valley'),
         },
       ],
     },
