@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-05-26',
+  updatedAt: '2026-05-28',
   series: [
     {
       id: 'seven-wonders',
@@ -292,6 +292,15 @@ const LIBRARY = {
           cover: './assets/indus-valley/weights-bead-workshop/cover.jpg',
           pdf: null,
           pages: pagesWithCover('./assets/indus-valley/weights-bead-workshop/cover.jpg', 'weights-bead-workshop', 22, 'indus-valley'),
+        },
+        {
+          id: 'sea-route-to-ur',
+          title: '单峰牛印章去远方',
+          sequence: '第五卷',
+          summary: '从河港到海湾，孩子们追踪一枚单峰牛 / 独角兽印章怎样经过远途贸易来到两河的乌尔。',
+          cover: './assets/indus-valley/sea-route-to-ur/cover.jpg',
+          pdf: null,
+          pages: pagesWithCover('./assets/indus-valley/sea-route-to-ur/cover.jpg', 'sea-route-to-ur', 22, 'indus-valley'),
         },
       ],
     },
