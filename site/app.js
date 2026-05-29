@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-05-28',
+  updatedAt: '2026-05-29',
   series: [
     {
       id: 'seven-wonders',
@@ -310,6 +310,15 @@ const LIBRARY = {
           cover: './assets/indus-valley/children-toys-cart/cover.jpg',
           pdf: null,
           pages: pagesWithCover('./assets/indus-valley/children-toys-cart/cover.jpg', 'children-toys-cart', 22, 'indus-valley'),
+        },
+        {
+          id: 'river-changes-clue',
+          title: '河流改道的告别谜',
+          sequence: '第七卷',
+          summary: '印度河文明的衰落没有单一答案；河流改道、气候变化和城市网络改变，让人们把文化带向新的地方。',
+          cover: './assets/indus-valley/river-changes-clue/cover.jpg',
+          pdf: null,
+          pages: pagesWithCover('./assets/indus-valley/river-changes-clue/cover.jpg', 'river-changes-clue', 23, 'indus-valley'),
         },
       ],
     },
