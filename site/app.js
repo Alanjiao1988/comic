@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-05-29',
+  updatedAt: '2026-06-07',
   series: [
     {
       id: 'seven-wonders',
@@ -319,6 +319,23 @@ const LIBRARY = {
           cover: './assets/indus-valley/river-changes-clue/cover.jpg',
           pdf: null,
           pages: pagesWithCover('./assets/indus-valley/river-changes-clue/cover.jpg', 'river-changes-clue', 23, 'indus-valley'),
+        },
+      ],
+    },
+    {
+      id: 'ancient-wars',
+      title: '古文明穿越之旅 · 古代战争篇',
+      subtitle: '西蒙、米拉、托比和诺诺穿越美吉多、卡迭石、特洛伊、牧野、赤壁等十五场跨文明经典战役。每到一处，孩子们先靠自己的旅行笔记、地图和观察能力认清时代与地点，再以"从远方爱琴海来的小客人、小谋士"自我介绍，逐步获得历史人物信任。他们不是去打仗，而是当观察者和小帮手，在历史本来就会发生的关键处轻轻推一把，读懂战争背后的智慧、勇气、后勤与人心，更明白战争的代价和和平的可贵。',
+      label: 'Ancient Wars',
+      books: [
+        {
+          id: 'megiddo-first-record',
+          title: '最早写进史书的那一仗',
+          sequence: '第一卷',
+          summary: '孩子们再次穿越到古埃及，偶遇法老图特摩斯三世的大军、自我介绍后成为小谋士，在美吉多城下发现这是人类最早被详细记录下来的战役。',
+          cover: './assets/ancient-wars/megiddo-first-record/cover.jpg',
+          pdf: null,
+          pages: pagesWithCover('./assets/ancient-wars/megiddo-first-record/cover.jpg', 'megiddo-first-record', 30, 'ancient-wars'),
         },
       ],
     },
