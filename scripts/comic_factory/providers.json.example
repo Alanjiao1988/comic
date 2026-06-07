@@ -1,11 +1,27 @@
 {
+  "_doc": "Comic-reader custom image-2 provider config. This file is gitignored. Copy to providers.json and edit. AGENTS.md picks the default flavor.",
+
   "custom": {
-    "endpoint": "https://YOUR-AZURE-OPENAI.openai.azure.com/openai/deployments/gpt-image-2/images/generations?api-version=2025-04-01-preview",
-    "api_key": "YOUR_KEY_HERE",
-    "auth_header": "api-key",
+    "_default": "Azure AI Foundry comic-image2-wus3 (RG comic) with Entra ID auth. Works when the user has run `az login` and has Cognitive Services User role on the account. No api_key needed because Azure account has disableLocalAuth=true.",
+
+    "account": "comic-image2-wus3",
+    "deployment": "image2",
+    "api_version": "2025-04-01-preview",
+    "auth_mode": "aad",
+    "aad_scope": "https://cognitiveservices.azure.com/.default",
+
     "response_format": "b64_json",
-    "default_size": "1024x1024",
-    "default_quality": "medium",
-    "concurrency": 5
+    "default_size": "1536x864",
+    "default_quality": "high",
+    "concurrency": 4,
+    "multi_image_field": "image[]",
+
+    "_alt_key_auth": "Legacy / non-Azure: set auth_mode=key, supply api_key and (optionally) endpoint. The provider will use the api-key header.",
+    "_alt_key_example": {
+      "endpoint": "https://YOUR-AZURE-OPENAI.openai.azure.com/openai/deployments/gpt-image-2/images/generations?api-version=2025-04-01-preview",
+      "api_key": "YOUR_KEY_HERE",
+      "auth_mode": "key",
+      "auth_header": "api-key"
+    }
   }
 }
