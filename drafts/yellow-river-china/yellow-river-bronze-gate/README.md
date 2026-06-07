@@ -1,7 +1,7 @@
 # 第一卷：黄河边的青铜光门
 
 > 古文明穿越之旅 · 黄河商周篇 / 第一卷  
-> **状态：Gate 2 重新分镜 review。旧 24 页图片全部作废，本轮还没有生成新图。**
+> **状态：Gate 3 视觉 review。封面 + 36 页已重新生成，旧 24 页图片已作废。**
 
 结构化源文件见 [`storyboard.json`](./storyboard.json)。
 
@@ -66,12 +66,42 @@
 | 35 | 青铜门终于打开 | 链扣按顺序点亮，门才开 | 四人一起把完整链放入门槽 |
 | 36 | 下一问在骨片上 | 第一卷给出答案，并把甲骨留给第二卷 | Simon 总结，Mira/Toby/Ahe 指向后续细看，甲甲点亮骨片 |
 
-## 旧版作废说明
+## Gate 3 视觉 review
 
-旧 24 页图片和旧预览不再用于 review，也不会基于旧图继续修。等这版 36 页分镜通过后，再重新生成：
+> Azure AI Foundry `comic-image2-sweden` 重新生成：`cover` + `page-01` \~ `page-36`。  
+> 本轮只进入视觉 review；还没有 publish，也不会影响线上站点。
 
-```powershell
-python scripts\comicbook.py generate --series yellow-river-china --book yellow-river-bronze-gate --provider custom --concurrency 2
-```
+重点请检查：
 
-生成前仍需你明确说这版 storyboard OK。
+- **因果链是否连续**：河土 → 粟 → 时序 → 储粮 → 田路 / 水路 / 量地 → 井 / 住处 → 聚落维护 → 分工 → 作坊 → 泥范 → 合范 → 材料连接 → 青铜器 → 器物证据 → 甲骨预告。
+- **page-20\~23**：这是之前 Azure 首轮失败后补跑的 4 页，请重点看是否与前后衔接顺。
+- **page-33**：应明确表达“中间不能少一环”，不能从河土直接跳到青铜。
+- **page-35**：链扣应按顺序点亮开门，不是一瞬间全开。
+- **角色锁**：阿禾是本地男孩，不是第二个米拉；诺诺是棕色泰迪小狗；甲甲是无脸无四肢的扁平甲骨小片。
+- **中国材质锁**：竹简、丝帛、麻布、木牍、甲骨、青铜铭；不要出现 western parchment / 羊皮卷 / 西式卷轴。
+
+### 封面 + 36 页预览
+
+| 封面 | page-01 | page-02 | page-03 |
+| --- | --- | --- | --- |
+| ![cover](./cover.jpg) | ![p1](./page-01.jpg) | ![p2](./page-02.jpg) | ![p3](./page-03.jpg) |
+| page-04 | page-05 | page-06 | page-07 |
+| ![p4](./page-04.jpg) | ![p5](./page-05.jpg) | ![p6](./page-06.jpg) | ![p7](./page-07.jpg) |
+| page-08 | page-09 | page-10 | page-11 |
+| ![p8](./page-08.jpg) | ![p9](./page-09.jpg) | ![p10](./page-10.jpg) | ![p11](./page-11.jpg) |
+| page-12 | page-13 | page-14 | page-15 |
+| ![p12](./page-12.jpg) | ![p13](./page-13.jpg) | ![p14](./page-14.jpg) | ![p15](./page-15.jpg) |
+| page-16 | page-17 | page-18 | page-19 |
+| ![p16](./page-16.jpg) | ![p17](./page-17.jpg) | ![p18](./page-18.jpg) | ![p19](./page-19.jpg) |
+| page-20 | page-21 | page-22 | page-23 |
+| ![p20](./page-20.jpg) | ![p21](./page-21.jpg) | ![p22](./page-22.jpg) | ![p23](./page-23.jpg) |
+| page-24 | page-25 | page-26 | page-27 |
+| ![p24](./page-24.jpg) | ![p25](./page-25.jpg) | ![p26](./page-26.jpg) | ![p27](./page-27.jpg) |
+| page-28 | page-29 | page-30 | page-31 |
+| ![p28](./page-28.jpg) | ![p29](./page-29.jpg) | ![p30](./page-30.jpg) | ![p31](./page-31.jpg) |
+| page-32 | page-33 | page-34 | page-35 |
+| ![p32](./page-32.jpg) | ![p33](./page-33.jpg) | ![p34](./page-34.jpg) | ![p35](./page-35.jpg) |
+| page-36 |  |  |  |
+| ![p36](./page-36.jpg) |  |  |  |
+
+任何不通过的页：列出页码和问题，我用 `--pages page-NN` 单页重生。
