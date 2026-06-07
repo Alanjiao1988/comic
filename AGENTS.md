@@ -11,7 +11,9 @@
 
 `comic-reader` 是给小孩看的漫画书阅读站，已部署到
 `https://comicreader199280.z7.web.core.windows.net/`。所有漫画都是用
-`gpt-image-2`（通过 OpenAI API 或 codex 内置 image_gen 工具）生成的。
+`gpt-image-2` 生成的。**默认走 Azure AI Foundry**（`comic` 资源组里的
+`comic-image2-sweden` deployment，AAD 认证）；`codex exec` 路径仍可用作
+fallback，但 ChatGPT 配额比 Azure 紧、速度也更慢。
 `scripts/comic_factory/` 是把"主题 → 主大纲 → 单本分镜 → image-2 生成 →
 JPG 转换 → app.js patch → Azure 部署"全流程自动化的工厂工具。
 
@@ -96,18 +98,62 @@ drafts/                                  ★ git tracked
 `scripts/comic_factory/state/` 仍然存在（gitignored），是 CLI 内部缓存的
 旧入口；用 `generate` 走新流程后，所有产出直接落在 `drafts/`。
 
+### 页数弹性（创作优先）
+
+- `22` 页只是默认起点，不是硬指标。起草大纲和分镜时按故事密度决定每卷页数，
+  不要为了凑满 / 压到 22 页而添加水页或删掉必要铺垫。
+- 如果某卷页数要变，先更新 `drafts/<series>/series.json` 里的
+  `books[].page_count`，再同步到 `scripts/comic_factory/state/<series>/series.json`，
+  然后再跑 `book-prompt` / `book-init`；`book-init` 会按这个数字校验页数。
+- 页数只统计正文页，不含封面；正文页仍必须按 `page-01` 起连续编号。
+
+### 主角参与感（解锁式叙事）
+
+- 单本分镜不能写成主角站在旁边“参观 / 看到 / 听讲”。每卷都要让 Simon、Mira、
+  Toby、Nono 主动参与：找线索、画地图、记录、比较、测量、拼模型、排序、
+  搬动安全道具或提出假设。
+- 每卷应有清晰的“逐步解锁”结构：孩子们完成几个小任务，拿到若干证据钥匙，
+  最后合起来打开本卷核心秘密；本地向导只提示，不替孩子直接解答。
+- 每页尽量至少让一位主角执行明确动作；连续页面不能只是 NPC 讲解。
+- Nono 参与方式是嗅闻、发现、提醒和带路，不说人话、不做人类动作。
+- 新增本地向导必须和主角视觉上明显区分；如果画面把本地向导画成第二个
+  Mira、第二个 Simon/Toby，或出现任何“双胞胎 / 重复角色”谬误，该图必须重生。
+
 ## 一次性环境准备
 
 ```powershell
 pip install -r scripts/comic_factory/requirements.txt
-# image-2 走 HTTP API 时：
-$env:OPENAI_API_KEY = "<key>"
-# 走本机 codex CLI 时（复用 ChatGPT OAuth 登录，不需要 API key）：
-codex login         # 一次性
-# 自定义 endpoint：
+
+# === 默认路径：Azure AI Foundry（推荐）===
+# 1. 安装 az CLI 并登录到拥有 comic RG 的订阅
+az login
+az account set --subscription efc6ab66-fa38-4648-be7e-d339a1181fc9
+
+# 2. 确认拥有 RBAC（首次运行需要 owner / sub-admin 赋权）：
+#    Cognitive Services OpenAI User + Cognitive Services User on
+#    /subscriptions/.../resourceGroups/comic/providers/Microsoft.CognitiveServices/accounts/comic-image2-sweden
+az role assignment list --assignee <your-oid> --scope `
+  /subscriptions/efc6ab66-fa38-4648-be7e-d339a1181fc9/resourceGroups/comic/providers/Microsoft.CognitiveServices/accounts/comic-image2-sweden
+
+# 3. 拷贝并使用默认 providers.json（已指向 comic-image2-sweden）
 Copy-Item scripts/comic_factory/providers.json.example scripts/comic_factory/providers.json
-# 然后填 endpoint + api_key（已 gitignored）
+# 默认内容已可直接用；除非你要切到 westus3 或自有 endpoint 才需要编辑
+
+# === Fallback 路径：本机 codex CLI（不需要 Azure RBAC）===
+codex login         # 一次性，复用 ChatGPT OAuth
 ```
+
+### Azure 图像生成资源（comic RG 里的 image-2 部署）
+
+| Account | Region | Deployment | Model | Capacity | Rate | 备注 |
+|---|---|---|---|---|---|---|
+| `comic-image2-sweden` | swedencentral | `image2` | gpt-image-2 v2026-04-21 | **2** | 2 req / 60s | **默认 / 推荐**，区域 quota 满载 (limit=2) |
+| `comic-image2-wus3` | westus3 | `image2` | gpt-image-2 v2026-04-21 | 1 | 1 req / 60s | 备用；区域 quota 已被其他 RG 各占 1，只剩 1 |
+
+- **两个账号都启用了 `disableLocalAuth=true`**（MCAPS 治理强制；和 storage 一样），所以**只能走 AAD bearer token**，不可用 api-key。`custom` provider 已经 built-in `DefaultAzureCredential`，自动拿 token。
+- 想再多 quota？需要在 swedencentral / polandcentral 之外的 region 申请，或在 Azure portal 提单子提 GlobalStandard.gpt-image-2 limit。**切换 region** 时只需更新 `providers.json` 的 `account` 字段，其余自动 compose。
+- **不要把 api_key 写进 providers.json**——禁用了 local auth 也用不上，反而是泄漏风险。
+
 
 ## 标准流程（一本新书从零到上线）
 
@@ -117,7 +163,7 @@ cd projects/comic-reader
 # --- Gate 1（如果是全新系列才需要）---
 python scripts/comicbook.py outline-prompt `
     --topic "<用户给的主题>" --slug <kebab-slug> `
-    --books <N> --age 6-8 --page-count 22 --style "<可选风格提示>"
+    --books <N> --age 6-8 --page-count <目标页数> --style "<可选风格提示>"
 # ↑ 输出整段当 prompt 起草 series JSON
 echo $YOUR_SERIES_JSON | python scripts/comicbook.py series-init --slug <slug>
 # ★ Gate 1：把 drafts/<slug>/series.json 发给用户 review，等明确批准
@@ -128,10 +174,13 @@ echo $YOUR_STORYBOARD_JSON | python scripts/comicbook.py book-init --series <slu
 # ★ Gate 2：把 drafts/<slug>/<book-id>/storyboard.json 发给用户 review，等明确批准
 
 # --- Gate 3 视觉 review ---
-python scripts/comicbook.py generate --series <slug> --book <book-id> --provider codex-exec --concurrency 4
+python scripts/comicbook.py generate --series <slug> --book <book-id> --provider custom --concurrency 2
+#   ↑ 默认走 custom = Azure AI Foundry comic-image2-sweden (AAD 鉴权)
+#     concurrency 2 是 deployment 硬上限，再大不会更快只会触发 429 backoff
 #   局部重做：--pages cover,page-03,page-17
 #   只换封面：--cover-only
 #   顺便 PDF：--pdf
+#   想 fallback 到 codex CLI：--provider codex-exec --concurrency 4
 # 产物落在 drafts/<slug>/<book-id>/
 # ★ Gate 3：python -m http.server 5176 -d drafts → 让用户看图，等明确批准
 
@@ -145,21 +194,26 @@ python scripts/comicbook.py publish --series <slug> --book <book-id> --approved
 
 ## 关键技术约束
 
-1. **`codex-exec` provider 并行安全（concurrency ≥ 2 可用）**。`_rescue_from_cache`
-   用全局锁 + 已认领 session_dir 集合保证不会有两个 worker 撞到同一个 cache PNG。
-   推荐 `--concurrency 4` 跑批量生成；并行 4 张大约能把生成速度提到 ~3x（不是 4x
-   因为 codex agent 也有共享配额）。注意：并行下 **story 映射偶发互换**仍可能发生
+1. **默认走 `custom` provider (Azure AI Foundry)**：
+   - `comic` RG 里的 `comic-image2-sweden` deployment，`gpt-image-2`，capacity=2 → **2 张图 / 60 秒**。
+   - `disableLocalAuth=true`，所以**必须用 AAD bearer token**——provider 用 `DefaultAzureCredential` 自动拿。RBAC：用户需要
+     `Cognitive Services OpenAI User` + `Cognitive Services User` 两个角色 in 该 account scope。
+   - `concurrency 2` 是硬上限。设更大不会更快，只会触发 429 backoff（provider 已内置最多 6 次重试，每次至少 60s）。
+   - 22 张图大约 **11~15 分钟**完成；中途 429 会自动 sleep+retry，不必干预。
+   - `cover.png` + 每张 `page-NN.png` 是 high quality 1536x864，由 `images/edits` 端点带 2 个参考图（character poster + cover/panel style）。
+2. **Fallback：`codex-exec` provider**（受 ChatGPT 配额限制，每张图 5-10 分钟，整本可能跑数小时）。
+   并行安全（concurrency ≥ 2 可用）；`_rescue_from_cache` 用全局锁 + 已认领 session_dir 集合保证不会有两个 worker 撞到同一个 cache PNG。注意：并行下 **story 映射偶发互换**仍可能发生
    （worker A 拿到 worker B 的 PNG，反之亦然），所以 Gate 3 视觉 review 时要确认
    page-NN.png 的剧情和 storyboard.json 对得上；如果不对，用 `--pages page-NN`
    单页重生即可。
-2. **每个 prompt 里第一次出现某角色都要带 anchor**，比如
+3. **每个 prompt 里第一次出现某角色都要带 anchor**，比如
    `Simon (simon-scholar-blue-scarf)`。否则 image-2 经常画错衣服。
-3. **正文每页必须 1536x864 高质（16:9）**；封面也是 1536x864 高质——image_gen 会归一到
+4. **正文每页必须 1536x864 高质（16:9）**；封面也是 1536x864 高质——image_gen 会归一到
    约 1672×941，匹配 `9.1.png` / `cover.png` 参考图比例。**永远不要再用 1536x1024**
    （那是 3:2 比例，不符合参考图）。
-4. **失败页用 `--pages` 局部重做**，不要整本重跑（贵且慢）。
-5. **`publish --dry-run` 总要先跑一遍**让用户看 app.js diff，再让用户拍板加 `--approved`。
-6. **Azure storage account 网络规则**：第一次 `publish --approved` 报
+5. **失败页用 `--pages` 局部重做**，不要整本重跑（贵且慢）。
+6. **`publish --dry-run` 总要先跑一遍**让用户看 app.js diff，再让用户拍板加 `--approved`。
+7. **Azure storage account 网络规则**：第一次 `publish --approved` 报
    "request may be blocked by network rules" 时，等 30 秒重试一次即可
    （`sync-azure.ps1` 第一行会调用 `scripts/runbook-azure-health.ps1 -Repair`，
    把 `publicNetworkAccess` / `defaultAction` / 静态网站 / AFD endpoint
@@ -168,6 +222,7 @@ python scripts/comicbook.py publish --series <slug> --book <book-id> --approved
 
    **为什么会被翻**：MCAPS 中央治理（`MCAPSGov-AutomationApp`）从 5-11 起每天
    把 `publicNetworkAccess` 改成 `Disabled`（继承自 Azure_Security_Baseline）。
+   同样的治理也会把两个 `comic-image2-*` 账号的 `disableLocalAuth` 设成 `true`——这就是为什么不能用 api-key 而必须 AAD。
    我们**不申请 policy exemption**，而是用兜底自愈：
 
    - **每小时**：Azure Automation Account `comic-auto` 在 RG `comic` 里跑
@@ -177,13 +232,14 @@ python scripts/comicbook.py publish --series <slug> --book <book-id> --approved
      （幂等；改完 runbook 再跑一次会重新 upload + publish）。
    - **每次 deploy**：`sync-azure.ps1` 第一步就调 `runbook-azure-health.ps1 -Repair`
      做预检自修。
-7. **资源命名约定**：
+8. **资源命名约定**：
    - 草稿：`drafts/<series>/<book>/cover.{png,jpg}`、`page-NN.{png,jpg}`、
      PDF 在 `drafts/<series>/pdf/<book>.pdf`。
    - 已上架：`site/assets/<series>/<book>/...`、`site/assets/<series>/pdf/<book>.pdf`。
    - `page-NN` 两位补零，01 起。
-8. **`state/` 和 `providers.json` 已 gitignored**，里面有密钥和草稿副本，
-   别 commit。Git 上要看的草稿在 `drafts/`。
+9. **`state/` 和 `providers.json` 已 gitignored**，里面有密钥和草稿副本，
+   别 commit。Git 上要看的草稿在 `drafts/`。`providers.json.example` 是 committed
+   的模板。
 
 ## 状态目录布局
 
@@ -198,9 +254,12 @@ scripts/comic_factory/
 ├── appjs_patch.py             site/app.js 行级 patch（含 dry-run diff）
 ├── jobs.py                    provider-neutral GenerationJob
 ├── providers/
-│   ├── codex.py               走 ~/.codex/.../image_gen.py generate-batch 子进程（需 OPENAI_API_KEY）
-│   ├── codex_exec.py          走 `codex exec` 驱动内置 image_gen（复用 ChatGPT 登录）
-│   └── custom.py              httpx POST 用户自有 image-2 endpoint
+│   ├── codex.py               走 ~/.codex/.../image_gen.py generate-batch 子进程（需 OPENAI_API_KEY；现在基本弃用）
+│   ├── codex_exec.py          走 `codex exec` 驱动内置 image_gen（复用 ChatGPT 登录；fallback 路径）
+│   └── custom.py              ★ 默认 ★ httpx POST Azure AI Foundry / 任意 OpenAI 兼容 endpoint
+│                              支持 AAD (DefaultAzureCredential) 与 api-key 两种认证
+│                              自动 compose Azure endpoint（account+deployment）
+│                              429 backoff retry，多参考图 multipart 自动挂载
 ├── schemas/
 │   ├── series.schema.json
 │   └── storyboard.schema.json
@@ -229,4 +288,3 @@ scripts/comic_factory/
 
 更细的命令参数、本地预览、Azure 部署说明在仓库根 `README.md` 的"新增漫画 →
 自动方式（推荐）"章节。子命令帮助：`python scripts/comicbook.py <cmd> --help`。
-

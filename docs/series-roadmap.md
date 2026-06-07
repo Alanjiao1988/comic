@@ -1,7 +1,7 @@
 # 古文明之旅 · 系列规划路线图
 
 > **目标读者**：6-8 岁儿童
-> **形式**：每篇 8 卷 × 22 页四格漫画（2×2，1536×864 横版）
+> **形式**：每篇约 8 卷；每卷默认从 22 页四格漫画起步，但可按故事密度调整（2×2，1536×864 横版）
 > **风格 / 角色锁**：见 [`AGENTS.md`](../AGENTS.md) 和 [`references/素材库/`](../references/素材库/)
 > **本文档用途**：为后续 agent 起草新系列时提供长期规划，避免临时性决策导致顺序混乱或文明遗漏。
 
@@ -133,12 +133,12 @@
 4. **Gate 4 上线**：`publish --approved` → 自动 `sync-azure.ps1`
 
 **生图 provider**：
-- `codex-exec`：通过本机 codex CLI 调用 `image_gen`，复用 ChatGPT 登录；支持参考图自动挂载
-- Azure `images/edits`（multipart）：自托管 `gpt-image-2` deployment，支持 `image` 字段传入参考图保持人物一致性（已在两河篇 Book 5-8 验证可行）
+- **`custom` (Azure AI Foundry)** ★ 默认：`comic` RG 里的 `comic-image2-sweden` deployment，gpt-image-2 capacity=2 (2 img/60s)，AAD 认证。代码在 `scripts/comic_factory/providers/custom.py`，配置在 `scripts/comic_factory/providers.json`（gitignored，模板见 `providers.json.example`）。
+- `codex-exec` (fallback)：通过本机 codex CLI 调用 `image_gen`，复用 ChatGPT 登录；支持参考图自动挂载。受 ChatGPT 配额限制，速度慢，仅在没有 Azure 访问时使用。
 
 两种 provider 都已经在仓库里有完整的可参考代码：
+- Azure 路径：`scripts/comic_factory/providers/custom.py` + 两河 Book 5-8 与黄河商周篇 Book 1+ 的实际产物
 - Codex 路径：`scripts/comic_factory/providers/codex_exec.py` + 已发布的两河 Book 1-4
-- Azure 路径：`scripts/comic_factory/providers/custom.py` + 两河 Book 5-8 的实际调用脚本片段（见 git history）
 
 ---
 
@@ -146,5 +146,6 @@
 
 - 顺序非铁律：如果某篇研究素材成熟更快，可以提前；篇与篇之间的"留扣"也可以临时调整
 - 单篇卷数：默认 8，可以根据故事密度压缩到 4-6 或扩展到 10
+- 单卷页数：22 只是默认起点，可以按故事密度增减；不要为了固定页数添加水页或删掉必要铺垫
 - 终章前如果发现重要文明遗漏，可以加入"番外篇"而不打乱主线
 - 如有任何篇被搁置，请在本表 status 列改为 `⏸ 暂缓` 而不是删除条目，保留规划完整性

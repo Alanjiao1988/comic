@@ -1,0 +1,108 @@
+{
+  "slug": "yellow-river-china",
+  "topic": "古文明穿越之旅：古代中国 · 黄河商周篇——接续印度河流域篇结尾的远方光点，走进黄河、商周、甲骨文、青铜器、玉、丝、稻作与粟作、司南雏形和井田制的证据之旅。",
+  "title": "古文明穿越之旅 · 黄河商周篇",
+  "subtitle": "西蒙、米拉、托比和诺诺从印度河篇结尾的远方光点出发，跟随黄河小向导阿禾和会发光的甲骨小片甲甲，走进商周时代的黄土河岸、甲骨文字、青铜铸造、玉与丝、农田季节、夯土城市、井田规则和指路星光。",
+  "label": "Yellow River China",
+  "target_age": "6-8",
+  "art_style": "warm cinematic painterly children's-book illustration in the visual style of the attached reference images. Body pages are HORIZONTAL 16:9 (1536x864-ish) four-panel 2x2 comic pages with thick warm brown panel borders. Top-left of panel 1 always has a small oracle-bone-and-bronze plaque labelled '第N组：<chapter title>' with a tiny jade bead or turtle-shell icon. Speech bubbles are hand-painted soft cream / parchment shapes holding short Simplified Chinese dialog. Cover pages are SINGLE hero panels (NOT 4-panel grid) with the chapter title rendered directly on the image in large warm-gold brush-stroke Chinese calligraphy near the top centre, plus a small beige scroll banner just below for the subtitle, plus a small oracle-bone plaque top-left for the series label. Palette lock: loess yellow, Yellow-River ochre, warm bronze green, dark ink black, jade white-green, silk red, millet gold and starlight gold. Era lock: late Shang to early Western Zhou evidence world, with rammed-earth walls, timber beams, thatched roofs, millet fields, rice paddies as comparison scenes, bronze vessels, piece-mold casting, oracle bones, jade bi / cong forms, silk threads, wooden carts, wells and field grids. Decoration lock: subtle taotie-inspired geometric borders, cloud-and-thunder motifs, turtle-shell crack lines, jade bead strings, bronze patina and river wave patterns. Mood is bright, investigative, cooperative and kid-safe; show evidence, workshops, maps, farms, calendars and public rules rather than battles, kingship worship or modern nationalism.",
+  "negative_style": "NO logos, NO copyrighted characters, NO scary faces, NO gore, NO violence, NO battles, NO weapons as action focus, NO sacrifice, NO real religious worship imagery, NO ancestor-worship ceremony as spectacle, NO political propaganda, NO modern nationalism, NO flags, NO national emblems, NO modern objects, NO smartphones, NO cameras, NO cars, NO LED lights, NO Latin or English or pinyin text in body panels, NO character roster strips, NO name labels like Simon/Mira/Toby/Nono/Ahe/Jiajia shown as text. Use only deliberate Simplified Chinese title / plaque / speech-bubble text. Oracle-bone marks must stay short, ancient-looking, sparse and decorative unless the prompt explicitly requests one simple teaching example; never draw long readable paragraphs of ancient script. Do not claim that Shang or Zhou people invented everything alone; show regional exchange, time differences and uncertainty clearly. Do not portray later imperial China, Great Wall bricks, Forbidden City, dragons as imperial symbols, qipao, queue hairstyle, paper scrolls as default, porcelain blue-and-white, gunpowder, printing, modern compass, modern map labels, modern Chinese characters carved on ancient objects, or red lantern festival stereotypes. Do not present the sinan compass as a confirmed Shang/Zhou object; if it appears, treat it as a later clue or future invention. NEVER add characters, animals, or objects that are not explicitly described in the panel prompt. Keep the three human kids' outfits (Simon, Mira, Toby) IDENTICAL across every panel and every book, and keep Nono's appearance IDENTICAL — Nono is a small BROWN POODLE DOG at the kids' feet, NOT a 4th human child. CRITICAL: each named character (Simon / Mira / Toby / Nono / Ahe / Jiajia / NPC) may appear AT MOST ONCE per panel; NEVER draw the same character twice in one panel. When a scene shows 'the kids' or 'children', that means EXACTLY 3 recurring human kids (Simon, Mira, Toby), not 4. Nono is a DOG, not a child. Ahe is a local boy, not a second Mira, not a duplicate girl, not a twin of any recurring child. Jiajia is a flat oracle-bone shard, not an animal, not a ghost, and never has a face, eyes, mouth, arms, legs, wings or limbs.",
+  "character_bible": [
+    {
+      "name": "西蒙 / Simon",
+      "description": "physical: 好奇的少年学者，约 8 岁，身高约 125 厘米；浅褐色皮肤；brown medium-length wavy hair (NOT black, NOT curly), oval face, dark indigo / navy scarf, no wrist cuff, slimmer build than Toby. 黑色大眼睛，左脸颊一颗小痣，露齿微笑；身穿米白色短袖宽松上衣，外套深棕色无袖皮背心（带 2 颗木扣），腰束褐色编织腰带；右肩斜挎一个棕色皮质书包（书包正面有古文明几何花纹刻印），腰侧挂一支磨光铜笔；下穿深褐色棉麻短裤到膝；脚穿棕色皮带凉鞋，鞋带绑到小腿。personality: 细心、爱记录、会把陌生符号画下来再比较证据。signature_prop: 削尖木铅笔 + 棕色皮质书包里的线索纸。do_not: 不要改发型、肤色、服装、深靛蓝 / 海军蓝围巾颜色或左脸小痣；不要把头发画成黑色、卷发或托比同款；不要给他手腕护腕；不要穿现代衣服、盔甲、中国古装、王子装或学者长袍；不要让他神奇读懂所有甲骨文，只能观察、临摹和比较证据。",
+      "anchor": "simon-scholar-blue-scarf"
+    },
+    {
+      "name": "米拉 / Mira",
+      "description": "physical: 勇敢的向导女孩，约 8 岁，身高约 123 厘米；浅褐色皮肤，乌黑长发编成右肩前的粗辫子，辫子上系一个浅米色蝴蝶结小布带，发际线戴薄薄一条深绿色额绳，两只耳朵各戴一只小金色圆环耳环；大眼睛黑亮微笑；身穿米白色棉麻短袖连衣裙，胸前与下摆有深棕色民族风方格 / 莲花刺绣，腰束深棕色宽布腰带打松散结；脖子上系一条 warm orange-red / terracotta orange 三角丝巾；右肩斜挎棕色皮质小斜挎包，腰侧另挂一只小皮挎包；脚穿棕色皮带凉鞋。personality: 沉稳、会看地图、常把大问题拆成路线和观察点。signature_prop: 莎草纸地图 + 保存跨文明线索的小地图袋。do_not: 不要改成现代女孩、不要戴汉服发冠、宫廷首饰、龙凤披帛或额饰；不要把橙红 / 陶土橙围巾画成暗赭色、棕色、粉色或纯红；不要让她成为公主、女祭司或神女。",
+      "anchor": "mira-guide-orange-scarf"
+    },
+    {
+      "name": "托比 / Toby",
+      "description": "physical: 好奇的小发明家，约 7 岁，身高略高于西蒙；浅褐色皮肤；BLACK thick curly hair (NOT brown, NOT wavy), rounder face, slate-blue / blue-gray scarf, copper wrist cuff visible on left wrist, slightly taller than Simon. MUST look clearly distinct from Simon. 圆脸大眼，露齿大笑；身穿米白色棉麻短袖宽上衣，外套深棕色皮质工匠围裙背带；腰束宽棕色皮带，皮带上挂一个开口工具皮套和一卷棕色细麻绳；下穿深褐色棉麻短裤到膝；脚穿棕色皮带凉鞋。personality: 爱动手、爱比较工具和结构，看到青铜范、车轮、水井和田格会立刻想拆解原理。signature_prop: 大型黄铜齿轮 / 小指南针 + 一小段测量麻绳。do_not: 不要画成西蒙的双胞胎；托比没有脸颊痣、不是棕发、不是波浪发、不是椭圆脸、不是皮背心、不是深靛蓝围巾；不要省略左手腕可见铜护腕；不要穿现代工装、盔甲、中国古装或王族衣服；不要让他发明超出时代的机器。",
+      "anchor": "toby-inventor-olive-suspenders"
+    },
+    {
+      "name": "诺诺 / Nono",
+      "description": "physical: small brown teddy/poodle DOG, NOT a person, NOT a child. 聪明的棕色泰迪 / 玩具贵宾犬幼犬大小，肩高约 25 厘米；通体巧克力色蓬松卷毛，圆头大眼，黑色小鼻子，粉红色小舌头吐出；脖子上系深蓝色短皮项圈，项圈上挂一枚铜色圆形吊牌（吊牌上刻浅浮雕太阳 / 罗盘图案）；四条小短腿，毛茸茸小尾巴卷起来。personality: 灵敏机智，靠嗅觉发现泥土、骨片、青铜范和农田线索；不会说人话，但会用动作提醒大家。signature_prop: 深蓝项圈 + 铜色圆形太阳罗盘吊牌，会在古文明线索靠近时轻轻发光。do_not: 诺诺永远是小棕色泰迪 / 贵宾小狗，不是人类小孩，不会直立行走，不穿衣服，不戴头巾或首饰，不出现对话气泡；不要把它画成白狗、黄狗、狼、狐狸、玩具熊或第 4 个人类孩子。",
+      "anchor": "nono-brown-poodle-bell"
+    },
+    {
+      "name": "阿禾 / Ahe (黄河商周小向导)",
+      "description": "physical: 本篇本地文明小向导男孩，约 8 岁，黄河流域商周时代儿童；黑色短发在脑后束一个很小的 practical topknot，额前有几缕短发，深棕色眼睛，健康微笑；穿未染本白麻布短上衣和及膝短裤，外系窄窄的靛蓝布腰带，肩背一个小麻布工具袋，袋口露出几根粟穗、细麻绳和一小块陶片；脖子戴一串朴素玉色小石珠，脚穿草编凉鞋。personality: 亲切、务实、方向感强，懂得带大家看河岸、田地、作坊和城墙的证据；遇到未知问题会说'先看留下来的线索'。signature_prop: 粟穗小束 + 玉色石珠 + 小陶片。do_not: 不要画成女生、第二个米拉、米拉双胞胎、皇子、公主、将军、祭司、成人、神仙、宫廷人物或现代儿童；不要给他米拉的长辫子、橙色围巾、连衣裙、耳环或斜挎包；不要穿华丽汉服、龙袍、甲胄、发冠、宽大长袍或丝绸礼服；不要让他代表所有古代中国儿童，只是一个友善的本地男孩向导。",
+      "anchor": "ahe-yellow-river-guide"
+    },
+    {
+      "name": "甲甲 / Jiajia (会发光的甲骨小片)",
+      "description": "physical: 本篇核心文明使者；flat oracle-bone shard with ONLY carved crack lines and a few sparse oracle-bone-style marks. NO face, NO eyes, NO mouth, NO smile, NO arms, NO limbs, NO wings, NO cartoon expression. 手掌大小、浅米白骨片质感，边缘圆钝安全，有自然裂纹和少量刻划符号；活动时仅以轻微金光、翻面、轻敲、投出小小光点和显现短线索来提示孩子；能漂浮但没有任何身体部位。personality: 温和、谨慎、像证据老师，会把古文字、裂纹、青铜纹样和时间线变成孩子能看懂的小模型，但总提醒'不能把不知道的事说成确定'。signature_prop: 甲骨小片本体 + 柔和金色裂纹光。do_not: 不要画成乌龟、怪兽、幽灵、神兽、护身符、手机图标或人脸徽章；不要添加脸、眼睛、嘴巴、笑容、手脚、手臂、腿、翅膀、皇冠、宗教光环、卡通表情或长篇可读文字；不要让甲甲神奇翻译所有古文字。",
+      "anchor": "jiajia-flat-oracle-bone-shard"
+    }
+  ],
+  "books": [
+    {
+      "id": "yellow-river-bronze-gate",
+      "title": "黄河边的青铜光门",
+      "sequence": "第一卷",
+      "summary": "印度河篇结尾的远方光点变成黄河边的青铜光门，孩子们第一次认识黄土河岸、商周时间轴和阿禾、甲甲两位新朋友。",
+      "page_count": 24,
+      "plot_synopsis": "入口接续印度河流域终卷的无名远方光点：孩子们没有直接说出下一站名字，而是看见地图上一条黄土色大河、一枚玉色小珠和青铜绿光同时亮起。光门把他们带到黄河流域的商周证据世界，阿禾带大家看河岸、粟田、夯土墙和作坊烟火，甲甲则用时间轴提醒大家：商和周不是同一天、同一座城，也不是所有古代中国的全部。孩子们建立本篇核心方法：先看地层、器物、文字和生活痕迹，再提出小心的猜想。结尾甲甲轻轻翻面，骨片上的几个刻痕发光，提示下一卷要从'刻下来的问题'开始。"
+    },
+    {
+      "id": "oracle-bone-questions",
+      "title": "甲骨上的小问题",
+      "sequence": "第二卷",
+      "summary": "孩子们在安全的甲骨整理小屋里观察刻痕、裂纹和记录，学会甲骨文既是文字线索，也是古人提问与保存信息的证据。",
+      "page_count": 22,
+      "plot_synopsis": "阿禾带大家来到一间安静的整理小屋，桌上摆着复制模型、拓片工具和几片已经出土的甲骨线索；故事避免表现真实祭祀，只聚焦考古与文字证据。西蒙临摹少量简单符号，米拉把符号放到时间轴上，托比比较刻刀划痕和自然裂纹，诺诺闻出泥土里的另一片碎骨。甲甲告诉大家：有些字今天能认出大概，有些还需要学者继续研究，不能乱读、乱翻译。结尾孩子们把'问问题、记结果、留证据'写进侦探笔记，甲甲的光线转向一座青铜作坊。"
+    },
+    {
+      "id": "bronze-casting-workshop",
+      "title": "青铜器怎样合起来",
+      "sequence": "第三卷",
+      "summary": "托比跟着工匠观察泥范、纹样和合范铸造，发现大型青铜器来自许多人的测量、分工和耐心合作。",
+      "page_count": 24,
+      "plot_synopsis": "孩子们进入一处安全距离外观察的青铜作坊：先看泥范怎么分块，再看纹样怎样压在内外范之间，最后用冷却后的模型理解青铜器为什么能有立体花纹。故事不表现武器和战斗，把重点放在容器、礼器、工具模型、温度安全、分工和材料来源；托比用小陶范拼图游戏理解'合起来才成形'。米拉把青铜纹样和甲骨刻痕并排比较，西蒙记录'技术不只是一个人灵光一闪，而是很多手一起做'。结尾一枚玉色小珠滚到工作台边，阿禾说下一条线索更小、更亮，也更难磨。"
+    },
+    {
+      "id": "jade-silk-thread",
+      "title": "玉和丝的细线索",
+      "sequence": "第四卷",
+      "summary": "从玉石打磨到蚕丝抽线，孩子们看见柔软和坚硬的材料都需要慢工、工具和交换网络。",
+      "page_count": 22,
+      "plot_synopsis": "阿禾带孩子们比较两种完全不同的材料：一边是慢慢磨亮的玉片、玉珠和玉璧形模型，一边是蚕茧、细线和简单织机。故事避免把玉和丝画成宫廷奢华展示，而是让孩子看工序：选料、磨、穿孔、搓线、织纹、收纳，并解释许多材料会沿着河流和村落交换。诺诺追着一根轻飘飘的丝线跑，托比发现软线也能很结实；西蒙写下'漂亮的东西背后常常有很多步骤'。结尾丝线在地图上连到田地，甲甲提示：下一卷要看人们怎样按季节照顾粮食。"
+    },
+    {
+      "id": "millet-rice-seasons",
+      "title": "粟田和稻田的季节表",
+      "sequence": "第五卷",
+      "summary": "孩子们跟着阿禾看粟、黍、稻和季节记号，理解不同环境里的农作物怎样帮助人们安排一年。",
+      "page_count": 21,
+      "plot_synopsis": "这一卷把黄河流域的粟作作为主线，同时用地图小窗温柔比较更南方的稻作，避免把所有地区说成同一种农业。孩子们从播种、除草、收割、晒粮和入仓的生活步骤里认识季节表；甲甲把太阳影子、月相和简单记号变成一张孩子能读懂的小日历。托比用绳结记下田埂长度，米拉把河水高低画进地图，西蒙提醒大家：古人安排一年，靠的是一代代观察天气和土地。结尾一场小雨让大家躲进夯土墙旁的门洞，阿禾说城和家也有自己的线索。"
+    },
+    {
+      "id": "rammed-earth-city",
+      "title": "夯土城里的街和井",
+      "sequence": "第六卷",
+      "summary": "孩子们观察夯土墙、木柱洞、道路、水井和居住区，发现城市不是只有宫殿，而是由许多生活细节组成。",
+      "page_count": 22,
+      "plot_synopsis": "阿禾带大家沿着夯土墙走，观察一层层夯打痕迹、木柱洞、路面车辙、排水小沟、水井和普通人的住处。故事不把镜头放在王权炫耀或战争防御，而是强调建城需要泥土、木料、测量、修补和邻里合作；托比用小木槌模型体验'一层一层压实'，诺诺在井边闻到湿润泥土线索。米拉把街巷、水井和作坊画成简化地图，孩子们发现城市是很多日常功能连在一起。结尾地图上的田地格子亮了起来，甲甲说下一卷要讨论'规则'，但规则也要看证据。"
+    },
+    {
+      "id": "well-field-rules",
+      "title": "九宫格田地的规则谜",
+      "sequence": "第七卷",
+      "summary": "井田制以九宫格田地谜题登场，孩子们学会区分古书记载、理想图像和考古证据。",
+      "page_count": 21,
+      "plot_synopsis": "甲甲投出一个像'井'字的九宫格田地图，托比立刻想把它当作真实照片，阿禾却提醒：有些规则来自后来的古书记载和理想图像，不等于每块田都长得一模一样。孩子们通过分水、修田埂、共同仓储和轮流维护工具的小任务，理解公共规则为什么能减少争吵、帮助合作；同时西蒙给每条结论贴上'看见的证据'、'文字记载'或'还要研究'标签。故事避开政治口号，把重点放在儿童能懂的公平、合作和证据等级。结尾九宫格中间的水面映出北斗星，远处出现一个像小勺子的未来光点。"
+    },
+    {
+      "id": "star-map-compass-clue",
+      "title": "北斗星和指路小勺",
+      "sequence": "第八卷",
+      "summary": "终卷用星空、方向和更晚的磁石小勺线索收束本篇，并把下一站轻轻指向安纳托利亚的铁与条约。",
+      "page_count": 23,
+      "plot_synopsis": "终卷先让孩子们在黄河夜色下用北斗星、日影和河流方向辨认路线，理解古人可以靠长期观察来判断时间与方位。甲甲展示一个'未来线索'小窗：更晚时代会出现与磁石、司南相关的方向故事，但本卷明确不把它说成商周已经普遍使用的现代指南针。孩子们把本篇证据卡排成一条线：黄河与粟田、甲骨、青铜、玉丝、夯土、田格规则、星空方向；每张卡都写着'证据先行'。结尾地图上有几个候选光点，其中一束铁灰色和暖金色的光指向遥远山地与石板条约，暗示后续可能进入赫梯篇，但不在画面上写出现代国家名、旗帜或标签。"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "series_slug": "yellow-river-china",
+  "book_id": "yellow-river-bronze-gate",
+  "default_size": "1536x864",
+  "default_quality": "high",
+  "cover": {
+    "prompt": "Cover format: SINGLE HERO COVER IMAGE, HORIZONTAL 16:9 1536x864, not a 4-panel grid, no speech bubbles. Use attached cover-style.jpg and character-poster.png for exact cover composition and exact recurring looks. Large warm-gold glowing Chinese title centered near top exactly: 第一卷：黄河边的青铜光门. Beige scroll subtitle exactly: 古文明穿越之旅 · 黄河商周篇／第一卷. Left-top oracle-bone plaque writes 古文明穿越之旅 · 黄河商周篇／第一卷. STRICT CAST LOCK: exactly three recurring human kids plus one local guide child. Simon (simon-scholar-blue-scarf) is the slimmer brown medium-length WAVY-haired boy with oval face, dark indigo/navy scarf, left cheek mole, no wrist cuff, leather scholar satchel and pencil. Toby (toby-inventor-olive-suspenders) is clearly different: slightly taller round-faced boy, BLACK thick CURLY hair, slate-blue/blue-gray scarf, visible copper wrist cuff on left wrist, leather maker apron suspenders, holding measuring rope; Toby must NOT look like Simon. Mira (mira-guide-orange-scarf) is the girl with long dark braid and orange scarf. Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl) is the local Yellow River guide BOY with short black topknot, simple undyed tunic, indigo belt and millet pouch; he must not have Mira's long braid, orange scarf, dress, earrings, or satchel. Nono (nono-brown-poodle-bell) is a small brown poodle dog at their feet, never human. Hero scene: all gather around a glowing bronze-green portal shaped like a round vessel rim beside a sweeping ochre Yellow River; Jiajia (jiajia-flat-oracle-bone-shard) hovers as a flat oracle-bone shard with crack light only, no face or limbs. Kids actively hold map ribbon, pencil, measuring rope and small grain basket, solving a gate puzzle. Background: loess cliffs, millet fields, rammed-earth wall silhouette, bronze vessel shadows, jade beads and starlight. Palette: loess yellow, Yellow-River ochre, bronze green, ink black, jade white-green, silk red, millet gold. Negative: no duplicate girls, no second Mira, no Ahe drawn as a girl, no twin girls, no twin boys, no Simon/Toby same face, no duplicated child, no fourth recurring boy, no Latin letters, no modern objects, no flags, no national emblems, no violence, no sacrifice, no real worship, no Great Wall, no Forbidden City, no dragon robe, no qipao, no extra children; Jiajia is flat shard only.",
+    "size": "1536x864",
+    "quality": "high",
+    "seed": null,
+    "notes": "封面强调孩子们围绕青铜光门主动解谜；当前版本因两个女生形象几乎一样、阿禾被画成第二个米拉需重生。"
+  },
+  "pages": [
+    {
+      "index": 1,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864, four-panel 2x2 comic page with thick warm brown borders; Panel 1 plaque reads 第1组：远方光点的选择. Use attached panel-style.jpg and character-poster.png. Style lock: loess yellow, Yellow-River ochre, bronze green, jade white-green, silk red, millet gold, starlight; kid-safe evidence adventure. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Nono (nono-brown-poodle-bell dog). Panel 1: several unnamed map light dots glow; no labels. Panel 2: Mira follows a yellow river curve with ribbon, Simon compares a bronze-green glint with his notes. Panel 3: Toby tilts his small compass while Nono sniffs the bronze-green dot. Panel 4: all three kids point to the same ochre river light; bubbles 「先跟证据走。」 「我们自己解开它。」 Negative: no Latin letters rendered, no modern objects, no flags, no violence, no worship, no extra children; Chinese text only.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "从印度河伏笔接入，但不点现代国家名。"
+    },
+    {
+      "index": 2,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864, four-panel 2x2 comic page; Panel 1 plaque reads 第2组：四把证据钥匙. Use attached references. Style lock: loess riverbank, bronze-green portal, oracle-bone crack light, jade bead sparkles, warm child-safe mood. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard, flat shard only, no face, no limbs). Panel 1: bronze light gate appears with four empty round slots, no Latin text. Panel 2: Jiajia floats out as a flat glowing shard; bubble 「四把钥匙，靠证据找。」 Panel 3: Simon draws four blank clue circles, Mira folds map into a route, Toby readies measuring rope. Panel 4: Nono paws gently near the first glowing footprint; bubble 「第一把，在河边。」 Negative: no modern objects, no sacrifice, no worship, no scary faces, no extra characters, Chinese only.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "确立解锁结构。"
+    },
+    {
+      "index": 3,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第3组：黄河边的阿禾. Visual style: warm loess bank, ochre river, millet basket, rammed-earth village far away, bronze-green sparkles. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: kids arrive beside Yellow River reeds; Ahe kneels by a tipped basket of millet grains. Panel 2: Mira and Ahe hold the basket, Simon gathers grains onto a cloth, Toby blocks rolling grains with rope. Panel 3: Nono sniffs one golden grain; Jiajia glows over it. Panel 4: Ahe smiles; bubble 「谢谢，第一条线索叫粟。」 Negative: no Latin, no modern China stereotypes, no extra children, no worship or violence.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "主角先帮忙，再得到线索。"
+    },
+    {
+      "index": 4,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第4组：河线铺在地图上. Style: ochre Yellow River curve, loess cliffs, millet fields, jade and bronze accents, warm puzzle mood. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: Ahe gives Mira a blue cord. Panel 2: Mira lays the cord along a winding river map, Toby pins bends with pebbles. Panel 3: Simon writes a simple Chinese clue card 「河」; Nono sits by a damp mark. Panel 4: Jiajia lights the map; bubble 「河带来水，也带来土。」 Negative: no Latin letters, no modern labels, no flags, no extra people; Chinese only.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "米拉主导地图任务。"
+    },
+    {
+      "index": 5,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第5组：黄土会说话. Style lock: loess cliff layers, ochre dust, safe hands-on science, bronze-green clue glow, child-friendly. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: Simon presses paper gently onto loess texture for a rubbing. Panel 2: Toby drips a little water onto two soil cups, watching one cloud. Panel 3: Mira places cards 「细土」 and 「河水」 beside the samples; Ahe nods. Panel 4: Jiajia fills one gate slot with warm yellow light; bubble 「第一钥，河土。」 Negative: no modern lab gear, no Latin, no extra children, no disaster flood, no violence.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "第一把钥匙由实验解锁。"
+    },
+    {
+      "index": 6,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第6组：商周不是一瞬间. Style: glowing time ribbon over loess ground, bronze and oracle-bone motifs, calm factual mood. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: Jiajia projects three blank time stepping stones. Panel 2: Simon places Chinese cards 「商」「周」「后来」 in order. Panel 3: Mira ties the cards with route thread; Toby moves a bronze bead along the line. Panel 4: Ahe says 「先分清时间，再找秘密。」 second gate slot glows. Negative: Chinese only, no Latin, no modern dates, no empire palace, no extra people.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "避免把商周混为一体。"
+    },
+    {
+      "index": 7,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第7组：小谷粒大区别. Style: harvest cloth, millet gold, small rice comparison bowl, soft Yellow River light. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: Ahe pours mixed grain models onto a cloth. Panel 2: Mira sorts golden millet and broomcorn millet into small piles, Simon draws their shapes. Panel 3: Toby compares a tiny rice sample in a separate southern map window, not main setting. Panel 4: Nono noses the millet pile; bubble 「这里先看粟。」 Negative: no modern food packaging, no chopstick stereotypes, no Latin, no extra children; Chinese text only.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "黄河粟作主线，南方稻作作比较。"
+    },
+    {
+      "index": 8,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第8组：给田地量一量. Style: millet field rows, measuring rope, simple field grid, warm morning. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: Toby stretches his rope between two safe field stakes. Panel 2: Mira sketches a field grid on her map; Simon counts millet stalk bundles. Panel 3: Ahe shows how paths and water channels fit between rows. Panel 4: Jiajia lights a grain-shaped token; bubble 「粮食也要计划。」 Negative: no modern tools, no tractors, no Latin, no flags, no extra workers unless distant silhouettes.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "托比参与测量。"
+    },
+    {
+      "index": 9,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第9组：夯土小实验. Style: safe miniature rammed-earth box, loess dust, timber frame, bronze-green clue light. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: Ahe sets a small wooden frame filled with damp earth. Panel 2: Toby presses it with a child-safe wooden tamper, not a weapon. Panel 3: Simon marks layers on a side card; Mira compares loose soil and pressed soil. Panel 4: the little wall stands; bubble 「一层一层，才结实。」 Negative: no weapons, no construction machinery, no Latin, no extra children.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "夯土通过小实验理解。"
+    },
+    {
+      "index": 10,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第10组：城和井的模型. Style: tabletop city model, rammed-earth wall, road, well, field, workshop icons; warm cooperative mood. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: Mira places a road strip inside the little wall. Panel 2: Toby sets a tiny well ring; Simon adds a clue card 「井」. Panel 3: Ahe points from field to road to workshop; Nono watches the path. Panel 4: Jiajia lights a city-shaped token; bubble 「城不是只一座大屋。」 Negative: no palace focus, no battle walls, no Latin, no extra characters.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "城市是功能网络。"
+    },
+    {
+      "index": 11,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第11组：青铜范拼图. Style: safe bronze workshop corner, clay mold pieces, cooled bronze vessel silhouette, no molten danger, bronze green patina. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: Ahe lays several clay mold pieces on a mat. Panel 2: Toby rotates two pieces like a puzzle; Mira checks arrows drawn as simple Chinese marks. Panel 3: Simon traces the empty vessel shape formed inside. Panel 4: Jiajia glows; bubble 「合起来，才成形。」 Negative: no fire danger close-up, no weapons, no Latin, no extra workers in foreground.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "青铜工艺用拼图呈现。"
+    },
+    {
+      "index": 12,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第12组：纹样要对齐. Style: clay mold pattern, taotie-inspired geometric motifs, jade bead marker, warm bronze workshop. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: Mira aligns two pattern halves. Panel 2: Simon makes a soft rubbing of the motif; Toby holds the pieces steady. Panel 3: Ahe places a jade bead at the correct join as a marker. Panel 4: second bronze-green ring opens on the gate model; bubble 「手艺，要合作。」 Negative: no scary animal faces, no real worship, no Latin letters, no extra children, no modern tools.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "青铜秘密不是单人天才，是合作。"
+    },
+    {
+      "index": 13,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第13组：先问什么. Style: quiet oracle-bone sorting mat, parchment bubbles, few sparse oracle-like marks, soft gold crack light. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: Jiajia hovers above three Chinese question cards 「雨」「田」「路」. Panel 2: Simon chooses one card, not reading a long inscription. Panel 3: Mira places the card on the time line; Toby sets a tiny bronze bead beside it. Panel 4: Jiajia glows; bubble 「甲骨先帮人问问题。」 Negative: no sacrifice scene, no worship, no long ancient text, no Latin, no extra people.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "甲骨以问题进入，不以神秘化进入。"
+    },
+    {
+      "index": 14,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第14组：刻痕还是裂纹. Style: close safe study of oracle-bone shard replica, slanting sunlight, ink-black and bone-white contrast. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: Simon copies a few short marks onto paper. Panel 2: Toby tilts the shard replica under sunlight to see cracks. Panel 3: Mira sorts cards 「刻」 and 「裂」; Ahe points to the difference. Panel 4: Jiajia says 「看清楚，再猜。」 third ring glows. Negative: no fake long scripts, no Latin, no modern magnifier, no scary ritual, no extra characters.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "文字线索要求谨慎。"
+    },
+    {
+      "index": 15,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第15组：证据垫打开. Style: woven evidence mat, tokens shaped like river, soil, grain, city, mold, bone; warm top-down view. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: kids place six tokens on a cloth. Panel 2: Mira connects them with thread; Simon labels only short Chinese cards 「河」「土」「粟」「城」「工」「问」. Panel 3: Toby notices the thread forms a doorway; Nono barks silently with alert pose, no speech bubble. Panel 4: Ahe says 「秘密不是一件宝物。」 Negative: Chinese only, no Latin, no extra symbols, no modern objects, no worship.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "把零散线索连成系统。"
+    },
+    {
+      "index": 16,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第16组：我们不是只看. Style: playful mission-board scene beside Yellow River, bronze and jade accents, warm teamwork mood. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: Simon raises pencil; bubble 「我来记录。」 Panel 2: Mira opens map; bubble 「我来找路线。」 Panel 3: Toby holds small model pieces; bubble 「我来动手试。」 Panel 4: Nono sniffs the clue mat while Ahe and Jiajia glow nearby; bubble 「诺诺找味道！」 Negative: Nono remains dog, no human pose, no Latin, no extra children, no modern mission board text.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "直接落实用户要求：不是旁观。"
+    },
+    {
+      "index": 17,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第17组：第一枚光环. Style: tabletop landscape model of river, loess, seeds, field channels; gold-bronze light. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: Mira pours blue beads as river. Panel 2: Simon sprinkles loess-colored sand beside it. Panel 3: Toby plants tiny millet markers; Ahe helps keep the model steady. Panel 4: first bronze ring over the gate reads only 「河土养人」; Jiajia glows. Negative: no Latin, no real-world catastrophe imagery, no modern labels, no extra people.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "秘密一：河土养人。"
+    },
+    {
+      "index": 18,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第18组：第二枚光环. Style: bronze mold model, jade bead, silk red thread, cooperative hands, no fire danger. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: Toby fits mold halves. Panel 2: Mira threads a red line through jade beads to mark exchange. Panel 3: Simon places a card 「手艺」 on the evidence mat. Panel 4: second bronze ring glows with Chinese text 「手艺合力」; Ahe smiles. Negative: no weapons, no molten metal close-up, no Latin, no extra children.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "秘密二：手艺合力。"
+    },
+    {
+      "index": 19,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第19组：第三枚光环. Style: oracle bone shard, short marks, question cards, soft ink-black and gold light. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: Jiajia projects a tiny question mark-shaped crack light, not a face. Panel 2: Simon adds card 「记录」; Mira adds 「问题」. Panel 3: Toby covers long fake scribbles with a blank cloth; bubble 「不知道的，不能乱写。」 Panel 4: third ring glows 「文字记录」. Negative: no long ancient paragraphs, no Latin, no worship scene, no extra characters.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "秘密三：文字记录。"
+    },
+    {
+      "index": 20,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第20组：第四枚光环. Style: mini city grid with well, road, field, workshop, shared repair basket, warm community feel. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: kids place road and well pieces into the model. Panel 2: Mira draws a simple field grid; Toby adds a repair basket. Panel 3: Simon places card 「合作」; Ahe points to every piece connected. Panel 4: fourth ring glows 「共同规则」. Negative: no politics, no flags, no Latin, no palace focus, no extra children.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "秘密四：共同规则。"
+    },
+    {
+      "index": 21,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第21组：青铜门亮起. Style: bronze-green portal rim, four glowing rings, Yellow River night, starlight and jade sparks. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: four rings hover above the gate. Panel 2: Simon, Mira and Toby each place one evidence token; Ahe places the last, guided by them. Panel 3: Nono paws the threshold; Jiajia shines crack light. Panel 4: inside the gate appear eight small icon doors: river, bone, bronze, jade-silk, grain, city, field, star; no Latin labels. Bubble 「一卷一把钥匙。」 Negative: no modern UI, no Latin, no flags, no extra characters.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "打开全篇结构。"
+    },
+    {
+      "index": 22,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第22组：下一题在哪里. Style: quiet oracle-bone sorting hut icon glowing beyond the gate, soft yellow riverbank dusk. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: bone-shaped door glows brighter than others. Panel 2: Simon checks his notes; bubble 「下一个，是刻下的问题。」 Panel 3: Mira draws a route from gate to small hut; Toby packs clay mold pieces away neatly. Panel 4: Ahe says 「明天，我们一起整理甲骨线索。」 Negative: no sacrifice, no worship, no long unreadable text, no Latin, no extra people.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "连接第二卷。"
+    },
+    {
+      "index": 23,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第23组：黄河夜色的约定. Style: peaceful Yellow River night, starlight, small camp cloth with evidence tokens, warm farewell-to-first-day mood. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: kids sit around evidence cloth, no fire focus. Panel 2: Simon writes 「证据先行」 in his notebook. Panel 3: Mira and Toby high-five gently over the model; Nono curls beside the grain basket. Panel 4: Ahe says 「你们不是来看热闹，是来解锁秘密。」 Negative: no modern camping gear, no Latin, no worship, no extra children.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "明确参与感主题。"
+    },
+    {
+      "index": 24,
+      "prompt": "Page format: HORIZONTAL 16:9 1536x864 four-panel comic; Panel 1 plaque reads 第24组：刻在骨上的下一问. Style: dawn light on oracle-bone shard, bronze gate dim but open, Yellow River mist, hopeful cliffhanger. Character anchors: Simon (simon-scholar-blue-scarf), Mira (mira-guide-orange-scarf), Toby (toby-inventor-olive-suspenders), Ahe (ahe-yellow-river-guide, local Yellow River boy guide with short topknot and indigo belt, not Mira, not a second girl), Nono (nono-brown-poodle-bell dog), Jiajia (jiajia-flat-oracle-bone-shard). Panel 1: Jiajia floats above one blank bone replica. Panel 2: a few safe short marks glow, no long text. Panel 3: the kids lean in with pencil, map, rope and alert Nono, ready to work. Panel 4: big gentle cliffhanger bubble 「下一题，刻在骨上。」 background shows the small sorting hut. Negative: no Latin letters, no scary ritual, no sacrifice, no modern objects, no extra characters; Chinese only.",
+      "size": "1536x864",
+      "quality": "high",
+      "seed": null,
+      "notes": "结尾钩子：第二卷甲骨。"
+    }
+  ]
+}
+

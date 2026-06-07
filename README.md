@@ -49,12 +49,18 @@ agent（Copilot CLI / Codex / Claude）都可以手动调，它本身不调 LLM�
 #### 一次性准备
 
 ```powershell
-pip install -r scripts\comic_factory\requirements.txt   # jsonschema, Pillow, httpx
-# 默认 provider 走 ~/.codex/skills/.system/imagegen/scripts/image_gen.py，需要：
-$env:OPENAI_API_KEY = "<your key>"
-# 如果你要用自己的 image-2 HTTP 接口（如 Azure OpenAI 部署）：
+pip install -r scripts\comic_factory\requirements.txt   # jsonschema, Pillow, httpx, azure-identity
+
+# === 默认 provider 走 Azure AI Foundry comic-image2-sweden（推荐）===
+az login                                                # 一次性
+az account set --subscription efc6ab66-fa38-4648-be7e-d339a1181fc9
+# 需要 Cognitive Services OpenAI User + Cognitive Services User 角色
+# scope: /subscriptions/.../resourceGroups/comic/providers/Microsoft.CognitiveServices/accounts/comic-image2-sweden
 Copy-Item scripts\comic_factory\providers.json.example scripts\comic_factory\providers.json
-# 然后编辑 providers.json 填 endpoint 和 api_key（已 gitignored）
+# 模板默认已指向 comic-image2-sweden + AAD 认证，无需修改即可用
+
+# === Fallback：本机 codex CLI（不需要 Azure RBAC，但速度慢、受 ChatGPT 配额限制）===
+codex login                                             # 一次性
 ```
 
 #### 5 个子命令 / 3 道 gate
@@ -82,7 +88,9 @@ Get-Content storyboard.json | python scripts\comicbook.py book-init --series sev
 # ---------- Gate 3: 生成 + 本地预览 ----------
 python scripts\comicbook.py generate `
     --series seven-wonders --book lighthouse `
-    --provider codex          # 或 --provider custom 走你自己接口
+    --provider custom --concurrency 2       # 默认 = Azure AI Foundry comic-image2-sweden
+                                            # concurrency=2 是 deployment 硬上限
+                                            # 想 fallback：--provider codex-exec --concurrency 4
 # 跑完会写 site/assets/seven-wonders/lighthouse/{cover,page-NN}.{png,jpg}
 # 单页重做：--pages cover,page-03,page-07
 # 只重做封面：--cover-only
@@ -114,8 +122,7 @@ python scripts\comicbook.py publish --series seven-wonders --book lighthouse --a
   `site/app.js` 手动加一段空的 series 骨架（含 `id`、`title`、`books: []`），并把
   顶部 `pagePaths` 中的 `seven-wonders` 替换/改写成系列感知的形式，然后再用 CLI
   插入书目。
-- 当前默认 image-2 走 codex CLI，需要 `OPENAI_API_KEY`。若没有，请用 `--provider
-  custom` 配合 `providers.json` 走你自己的 HTTP 接口。
+- 当前默认 image-2 走 `--provider custom` (Azure AI Foundry `comic-image2-sweden`，需 `az login` + Cognitive Services User RBAC)。无 Azure 访问时改 `--provider codex-exec` 走本机 codex CLI（受 ChatGPT 配额限制，速度慢）。
 
 
 部署使用 Azure Storage static website，当前目标资源组为 `comic`。
