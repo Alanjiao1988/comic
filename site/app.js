@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-06-07',
+  updatedAt: '2026-06-09',
   series: [
     {
       id: 'seven-wonders',
@@ -319,6 +319,23 @@ const LIBRARY = {
           cover: './assets/indus-valley/river-changes-clue/cover.jpg',
           pdf: null,
           pages: pagesWithCover('./assets/indus-valley/river-changes-clue/cover.jpg', 'river-changes-clue', 23, 'indus-valley'),
+        },
+      ],
+    },
+    {
+      id: 'yellow-river-china',
+      title: '古文明穿越之旅 · 黄河商周篇',
+      subtitle: '西蒙、米拉、托比和诺诺从印度河篇结尾的远方光点出发，跟随黄河小向导阿禾和会发光的甲骨小片甲甲，走进商周时代的黄土河岸、甲骨文字、青铜铸造、玉与丝、农田季节、夯土城市、井田规则和指路星光。',
+      label: 'Yellow River China',
+      books: [
+        {
+          id: 'yellow-river-bronze-gate',
+          title: '黄河边的青铜光门',
+          sequence: '第一卷',
+          summary: '印度河篇结尾的远方光点变成黄河边的青铜光门；门一打开就自己给出一条太简单的直线猜想——把黄土一下子连成青铜。孩子们落地黄河边、遇见老农谷爷爷和小向导阿禾，用\'听来的故事／看得到的发现／还在研究的问号\'三种贴纸，把炎黄、大禹这些老故事和粟、陶、夯土、骨片、青铜这些发现分到上下两条河道里排好，拆掉门上的错误直线，按时间收集八条线索，才让门缓缓打开，门后是通往后续八卷的竹简路线图。',
+          cover: './assets/yellow-river-china/yellow-river-bronze-gate/cover.jpg',
+          pdf: null,
+          pages: pagesWithCover('./assets/yellow-river-china/yellow-river-bronze-gate/cover.jpg', 'yellow-river-bronze-gate', 26, 'yellow-river-china'),
         },
       ],
     },
