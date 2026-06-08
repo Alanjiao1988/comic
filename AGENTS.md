@@ -143,16 +143,20 @@ Copy-Item scripts/comic_factory/providers.json.example scripts/comic_factory/pro
 codex login         # 一次性，复用 ChatGPT OAuth
 ```
 
-### Azure 图像生成资源（comic RG 里的 image-2 部署）
+### Azure 图像生成资源（订阅内可用的 image-2 部署）
 
-| Account | Region | Deployment | Model | Capacity | Rate | 备注 |
+| Account | RG | Region | Deployment | Capacity | Host | 备注 |
 |---|---|---|---|---|---|---|
-| `comic-image2-sweden` | swedencentral | `image2` | gpt-image-2 v2026-04-21 | **2** | 2 req / 60s | **默认 / 推荐**，区域 quota 满载 (limit=2) |
-| `comic-image2-wus3` | westus3 | `image2` | gpt-image-2 v2026-04-21 | 1 | 1 req / 60s | 备用；区域 quota 已被其他 RG 各占 1，只剩 1 |
+| `winclaw-openai-east2` | `winclaw-openai-rg` | eastus2 | `gpt-image-2` | **9** | `*.openai.azure.com` | ★**当前默认 / 高容量首选**：并发可拉到 6~8，整批 27 张 ~15~20 分钟（≈5×）。需 full endpoint |
+| `comic-image2-sweden` | `comic` | swedencentral | `image2` | 2 | `*.cognitiveservices.azure.com` | 项目自有；auto-compose 默认（account+deployment 即可） |
+| `comic-image2-wus3` | `comic` | westus3 | `image2` | 1 | `*.cognitiveservices.azure.com` | 项目自有备用 |
+| `winclaw-openai-west` | `winclaw-openai-rg` | westus3 | `gpt-image-2` | 1 | `*.openai.azure.com` | 备用；需 full endpoint |
 
-- **两个账号都启用了 `disableLocalAuth=true`**（MCAPS 治理强制；和 storage 一样），所以**只能走 AAD bearer token**，不可用 api-key。`custom` provider 已经 built-in `DefaultAzureCredential`，自动拿 token。
-- 想再多 quota？需要在 swedencentral / polandcentral 之外的 region 申请，或在 Azure portal 提单子提 GlobalStandard.gpt-image-2 limit。**切换 region** 时只需更新 `providers.json` 的 `account` 字段，其余自动 compose。
-- **不要把 api_key 写进 providers.json**——禁用了 local auth 也用不上，反而是泄漏风险。
+- **四个账号都 `disableLocalAuth=true`**（MCAPS 治理强制），所以**只能走 AAD bearer token**，不可用 api-key。`custom` provider built-in `DefaultAzureCredential` 自动拿 token。**不要把 api_key 写进 providers.json**。
+- **⚠ winclaw 账号 host 坑**：`winclaw-openai-*` 只在 `*.openai.azure.com` 上解析，**不是** `*.cognitiveservices.azure.com`。custom provider 的 account+deployment **auto-compose 只会拼 cognitiveservices host → 对 winclaw 会 DNS 失败**。所以用 winclaw 账号时 `providers.json` 必须写**完整 `endpoint`**（见 `providers.json.example` 的 `_alt_highcap_example`），不能用 account/deployment 自动拼。`comic-*` 账号两种 host 都解析，可继续用 auto-compose。
+- **RBAC**：用 winclaw-openai-east2 需在该 account scope 上有 `Cognitive Services OpenAI User` + `Cognitive Services User`（数据面角色；订阅 Owner **不含** dataActions，要单独赋）。订阅 Owner 可自助加：
+  `az role assignment create --assignee <oid> --role "Cognitive Services OpenAI User" --scope /subscriptions/efc6ab66-fa38-4648-be7e-d339a1181fc9/resourceGroups/winclaw-openai-rg/providers/Microsoft.CognitiveServices/accounts/winclaw-openai-east2`（再加一条 "Cognitive Services User"）。
+- 想再多 quota？换上面任意账号的 full endpoint，或在新 region 申请 GlobalStandard.gpt-image-2 limit。
 
 
 ## 标准流程（一本新书从零到上线）
@@ -174,9 +178,9 @@ echo $YOUR_STORYBOARD_JSON | python scripts/comicbook.py book-init --series <slu
 # ★ Gate 2：把 drafts/<slug>/<book-id>/storyboard.json 发给用户 review，等明确批准
 
 # --- Gate 3 视觉 review ---
-python scripts/comicbook.py generate --series <slug> --book <book-id> --provider custom --concurrency 2
-#   ↑ 默认走 custom = Azure AI Foundry comic-image2-sweden (AAD 鉴权)
-#     concurrency 2 是 deployment 硬上限，再大不会更快只会触发 429 backoff
+python scripts/comicbook.py generate --series <slug> --book <book-id> --provider custom --concurrency 6
+#   ↑ 默认走 custom = winclaw-openai-east2 (eastus2, cap9, AAD 鉴权；见 providers.json)
+#     east2 cap9 → concurrency 6~8 安全；若切回 comic-image2-sweden 则硬上限 2
 #   局部重做：--pages cover,page-03,page-17
 #   只换封面：--cover-only
 #   顺便 PDF：--pdf
@@ -195,11 +199,12 @@ python scripts/comicbook.py publish --series <slug> --book <book-id> --approved
 ## 关键技术约束
 
 1. **默认走 `custom` provider (Azure AI Foundry)**：
-   - `comic` RG 里的 `comic-image2-sweden` deployment，`gpt-image-2`，capacity=2 → **2 张图 / 60 秒**。
+   - **当前默认 = `winclaw-openai-east2`（eastus2, gpt-image-2, capacity=9）→ 约 9 张图 / 60 秒**；备选见上面部署表。
    - `disableLocalAuth=true`，所以**必须用 AAD bearer token**——provider 用 `DefaultAzureCredential` 自动拿。RBAC：用户需要
-     `Cognitive Services OpenAI User` + `Cognitive Services User` 两个角色 in 该 account scope。
-   - `concurrency 2` 是硬上限。设更大不会更快，只会触发 429 backoff（provider 已内置最多 6 次重试，每次至少 60s）。
-   - 22 张图大约 **11~15 分钟**完成；中途 429 会自动 sleep+retry，不必干预。
+     `Cognitive Services OpenAI User` + `Cognitive Services User` 两个角色 in 该 account scope（订阅 Owner 不含 dataActions，要单独赋）。
+   - **winclaw 账号必须在 `providers.json` 写完整 `endpoint`**（host 是 `*.openai.azure.com`，auto-compose 的 cognitiveservices host 会 DNS 失败）。
+   - `concurrency` 取 deployment capacity：east2 用 **6~8**；comic-image2-sweden 上限 2、wus3 上限 1。设过大只会触发 429 backoff（provider 内置最多 6 次重试，每次至少 60s）。
+   - east2 下整批 27 张约 **15~20 分钟**；中途 429 会自动 sleep+retry，不必干预。
    - `cover.png` + 每张 `page-NN.png` 是 high quality 1536x864，由 `images/edits` 端点带 2 个参考图（character poster + cover/panel style）。
 2. **Fallback：`codex-exec` provider**（受 ChatGPT 配额限制，每张图 5-10 分钟，整本可能跑数小时）。
    并行安全（concurrency ≥ 2 可用）；`_rescue_from_cache` 用全局锁 + 已认领 session_dir 集合保证不会有两个 worker 撞到同一个 cache PNG。注意：并行下 **story 映射偶发互换**仍可能发生

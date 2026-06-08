@@ -16,6 +16,18 @@
     "concurrency": 4,
     "multi_image_field": "image[]",
 
+    "_alt_highcap": "Higher throughput: point at winclaw-openai-east2 (eastus2, gpt-image-2, capacity 9). winclaw accounts resolve ONLY on *.openai.azure.com, so you MUST supply a full 'endpoint' (account+deployment auto-compose targets *.cognitiveservices.azure.com and DNS-fails here). Needs Cognitive Services OpenAI User + Cognitive Services User data roles on that account. Run generate with --concurrency 6.",
+    "_alt_highcap_example": {
+      "endpoint": "https://winclaw-openai-east2.openai.azure.com/openai/deployments/gpt-image-2/images/generations?api-version=2025-04-01-preview",
+      "auth_mode": "aad",
+      "aad_scope": "https://cognitiveservices.azure.com/.default",
+      "response_format": "",
+      "default_size": "1536x864",
+      "default_quality": "high",
+      "concurrency": 6,
+      "multi_image_field": "image[]"
+    },
+
     "_alt_key_auth": "Legacy / non-Azure: set auth_mode=key, supply api_key and (optionally) endpoint. The provider will use the api-key header.",
     "_alt_key_example": {
       "endpoint": "https://YOUR-AZURE-OPENAI.openai.azure.com/openai/deployments/gpt-image-2/images/generations?api-version=2025-04-01-preview",
