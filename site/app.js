@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-06-07',
+  updatedAt: '2026-06-08',
   series: [
     {
       id: 'seven-wonders',
@@ -363,6 +363,15 @@ const LIBRARY = {
           cover: './assets/ancient-wars/muye-hearts/cover.jpg',
           pdf: null,
           pages: pagesWithCover('./assets/ancient-wars/muye-hearts/cover.jpg', 'muye-hearts', 30, 'ancient-wars'),
+        },
+        {
+          id: 'chengpu-retreat',
+          title: '退一步反而赢了',
+          sequence: '第五卷',
+          summary: '在晋楚城濮之战，孩子们看晋文公‘退避三舍’守信用计，懂得守诺言也是一种智慧。',
+          cover: './assets/ancient-wars/chengpu-retreat/cover.jpg',
+          pdf: './assets/ancient-wars/pdf/chengpu-retreat.pdf',
+          pages: pagesWithCover('./assets/ancient-wars/chengpu-retreat/cover.jpg', 'chengpu-retreat', 22, 'ancient-wars'),
         },
       ],
     },
