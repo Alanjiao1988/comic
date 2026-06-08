@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-06-08',
+  updatedAt: '2026-06-09',
   series: [
     {
       id: 'seven-wonders',
@@ -390,6 +390,15 @@ const LIBRARY = {
           cover: './assets/ancient-wars/marathon-runner/cover.jpg',
           pdf: './assets/ancient-wars/pdf/marathon-runner.pdf',
           pages: pagesWithCover('./assets/ancient-wars/marathon-runner/cover.jpg', 'marathon-runner', 22, 'ancient-wars'),
+        },
+        {
+          id: 'thermopylae-pass',
+          title: '山口里挡住千军万马',
+          sequence: '第八卷',
+          summary: '在温泉关狭窄的山口，孩子们明白合适的地形能让少数人挡住大军，也读懂了勇气与代价。',
+          cover: './assets/ancient-wars/thermopylae-pass/cover.jpg',
+          pdf: './assets/ancient-wars/pdf/thermopylae-pass.pdf',
+          pages: pagesWithCover('./assets/ancient-wars/thermopylae-pass/cover.jpg', 'thermopylae-pass', 22, 'ancient-wars'),
         },
       ],
     },
