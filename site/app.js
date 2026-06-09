@@ -337,6 +337,15 @@ const LIBRARY = {
           pdf: null,
           pages: pagesWithCover('./assets/yellow-river-china/yellow-river-bronze-gate/cover.jpg', 'yellow-river-bronze-gate', 26, 'yellow-river-china'),
         },
+        {
+          id: 'oracle-bone-questions',
+          title: '甲骨上的小问题',
+          sequence: '第二卷',
+          summary: '续第一卷黎明出发，孩子们走进安静的甲骨整理小屋，围绕一片刻着\'雨\'和\'田\'的发光甲骨展开\'逐步解锁\'解谜：用七把证据钥匙边做边学——分清材料、裂纹与刻线、拓印、古人为何提问、烤裂记问的方法、能猜的图形字与还认不出的符号，再靠比对很多片读懂一点；诺诺嗅出残片拼合却仍缺一块，最后诚实地只读出\'大概问田里下不下雨\'、答案因残缺归为问号，把\'读懂一部分不是全部\'写进侦探笔记，甲甲的光转向青铜。',
+          cover: './assets/yellow-river-china/oracle-bone-questions/cover.jpg',
+          pdf: null,
+          pages: pagesWithCover('./assets/yellow-river-china/oracle-bone-questions/cover.jpg', 'oracle-bone-questions', 22, 'yellow-river-china'),
+        },
       ],
     },
     {
