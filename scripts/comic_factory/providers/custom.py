@@ -69,7 +69,11 @@ def _get_aad_credential():
                     "azure-identity is not installed. Run: "
                     "pip install -r scripts/comic_factory/requirements.txt"
                 )
-            _aad_credential = DefaultAzureCredential()
+            # AzureCliCredential's default process timeout (10s) is too tight on
+            # busy Windows worktrees, especially while publish/generate jobs run
+            # in parallel. Give `az account get-access-token` enough time to
+            # return before falling through the credential chain.
+            _aad_credential = DefaultAzureCredential(process_timeout=60)
         return _aad_credential
 
 
