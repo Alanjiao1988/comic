@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-06-09',
+  updatedAt: '2026-06-10',
   series: [
     {
       id: 'seven-wonders',
@@ -345,6 +345,15 @@ const LIBRARY = {
           cover: './assets/yellow-river-china/oracle-bone-questions/cover.jpg',
           pdf: null,
           pages: pagesWithCover('./assets/yellow-river-china/oracle-bone-questions/cover.jpg', 'oracle-bone-questions', 22, 'yellow-river-china'),
+        },
+        {
+          id: 'bronze-casting-workshop',
+          title: '青铜器怎样合起来',
+          sequence: '第三卷',
+          summary: '续第二卷青铜线索，阿禾带孩子们走进安全距离外的青铜作坊，遇见铸工师傅铜娘；他们同时拼两块板——\'范拼图\'（怎么做：找金属、配铜锡、做模压纹、外范分块、留范芯、合范对齐、安全试浇、敲范找范线、合作）和\'青铜小路\'四站点地图（从哪来：材料会走路、方法会走路也在本地变样、先后不是高低）。青铜小路被铺成一张明确的传播路径图，孩子们顺着丝帛地图摆出四个站点脚印——两河与西亚的早期金属火花、草原与中亚的交换路、河西走廊往东进黄河、长江流域与三星堆和中原各自变出新样子；甲甲还开三扇\'文明小窗\'回顾前几本的尼罗河、两河、印度河，那里的人也在找矿、交换、做金属器、留下记号，强调\'考古学家找到很多线索\'\'可能有不止一条路\'，是交流与本地改造、不是谁教会谁的单线故事。孩子们亲手量并合力抬起纸板\'后母戊鼎\'轮廓、拼缩小泥范、给后母戊鼎/四羊方尊/利簋/大盂鼎做名片，拓印并读一点青铜上的金文（回扣甲骨文但不混同）。在\'材料进步台阶/工具试验台\'上，他们用石/骨/木/陶/纯铜/青铜的冷样品排出一道材料台阶，懂得青铜比石木骨更硬、能铸复杂形状、更耐用、能做容器礼器乐器和工具零件、还能铸上金文记事；卷末再上一层台阶认识铁器——铁矿到处都有、最适合做大家天天用得上的农具（锄/铲/犁尖冷模型，绝非武器），让更多人都能有结实工具，但商周贵重的青铜礼器、乐器和金文记录依旧重要。最终明白青铜不是一个人灵光一闪，而是很多材料、很多步骤、远方交流和很多双手合作的结果，材料一层层进步、文化交流有先后却无高低（适合不同用途，不是谁更高级）。',
+          cover: './assets/yellow-river-china/bronze-casting-workshop/cover.jpg',
+          pdf: null,
+          pages: pagesWithCover('./assets/yellow-river-china/bronze-casting-workshop/cover.jpg', 'bronze-casting-workshop', 32, 'yellow-river-china'),
         },
       ],
     },
