@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-06-09',
+  updatedAt: '2026-06-10',
   series: [
     {
       id: 'seven-wonders',
@@ -408,6 +408,15 @@ const LIBRARY = {
           cover: './assets/ancient-wars/salamis-strait/cover.jpg',
           pdf: './assets/ancient-wars/pdf/salamis-strait.pdf',
           pages: pagesWithCover('./assets/ancient-wars/salamis-strait/cover.jpg', 'salamis-strait', 22, 'ancient-wars'),
+        },
+        {
+          id: 'guiling-rescue-zhao',
+          title: '不去救赵，先去打魏',
+          sequence: '第十卷',
+          summary: '孙膑‘围魏救赵’，孩子们学会遇到难题时换个角度，攻其必救。',
+          cover: './assets/ancient-wars/guiling-rescue-zhao/cover.jpg',
+          pdf: './assets/ancient-wars/pdf/guiling-rescue-zhao.pdf',
+          pages: pagesWithCover('./assets/ancient-wars/guiling-rescue-zhao/cover.jpg', 'guiling-rescue-zhao', 24, 'ancient-wars'),
         },
       ],
     },
