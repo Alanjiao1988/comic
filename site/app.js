@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-06-10',
+  updatedAt: '2026-06-11',
   series: [
     {
       id: 'seven-wonders',
@@ -354,6 +354,15 @@ const LIBRARY = {
           cover: './assets/yellow-river-china/bronze-casting-workshop/cover.jpg',
           pdf: null,
           pages: pagesWithCover('./assets/yellow-river-china/bronze-casting-workshop/cover.jpg', 'bronze-casting-workshop', 32, 'yellow-river-china'),
+        },
+        {
+          id: 'jade-silk-thread',
+          title: '玉和丝的细线索',
+          sequence: '第四卷',
+          summary: '续第三卷滚到工作台边的玉色小珠，阿禾带孩子们走进黄河边一间安静的\'细活作坊\'，遇见又做玉又做丝的师傅桑婶；围绕一颗发光玉珠和一根丝线展开逐步解锁：用\'玉的慢工\'和\'丝的细线\'两条证据轨加一张材料交换地图——先比玉的硬度与光泽、试着用木刀刻不动，再用沙绳加水的安全模型慢慢磨玉、钻孔，辨认璧、琮、璜、珠的形状并做用途卡；接着把蚕→桑叶→茧→缫丝→纺线→织布排成顺序，亲手缫一根长丝、搓线证明软丝也很结实、在简单织机上织几行；用听来的故事／看到的发现／还在研究三种贴纸分清传说与证据，顺着河流和村落摆出材料交换脚印（回扣第三卷青铜小路、先后不是高低、不是谁教谁），还开文明小窗温柔回顾尼罗河、两河、印度河也在做细珠和织物。最后明白玉和丝不是用来炫耀的宝贝，而是材料、慢工、工具、交换、礼仪和审美的结果——漂亮的东西背后常常有很多步骤、很多双手。结尾丝线在地图上连到田地，甲甲的光转向粮食与季节，引向第五卷。',
+          cover: './assets/yellow-river-china/jade-silk-thread/cover.jpg',
+          pdf: null,
+          pages: pagesWithCover('./assets/yellow-river-china/jade-silk-thread/cover.jpg', 'jade-silk-thread', 24, 'yellow-river-china'),
         },
       ],
     },
