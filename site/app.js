@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-06-10',
+  updatedAt: '2026-06-12',
   series: [
     {
       id: 'seven-wonders',
@@ -417,6 +417,15 @@ const LIBRARY = {
           cover: './assets/ancient-wars/guiling-rescue-zhao/cover.jpg',
           pdf: './assets/ancient-wars/pdf/guiling-rescue-zhao.pdf',
           pages: pagesWithCover('./assets/ancient-wars/guiling-rescue-zhao/cover.jpg', 'guiling-rescue-zhao', 24, 'ancient-wars'),
+        },
+        {
+          id: 'gaugamela-formation',
+          title: '排好队形的大决战',
+          sequence: '第十一卷',
+          summary: '在高加米拉，孩子们用天文知识安抚月食恐慌、看亚历山大用纪律和巧妙的队形以少胜多对阵庞大的波斯军，懂得配合比人多更重要；还认识了少年亚历山大与战后的希腊化文明交流。',
+          cover: './assets/ancient-wars/gaugamela-formation/cover.jpg',
+          pdf: './assets/ancient-wars/pdf/gaugamela-formation.pdf',
+          pages: pagesWithCover('./assets/ancient-wars/gaugamela-formation/cover.jpg', 'gaugamela-formation', 26, 'ancient-wars'),
         },
       ],
     },

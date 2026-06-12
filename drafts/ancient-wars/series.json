@@ -2,11 +2,11 @@
   "slug": "ancient-wars",
   "topic": "古文明穿越之旅：古代战争篇——三个孩子穿越十五场跨文明经典战役，亲历战争中的智慧、勇气、后勤与人心，并在细节处轻轻推一把，懂得战争的代价与和平的可贵",
   "title": "古文明穿越之旅 · 古代战争篇",
-  "subtitle": "西蒙、米拉、托比和诺诺带着会说话的和平铜铃“和和”，穿越美吉多、卡迭石、特洛伊、牧野、赤壁等十五场跨文明经典战役。他们不是去打仗，而是当观察者和小帮手——送信、画地图、出主意、救伤员，在历史本来就会发生的关键处轻轻推一把，读懂战争背后的智慧、勇气、后勤与人心，更明白战争的代价和和平的可贵。",
+  "subtitle": "西蒙、米拉、托比和诺诺穿越美吉多、卡迭石、特洛伊、牧野、赤壁等十五场跨文明经典战役。每到一处，孩子们先靠自己的旅行笔记、地图和观察能力认清时代与地点，再以“从远方爱琴海来的小客人、小谋士”自我介绍，逐步获得历史人物信任。他们不是去打仗，而是当观察者和小帮手——侦察画地图、出主意、送信、救伤员，在历史本来就会发生的关键处轻轻推一把（绝不改变真实的历史走向），读懂战争背后的智慧、勇气、后勤与人心，更明白战争的代价和和平的可贵。",
   "label": "Ancient Wars",
   "target_age": "6-8",
-  "art_style": "warm cinematic painterly children's-book illustration in the visual style of the attached reference images. Body pages are HORIZONTAL 16:9 (1536x864-ish) four-panel 2x2 comic pages with thick warm brown panel borders. Top-left of panel 1 always has a small bronze plaque labelled '第N组：<chapter title>' with a tiny bell icon. Speech bubbles are hand-painted soft cream / parchment shapes holding short Simplified Chinese dialog. Cover pages are SINGLE hero panels (NOT 4-panel grid) with the chapter title rendered directly on the image in large warm-gold glittering brush-stroke Chinese calligraphy near the top centre, plus a small beige scroll banner just below for the subtitle, plus a small bronze plaque top-left for the series label '古文明穿越之旅 · 古代战争篇 / 第N卷'. The series spans many ancient civilizations and battlefields (Egyptian, Hittite, Aegean/Greek, Persian, Chinese Zhou/Shang/Warring-States/Three-Kingdoms, Macedonian, Indian Maurya, Carthaginian, Roman), so adapt costumes, armour, banners, terrain and architecture accurately to each era while keeping one warm, hopeful, picture-book mood. Palette: warm bronze, banner red, sun-baked earth, river and sea blue, jade and olive green, parchment cream and starlight gold. Soft volumetric golden-hour lighting, clean confident line work; battle scenes are staged at a safe, non-graphic distance with dust, banners, shields, horns and formations rather than close-up fighting; subtle era-appropriate motifs (hieroglyph, Greek key, bronze taotie, lotus, laurel) decorate frame edges.",
-  "negative_style": "NO blood, NO gore, NO wounds, NO weapons piercing or striking bodies, NO on-screen killing, NO corpses, NO crying terrified faces, NO real religious worship imagery, NO logos, NO copyrighted characters, NO modern objects, NO Latin or English or pinyin text in body panels, NO on-image text except the deliberate Chinese title/plaque/scroll described in art_style. Keep all violence implied and off-screen: show strategy, formations, banners, terrain, horns, maps, supplies and emotions, NOT injury. Do not glorify war; always carry the cost-of-war and value-of-peace message. Keep the three human kids' outfits (Simon, Mira, Toby) IDENTICAL across every panel and every book, and keep Nono's appearance IDENTICAL — Nono is a small BROWN POODLE DOG at the kids' feet, NOT a 4th human child (see character_bible). CRITICAL: each named character (Simon / Mira / Toby / Nono / Hehe / any historical NPC) may appear AT MOST ONCE per panel; NEVER draw the same character twice in one panel. When a scene shows 'the kids' or 'children', that means EXACTLY 3 human kids (Simon, Mira, Toby), not 4. Nono is a DOG, not a child. Hehe is a small floating bronze bell, NOT an animal or a person. Do NOT add soldiers, animals, weapons or objects that are not explicitly described in the panel prompt.",
+  "art_style": "warm cinematic painterly children's-book illustration in the visual style of the attached reference images. Body pages are HORIZONTAL 16:9 (1536x864-ish) four-panel 2x2 comic pages with thick warm brown panel borders. Top-left of panel 1 always has a small bronze plaque labelled '第N组：<chapter title>' with a tiny compass icon. Speech bubbles are hand-painted soft cream / parchment shapes holding short Simplified Chinese dialog. Cover pages are SINGLE hero panels (NOT 4-panel grid) with the chapter title rendered directly on the image in large warm-gold glittering brush-stroke Chinese calligraphy near the top centre, plus a small beige scroll banner just below for the subtitle, plus a small bronze plaque top-left for the series label '古文明穿越之旅 · 古代战争篇 / 第N卷'. The series spans many ancient civilizations and battlefields (Egyptian, Hittite, Aegean/Greek, Persian, Chinese Zhou/Shang/Warring-States/Three-Kingdoms, Macedonian, Indian Maurya, Carthaginian, Roman), so adapt costumes, armour, banners, terrain and architecture accurately to each era while keeping one warm, hopeful, picture-book mood. Palette: warm bronze, banner red, sun-baked earth, river and sea blue, jade and olive green, parchment cream and starlight gold. Soft volumetric golden-hour lighting, clean confident line work; battle scenes are staged at a safe, non-graphic distance with dust, banners, shields, horns and formations rather than close-up fighting; subtle era-appropriate motifs (hieroglyph, Greek key, bronze taotie, lotus, laurel) decorate frame edges.",
+  "negative_style": "NO blood, NO gore, NO wounds, NO weapons piercing or striking bodies, NO on-screen killing, NO corpses, NO crying terrified faces, NO real religious worship imagery, NO logos, NO copyrighted characters, NO modern objects, NO Latin or English or pinyin text in body panels, NO on-image text except the deliberate Chinese title/plaque/scroll described in art_style. Keep all violence implied and off-screen: show strategy, formations, banners, terrain, horns, maps, supplies and emotions, NOT injury. Do not glorify war; always carry the cost-of-war and value-of-peace message. Keep the three human kids' outfits (Simon, Mira, Toby) IDENTICAL across every panel and every book, and keep Nono's appearance IDENTICAL — Nono is a small BROWN POODLE DOG at the kids' feet, NOT a 4th human child (see character_bible). CRITICAL: each named character (Simon / Mira / Toby / Nono / any historical NPC) may appear AT MOST ONCE per panel; NEVER draw the same character twice in one panel. When a scene shows 'the kids' or 'children', that means EXACTLY 3 human kids (Simon, Mira, Toby), not 4. Nono is a DOG, not a child. Do NOT add guide mascots, floating/talking bells, extra soldiers, animals, weapons or objects that are not explicitly described in the panel prompt.",
   "character_bible": [
     {
       "name": "西蒙 / Simon",
@@ -27,11 +27,6 @@
       "name": "诺诺 / Nono",
       "description": "聪明的棕色泰迪小狗（玩具贵宾犬幼犬大小），通体巧克力色蓬松卷毛，圆头大眼，黑色小鼻子，粉红色小舌头吐出；脖子上系一条深蓝色短皮项圈，项圈上挂一枚铜色圆形吊牌（吊牌上刻一个浅浮雕风格的太阳 / 罗盘图案）；四条小短腿，毛茸茸的小尾巴卷起来；表情灵敏机智，常常跟着孩子们一起跑或趴在地上闻味道，靠灵敏的鼻子和耳朵帮孩子们发现风向、脚印和危险。",
       "anchor": "nono-brown-poodle-bell"
-    },
-    {
-      "name": "和和 / Hehe (会说话的和平铜铃)",
-      "description": "一只手掌大小的圆润小铜铃 / 小铜钲，暖古铜色，表面有细密的多文明纹样（埃及太阳、希腊回纹、商周饕餮、莲花、橄榄枝）和浅浅的绿锈；没有人类四肢，但能轻轻飘起、旋转、发出柔和的金色光点和清亮铃声。它是这套书的穿越向导：每到一场战役就先飘出一张小小的世界时间轴地图说明年代和地点。性格温柔睿智又爱讲谜语，说话简短像老师，从不教孩子怎么伤人，只引导他们观察证据、看懂计谋；当战斗太激烈时，它会响起“鸣金”一样的铃声提醒大家战争的代价，象征停战与和平。",
-      "anchor": "hehe-bronze-peace-bell"
     }
   ],
   "books": [
@@ -39,9 +34,9 @@
       "id": "megiddo-first-record",
       "title": "最早写进史书的那一仗",
       "sequence": "第一卷",
-      "summary": "孩子们来到古埃及法老图特摩斯三世面前的美吉多城下，发现这是人类最早被详细记录下来的战役。",
-      "page_count": 22,
-      "plot_synopsis": "和和先展开公元前1457年前后的世界小地图：埃及强盛、商朝在中国、爱琴海上有迈锡尼人。法老要进军美吉多，将军们为走哪条路争论：宽阔安全的大路，还是又窄又险的近路。孩子们帮着把三条路画成地图，提醒大家敌人不会防守最难走的小路。故事重点不是杀敌，而是侦察、地形和选择，以及随军书记官把这场战役一笔一笔刻进神庙墙上——这才有了人类最早的详细战报。"
+      "summary": "孩子们再次穿越到古埃及，偶遇法老图特摩斯三世的大军、自我介绍后成为小谋士，在美吉多城下发现这是人类最早被详细记录下来的战役。",
+      "page_count": 30,
+      "plot_synopsis": "孩子们通过旅行笔记本上的世界小地图确认公元前1457年前后的世界：埃及强盛、商朝在中国、爱琴海上有迈锡尼人。法老要进军美吉多，将军们为走哪条路争论：宽阔安全的大路，还是又窄又险的近路。孩子们帮着把三条路画成地图，提醒大家敌人不会防守最难走的小路。故事重点不是杀敌，而是侦察、地形和选择，以及随军书记官把这场战役一笔一笔刻进神庙墙上——这才有了人类最早的详细战报。"
     },
     {
       "id": "kadesh-first-treaty",
@@ -49,23 +44,23 @@
       "sequence": "第二卷",
       "summary": "在埃及与赫梯的卡迭石之战后，孩子们帮忙抄写并传递人类已知最早的和平条约。",
       "page_count": 22,
-      "plot_synopsis": "和和把孩子们带到公元前1274年的卡迭石，埃及法老拉美西斯二世和赫梯大军在奥龙特斯河边对峙。战车扬尘、号角齐鸣，但谁也没能真正打赢对方。孩子们看见双方都损失惨重，于是当信使被弄丢了和谈的泥板时，他们帮忙把这份用两种文字写成的条约抄好、送到双方手里。结尾说明：这是今天人们能找到的最早的国际和平条约，证明战争的终点也可以是握手言和。"
+      "plot_synopsis": "孩子们穿越到公元前1274年的卡迭石，埃及法老拉美西斯二世和赫梯大军在奥龙特斯河边对峙。战车扬尘、号角齐鸣，但谁也没能真正打赢对方。孩子们看见双方都损失惨重，于是当信使被弄丢了和谈的泥板时，他们帮忙把这份用两种文字写成的条约抄好、送到双方手里。结尾说明：这是今天人们能找到的最早的国际和平条约，证明战争的终点也可以是握手言和。"
     },
     {
       "id": "trojan-horse",
       "title": "肚子里藏着秘密的大木马",
       "sequence": "第三卷",
       "summary": "在传说中的特洛伊城下，孩子们看懂了那只大木马的计谋，也学会了不要轻易相信‘天上掉下来的礼物’。",
-      "page_count": 22,
-      "plot_synopsis": "和和提醒孩子们：特洛伊更像一个古老传说，但它讲的道理很真。希腊联军围了特洛伊很久攻不下，最后留下一只巨大的木马假装撤退。孩子们绕着木马观察，发现木板缝里透出光、地上有沉重的脚印，于是悄悄提醒守城的人‘再仔细看看’——历史故事里本就有人警告过不要把木马拉进城。故事强调智慧能胜过蛮力，但也要保持警觉、不要轻信，避免任何血腥画面。"
+      "page_count": 24,
+      "plot_synopsis": "孩子们从传送门到了爱琴海岸边，沿沙滩走向特洛伊。希腊营地灰烬未冷、海上船帆远去，但沙滩上留下一只巨大的木马。诺诺先冲着木马低吠，三个孩子绕着观察出三处可疑：新刨的木 + 沉重的轮辙 + 风不可能吹成新月形的落叶痕。特洛伊大祭司拉奥孔赶到，孩子们以‘从远方爱琴海漂来的小客人’自我介绍，并把发现指给他看；拉奥孔本就在警告，于是用长矛戳马（木马里传出闷响）。神话里的海蛇情节用远景剪影 + 海浪卷走轮廓处理，城里人误以为是‘神罚’拉奥孔。公主卡桑德拉冲出预言‘灾难就在马里’，孩子们追上她想增援，她苦笑‘这是我的诅咒，无人会信我’。守城人坚持把木马拉进城。孩子们的‘轻推一把’只是悄悄劝一户普通老木匠 + 小男孩‘今晚带家人上山看星星’。夜里木马打开（远景剪影），希腊船队悄悄回港。黎明城里冒起远远的烟，山头那家人平安无恙，小男孩问‘你们怎么知道’，孩子们答‘我们读过远方一个老诗人讲的故事’。结尾历史小档案：荷马、维吉尔、19 世纪谢里曼挖出 Hisarlik 真实遗址（特洛伊 VII 层约公元前 1180 突遭战火），木马本身可能是寓言，真正陷落可能与地震/内应有关；教训是智慧 + 警觉 + 听得进忠言。全程无血腥、无武器伤人特写、孩子绝不改变历史走向，只救几个普通家庭。"
     },
     {
       "id": "muye-hearts",
       "title": "人心比兵器更厉害",
       "sequence": "第四卷",
-      "summary": "在中国的牧野之战，孩子们见证周武王以少胜多，明白‘得人心者得天下’。",
-      "page_count": 22,
-      "plot_synopsis": "和和带孩子们回到公元前1046年的牧野，周武王的军队远少于商朝大军，看起来必输。孩子们走进双方营地，发现商朝许多士兵其实并不愿意打仗，人心已经散了。他们帮着安抚阵前倒戈的人、传递‘不伤害投降者’的消息。故事用孩子能懂的方式说明：决定胜负的常常不是人多人少，而是人心向背，仁慈也能避免更多伤亡。"
+      "summary": "在中国的牧野之战，孩子们既见证了周武王‘前徒倒戈’的真实胜利，又学会了分清《封神演义》里的哪吒、雷震子与历史上的吕尚、利簋。",
+      "page_count": 30,
+      "plot_synopsis": "孩子们回到公元前1046年的孟津与牧野。周营里的小诸侯子弟正用木棍石子玩‘打商朝’，把哪吒踩风火轮、雷震子拍翅膀都演了一遍。三个孩子温柔提醒：那些是 2500 年后明朝才写的《封神演义》里的故事，历史上真有的，是周文王临终托付的太师吕尚（也就是后世传说里的姜子牙），是车 300 乘、虎贲 3000、甲士 4 万 5 千的周师，是《尚书·牧誓》里武王列商纣的几条罪（不祭祖先、轻信妇言、不重用宗室、重用罪人）。话被走过的吕尚听见，他破天荒地邀孩子们做‘少儿史官’，把这场盟会和后来的牧野誓师如实记下。决战前夜，孩子们绕到商营外围，米拉听懂了被征来当奴隶兵的东夷俘虏的话，悄悄帮周军把‘放下兵器不伤你们’的诺言传过去——这正是史书所载‘前徒倒戈’的真实底色，胜负不在屠戮而在人心。决战只用远景阵列和朝阳尘雾，不渲染流血；纣王登鹿台自焚只用远景烟柱。孩子们再讲明白《尚书·武成》‘血流漂杵’和孟子‘尽信书不如无书’的辨析，并以 1976 年陕西临潼出土的利簋铭文（‘珷征商，唯甲子朝’）做收尾——这件西周早期青铜器才是把这场战役钉死在‘甲子日清晨’的真凭实据。卷末旅行笔记三句话：仁义比兵器厉害、史书要互相印证、好看的小说不等于真实的历史。全程不画商纣酷刑、不画妲己、不画刀剑入身，所有暴力一律远景示意。"
     },
     {
       "id": "chengpu-retreat",
@@ -73,15 +68,15 @@
       "sequence": "第五卷",
       "summary": "在晋楚城濮之战，孩子们看晋文公‘退避三舍’守信用计，懂得守诺言也是一种智慧。",
       "page_count": 22,
-      "plot_synopsis": "和和把孩子们带到公元前632年的城濮。晋文公当年答应过楚国‘相遇时退让三舍’，现在两军对阵，他真的下令后退九十里。孩子们一开始不解：后退不是认输吗？他们帮着把后退的路线和埋伏点画进地图，才明白这是既守住承诺、又把敌人引到对自己有利的位置。故事讲守信、克制和动脑，而不是逞强硬拼。"
+      "plot_synopsis": "孩子们来到公元前632年的城濮，正赶上晋楚两军对阵。晋文公重耳当年流亡时受过楚成王的款待，许下‘他日两军相遇，退避三舍’的诺言；如今他真的下令全军后退九十里。普通晋兵嘀咕：打都没打就退，是不是怕了？孩子们没有去给主帅献地图（那是他们在别处用过的法子），而是想出一个独特的办法：在辎重营里做一块人人看得见的‘一舍·二舍·三舍’守信木牌，再用托比打结的记录里程绳一里一结，让全军直观地看到‘主公退的正好九十里，一步不差’——把抽象的承诺变成看得见的信义，嘀咕的士兵这才明白后退是守信、不是逃跑。孩子们因此被收为‘记录小客人’，只跟着辎重队在安全后方看、记、画，不上阵、不决策。随后他们旁观真实的历史：主帅先轸联合齐、秦救援被围的宋国，用退避三舍占住道理（师直为壮），又把骄傲、不听楚成王劝阻的楚帅子玉一步步引向前。决战中晋军‘蒙马以虎皮’惊散楚军右翼的陈、蔡之兵，‘曳柴扬尘’伪装败退诱出楚军左翼，先轸中军再从侧面夹击——分段击破两翼，子玉的中军及时退走，楚国受到沉重打击。全程战斗只用远景阵列与尘雾示意，不渲染流血，不出现任何人的死亡（子玉只‘带着中军退走’）。战后晋军鸣金收兵、不杀降者；不久周王室在践土会盟册命晋文公为‘侯伯’，晋国就此称霸。战场小课堂讲透退避三舍（一舍=一日三十里；守信+以退为进+师直为壮）、诱敌深入+虚张声势+侧翼夹击、以及春秋争霸与‘退避三舍’这句成语。卷末旅行笔记三句话：守信比一时胜负更重要、以退为进是智慧、骄兵必败。"
     },
     {
       "id": "cyrus-babylon",
       "title": "不流一滴血进城",
       "sequence": "第六卷",
       "summary": "波斯王居鲁士兵不血刃拿下巴比伦，孩子们见识到聪明和宽容也能赢得胜利。",
-      "page_count": 22,
-      "plot_synopsis": "和和带孩子们到公元前539年的巴比伦城外，高大的城墙让人无法强攻。居鲁士的工匠没有硬撞城门，而是想办法把护城的河水暂时引走，让队伍从干涸的河床安静进城。托比帮着观察水位和河道。进城后居鲁士善待百姓、保护神庙和图书馆。故事说明：胜利不一定要靠流血，智慧加上宽容能赢得更长久的人心。"
+      "page_count": 23,
+      "plot_synopsis": "孩子们来到公元前539年的巴比伦城外，先从西蒙的旅行笔记里认识了波斯王居鲁士——一位打下大片土地、却以仁慈出名、传说常让人留着自己的神、回自己家乡的国王。高大厚实的城墙让人无法强攻，幼发拉底河却从城墙下穿城而过。他们发现波斯王居鲁士的大军很反常——没有造攻城槌和云梯，将军戈布里亚斯一直在看河。这一次孩子们没有献地图、也没有量水位，而是走上前问将军：‘城破之后，百姓、神庙和那些刻着字的泥板书会怎么样？’将军见这几个远方孩子和居鲁士一样看重保全这座城，便收他们进‘守护队’：西蒙认得神庙、书吏屋和泥板档案室门口的楔形文字招牌，米拉在要保全的地方做记号，托比挂上‘守护’木牌——他们只在队伍后方看、记、护，不上阵、不决策。按一种古希腊记载，波斯人趁巴比伦过节的夜晚把河水引低、从干涸的河床安静进城（不过巴比伦的泥板只说‘城几乎没打仗就被接管了’，到底怎么进的城，史学界至今仍有争论）。进城后居鲁士善待百姓、保全神庙、不抢不烧；他把自己的做法刻在‘居鲁士圆柱’上：尊重神庙、恢复秩序、让一些早先被迁走的人（包括一部分犹太人）回到故乡重建生活——后人称它是最早讲‘宽容’的记录之一。战场小课堂讲巴比伦的城与文字、‘怎么进的城’的两种记载与‘兵不血刃’、以及居鲁士圆柱。卷末旅行笔记三句话：用智慧能避免许多伤害、宽容比征服更长久、保住知识与信仰就保住了一座城的根。（‘不流一滴血’是说没靠硬攻城墙取胜，并非说古代战争真的没有痛苦。）"
     },
     {
       "id": "marathon-runner",
@@ -89,7 +84,7 @@
       "sequence": "第七卷",
       "summary": "在希腊的马拉松平原，孩子们陪着报信的人长跑送捷报，知道了‘马拉松’长跑的由来。",
       "page_count": 22,
-      "plot_synopsis": "和和把孩子们带到公元前490年的马拉松海边，人数很少的雅典人要挡住远道而来的波斯大军。孩子们看的不是厮杀，而是雅典人如何利用地形和速度抢占先机。胜利之后，一名信使要把好消息尽快带回雅典，孩子们和诺诺陪他认路、递水、为他加油。故事把重点放在坚持、奔跑和报信上，并告诉孩子今天‘马拉松长跑’这个名字就来自这里。"
+      "plot_synopsis": "孩子们来到公元前490年的马拉松海湾，人数不多的雅典人（还有一小队普拉提亚盟友）要挡住远渡重洋而来的波斯大军。这一次孩子们没有献地图、也没有量距离，而是通过一次‘小跑者考核’被接纳：把一句要紧的口信（‘普拉提亚盟友已到齐’）一字不差地复述、记住口令‘橄榄’只交给对的人、匀速省力地跑、递水时不挡住正在奔跑的传令兵——传令官便收他们做‘小传令兵’，只在安全后方传话、递水、加油，不上阵、不决策。雅典人靠地形（平原夹在山与沼泽之间）和速度抢得先机，两翼较厚、中间较薄，战斗中两翼向内合拢夹击，最终击退波斯军（厮杀只用远景尘土带过，无血腥）。胜利后波斯舰队绕海岬想偷袭没设防的雅典城——‘真正护住雅典的，是雅典大军立刻急行军赶回、抢在波斯船前站上城防’；与此同时，一名信使先跑回雅典报捷、安人心，孩子们和诺诺沿着大家都认得的海边大路给他设递水点、为他加油（诺诺只陪跑鼓劲，不带路）。信使拼尽全力冲进雅典报捷‘我们胜利了’，被大家稳稳扶住、送上清水（不死）。‘马拉松’长跑的名字就由这一程而来——不过这位报捷跑者的故事是后人传颂的，古书说法不一，更确定的是雅典大军自己的急行军。战场小课堂讲‘人少为什么能挡住大军’‘怎么打的’‘古代怎么送消息’。卷末旅行笔记三句话：认准了路就一直跑到底、把话说得准比跑得快更要紧、好消息要快快带回家让大家早点平安。"
     },
     {
       "id": "thermopylae-pass",
@@ -97,31 +92,31 @@
       "sequence": "第八卷",
       "summary": "在温泉关狭窄的山口，孩子们明白合适的地形能让少数人挡住大军，也读懂了勇气与代价。",
       "page_count": 22,
-      "plot_synopsis": "和和带孩子们来到公元前480年的温泉关，一边是高山、一边是大海，中间只有一条窄路。少数希腊守军就靠这道天险挡住了庞大的波斯军队。米拉帮着把地形画成地图，孩子们发现山里还藏着一条能绕过去的小路，于是提醒守军派人守住它——历史上守军正是因为小路被发现而陷入险境。故事不渲染流血，而是讲地形、纪律和明知危险仍守护他人的勇气，以及战争让人付出的代价。"
+      "plot_synopsis": "孩子们来到公元前480年的温泉关——一边是高山、一边是大海，中间只有一条窄路，还冒着热泉的白汽。斯巴达王列奥尼达带着三百斯巴达人和好几座城邦的盟军，靠这道天险挡住薛西斯庞大的波斯军。这一次孩子们不画地图，而是只在安全后方帮上小忙被接纳：托比用几块小石头演示怎样把松石头垫稳、米拉用布条划出补给线、西蒙学斯巴达的小纪律，被军官狄耶涅克斯收作“守关小帮手”（只在后方帮忙、不上阵不决策、不改变历史）。他们注意到山里一条可能绕到背后的小路并提醒守军，但守军早已派福基斯人去守，孩子并未改变历史。后来一个叫以弗阿尔忒斯的本地人为了赏钱把小路告诉波斯人，守军面临被包围；列奥尼达让大部分盟军先撤、留一支断后，也叮嘱孩子随队撤离。故事不渲染流血，只用石狮纪念碑和克制的旁白，讲“明知危险仍守护他人”的勇气、战争的代价，以及更要珍惜和平；并穿插三节“战场小课堂”讲窄路地形、纪律队形、和消息的双刃。"
     },
     {
       "id": "salamis-strait",
       "title": "把大船引进窄海湾",
       "sequence": "第九卷",
-      "summary": "在萨拉米斯海战，孩子们看希腊人用狭窄的海湾以小胜大，懂得环境和智慧能弥补力量的不足。",
+      "summary": "在萨拉米斯海战，孩子们先帮雅典人把家人安全渡到岛上，再看地米斯托克利用狭窄的海湾以小胜大，懂得选对地方、齐心听信号、先护好家人，比力气大更重要。",
       "page_count": 22,
-      "plot_synopsis": "和和把孩子们带到公元前480年的萨拉米斯海峡。波斯舰队又大又多，希腊战船又小又少。孩子们站在岸边帮着观察风向和海流，发现狭窄的海湾里大船施展不开、容易挤在一起。希腊人正是把敌人引进这条窄水道才扭转局面。托比对船桨和船头的撞角很感兴趣，但故事只表现战术与水势，不出现伤亡，强调‘选对地方比力气大更重要’。"
+      "plot_synopsis": "公元前480年，温泉关之后，雅典被放弃、波斯大军逼近。孩子们来到萨拉米斯海峡，看到雅典人正忙着把老人孩子渡到对岸的小岛。渡口又乱又挤，孩子们这一次不献地图、不当传令兵、也不垒石墙，而是只在岸边帮忙：托比做了一个看风看水的小工具判断风向水流、挑稳的时候开船，米拉插上一排彩色‘船距安全旗’让渡船保持距离一条道排队，西蒙学会渡口的信号纪律，被忙坏的雅典渡口军官收作‘看风看水的小旗手’（只在岸上帮渡船保持距离与看风，绝不上战船、不上阵、不决定这场海战）。引波斯大舰队进窄海湾以小胜大的妙计是雅典统帅地米斯托克利想的，孩子们并不知情、更没有参与；联军由斯巴达人欧律比亚德斯统领。中午海上自己起的风浪让又高又重的波斯大船更难操控（孩子只会看风、变不出风）。萨拉米斯=三列桨战船与划桨节奏+窄海湾以小胜大+海上旗语信号三段战场小课堂；全程无伤亡、海战只用远景白帆与水花、波斯船‘挤成一团’示意。薛西斯在对岸高座上眼看舰队受挫。主题：选对地方比力气大更重要、齐心听信号、先把家人送到安全的地方、战争代价大更要珍惜和平。孩子全程只看风护渡口，不改变真实历史走向。"
     },
     {
       "id": "guiling-rescue-zhao",
       "title": "不去救赵，先去打魏",
       "sequence": "第十卷",
       "summary": "孙膑‘围魏救赵’，孩子们学会遇到难题时换个角度，攻其必救。",
-      "page_count": 22,
-      "plot_synopsis": "和和带孩子们到公元前354年的中国战国，魏国大军正在猛攻赵国都城，赵国向齐国求救。军师孙膑却不直接去赵国解围，而是带兵去攻打空虚的魏国都城。孩子们帮着在地图上比划：魏军一听老家有危险，只能急忙回撤，半路在桂陵中了埋伏。故事用棋盘和地图把‘围魏救赵’讲清楚，告诉孩子解决难题有时要换个方向想，而不是硬碰硬。"
+      "page_count": 24,
+      "plot_synopsis": "孩子们来到公元前354年的中国战国齐国临淄。军师孙膑被人害过、腿脚落下残疾、只能坐篷车，满腹兵法却难以起身演示；托比便发明了一块随身的‘小兵棋演示盘’（布格 + 插小旗的小木块，是抽象教学棋盘，不是地图、不是象棋），让孙膑不用站起来就能把调度摆出来，西蒙、米拉只当‘摆棋小助手’反复说‘我们只照孙先生指的地方摆’——计策全是孙膑的，孩子从不出计、不改变历史。孩子们先用兵棋帮孙膑演示‘田忌赛马’（下对上、上对中、中对下，三局两胜助田忌赢齐威王），孙膑因此被齐威王拜为军师。随后魏将庞涓围攻赵都邯郸，赵国求救；孙膑不直奔邯郸硬拼，而是攻魏空虚的都城大梁，逼庞涓回师，再在桂陵以逸待劳大败魏军（前354魏围赵 / 前353齐败魏），赵国转危为安。庞涓这次活了下来回到魏国；十三年后（前341）马陵之战，他又因骄傲轻敌中‘减灶’之计兵败、再没回来——温和带过，不画死亡。三段战场小课堂讲田忌赛马（换个方向想问题）、嫉妒之害与身残志坚、围魏救赵+以逸待劳。主题：攻其必救 / 田忌赛马换顺序 / 以逸待劳 / 嫉妒骄傲害己·智慧宽厚长久。孩子全程只帮孙膑把主意摆清楚，不改变真实历史走向。"
     },
     {
       "id": "gaugamela-formation",
       "title": "排好队形的大决战",
       "sequence": "第十一卷",
-      "summary": "在高加米拉，孩子们看亚历山大用纪律和巧妙的队形对阵庞大的波斯军，懂得配合比人多更重要。",
-      "page_count": 22,
-      "plot_synopsis": "和和把孩子们带到公元前331年的高加米拉大平原，波斯王大流士三世摆出浩大的军阵，还有战车和战象。年轻的亚历山大兵力少得多，却靠训练有素的方阵和骑兵默契配合，专门找对方阵线的缝隙。孩子们帮着用石子和绳子摆出队形示意图，明白整齐的配合和冷静的指挥能战胜混乱的人海。故事聚焦阵型、纪律与团队配合，战斗场面保持远景、不血腥。"
+      "summary": "在高加米拉，孩子们用天文知识安抚月食恐慌、看亚历山大用纪律和巧妙的队形以少胜多对阵庞大的波斯军，懂得配合比人多更重要；还认识了少年亚历山大与战后的希腊化文明交流。",
+      "page_count": 26,
+      "plot_synopsis": "孩子们来到公元前331年的高加米拉大平原，波斯王大流士三世摆出浩大的军阵，还有带刀战车和战象，并特意把战场铲平好让战车驰骋；年轻的亚历山大兵力少得多。孩子们先在营地后方帮着安顿水和骡子被收作小客人；大战前夜真出现了月全食，士兵们吓坏了以为是凶兆，孩子们这一次不献地图、不当传令兵、也不摆兵棋盘，而是用西蒙旅行笔记里的天文知识平静讲清‘月食只是地球的影子慢慢盖过月亮、是自然现象、一会儿月亮就回来’，先安抚了一小群慌张的年轻士兵；青年军官听了觉得在理，便把他们引荐给占卜师阿里斯坦德——孩子给的是‘自然原因’的安心，阿里斯坦德照样给出他‘吉兆’的解读，两者相合、孩子绝不取代占卜师，被收为‘安心小先生’（历史不变：吉兆照旧、亚历山大照旧出战取胜）。第二天大决战，亚历山大靠训练有素的方阵长矛墙、向右斜击拒角、让开通道放过带刀战车、把波斯阵线诱出缺口、再用楔形骑兵直冲中军，逼大流士败逃、波斯大军溃散——以少胜多。孩子们只在后方高坡用石子绳子摆队形给自己看、看懂战法，绝不出计、不指挥、不改变历史。孩子们还在篝火边翻旅行笔记，讲起少年亚历山大驯服烈马布西发拉斯（看出马是怕自己的影子，把马头转向太阳就安静了）和师从大学问家亚里士多德、爱读书的故事；战后也温和地点出亚历山大善待俘虏的大流士母亲与妻女。五段战场小课堂讲月食、方阵长矛墙、斜击拒角、让开通道放过战车，以及战后的‘希腊化·东西方文明大交流’（亚历山大建起众多新城、希腊文字与东方学问互相交流，文明的交流比战争更持久）。主题：纪律与队形 / 冷静不慌 / 以少胜多 / 战争有代价更要珍惜和平。"
     },
     {
       "id": "kalinga-ashoka",
@@ -129,7 +124,7 @@
       "sequence": "第十二卷",
       "summary": "羯陵伽之战后，孩子们陪伤心的阿育王走过战场，见证一位国王从此选择和平。",
       "page_count": 22,
-      "plot_synopsis": "和和带孩子们到公元前261年的印度，强大的阿育王刚刚打赢了羯陵伽,却被战后无数失去家人的人深深震动。孩子们陪着他在静默的战场和帐篷间走过，帮着照顾伤员、安慰失去亲人的孩子。阿育王从此决定不再发动战争，转而修路、建医院、立下宽容待人的石柱诏书。故事是整套书的情感高潮，用最克制的画面讲明白：战争的代价太大，强者真正的勇敢是选择和平。"
+      "plot_synopsis": "孩子们来到公元前261年的印度，强大的阿育王刚刚打赢了羯陵伽,却被战后无数失去家人的人深深震动。孩子们陪着他在静默的战场和帐篷间走过，帮着照顾伤员、安慰失去亲人的孩子。阿育王从此决定不再发动战争，转而修路、建医院、立下宽容待人的石柱诏书。故事是整套书的情感高潮，用最克制的画面讲明白：战争的代价太大，强者真正的勇敢是选择和平。"
     },
     {
       "id": "changping-supply",
@@ -137,7 +132,7 @@
       "sequence": "第十三卷",
       "summary": "在秦赵长平之战，孩子们看懂‘纸上谈兵’和粮道被断的教训，明白后勤和经验有多重要。",
       "page_count": 22,
-      "plot_synopsis": "和和把孩子们带到公元前260年的长平。赵国换上只会背兵书、没有实战经验的年轻将领赵括，他急着主动出击。孩子们沿着运粮的小路走，发现秦军悄悄绕到后方切断了赵军的粮道。他们想提醒赵军‘队伍吃不上饭就守不住’，可惜空谈代替不了经验。故事强调：再漂亮的计划也要经得起现实检验，吃饭、补给和经验常常比口号更能决定胜负，并以克制的方式带出战争的沉重。"
+      "plot_synopsis": "孩子们来到公元前260年的长平。赵国换上只会背兵书、没有实战经验的年轻将领赵括，他急着主动出击。孩子们沿着运粮的小路走，发现秦军悄悄绕到后方切断了赵军的粮道。他们想提醒赵军‘队伍吃不上饭就守不住’，可惜空谈代替不了经验。故事强调：再漂亮的计划也要经得起现实检验，吃饭、补给和经验常常比口号更能决定胜负，并以克制的方式带出战争的沉重。"
     },
     {
       "id": "cannae-crescent",
@@ -145,7 +140,7 @@
       "sequence": "第十四卷",
       "summary": "在坎尼会战，孩子们看汉尼拔用‘新月阵’以少围多，惊叹于巧妙的战术设计。",
       "page_count": 22,
-      "plot_synopsis": "和和带孩子们到公元前216年的意大利坎尼，迦太基的汉尼拔要面对人数更多的罗马军团。孩子们帮着用沙盘和石子摆阵：中间的队伍故意慢慢后退，两翼悄悄合拢，把冲进来的罗马大军围成一个弯月形的口袋。孩子们一边惊叹这设计像下棋，一边也从和和那里听到：再精彩的胜利背后也是很多人回不了家。故事突出战术智慧与思辨，同时不回避战争的代价。"
+      "plot_synopsis": "孩子们来到公元前216年的意大利坎尼，迦太基的汉尼拔要面对人数更多的罗马军团。孩子们帮着用沙盘和石子摆阵：中间的队伍故意慢慢后退，两翼悄悄合拢，把冲进来的罗马大军围成一个弯月形的口袋。孩子们一边惊叹这设计像下棋，一边也从随军老兵那里听到：再精彩的胜利背后也是很多人回不了家。故事突出战术智慧与思辨，同时不回避战争的代价。"
     },
     {
       "id": "red-cliffs-wind",
@@ -153,7 +148,7 @@
       "sequence": "第十五卷",
       "summary": "在赤壁之战，孩子们陪孙刘联军观察东风、看穿连环船，懂得合作与观察自然的力量。",
       "page_count": 22,
-      "plot_synopsis": "和和把孩子们带到公元208年的长江赤壁，曹操的大军把战船用铁索连成一片以防晕船。势单力薄的孙权和刘备只能联手。孩子们和诺诺一起观察江上的风向，发现冬天也会刮起东南风，而连在一起的船一旦起火就无处可逃。他们帮着把风向和水势记进地图，促成了著名的火攻与孙刘联盟。故事作为系列收尾，把‘观察自然、团结合作、以弱胜强’这几条主线收拢，并再次轻声提醒和平的可贵。"
+      "plot_synopsis": "孩子们来到公元208年的长江赤壁，曹操的大军把战船用铁索连成一片以防晕船。势单力薄的孙权和刘备只能联手。孩子们和诺诺一起观察江上的风向，发现冬天也会刮起东南风，而连在一起的船一旦起火就无处可逃。他们帮着把风向和水势记进地图，促成了著名的火攻与孙刘联盟。故事作为系列收尾，把‘观察自然、团结合作、以弱胜强’这几条主线收拢，并再次轻声提醒和平的可贵。"
     }
   ]
 }
