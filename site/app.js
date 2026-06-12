@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-06-11',
+  updatedAt: '2026-06-12',
   series: [
     {
       id: 'seven-wonders',
@@ -363,6 +363,15 @@ const LIBRARY = {
           cover: './assets/yellow-river-china/jade-silk-thread/cover.jpg',
           pdf: null,
           pages: pagesWithCover('./assets/yellow-river-china/jade-silk-thread/cover.jpg', 'jade-silk-thread', 24, 'yellow-river-china'),
+        },
+        {
+          id: 'millet-rice-seasons',
+          title: '粟田和稻田的季节表',
+          sequence: '第五卷',
+          summary: '续第四卷丝线一直连到田地，阿禾带孩子们走进黄河边的粟田，再遇见第一卷的老农谷爷爷（本卷不新增成年人）。围绕一只空的木头\'季节转盘\'展开逐步解锁：先认粟、黍旱作与（地图小窗里）南方稻作的不同，懂\'粮食不是突然有的、是一代代选种选出来的\'，再看作物会跨文化旅行——气候和土先给每种庄稼挑个家（黄河旱地宜粟黍耐旱、南方暖湿宜稻、小麦大麦适合西亚中亚的环境），但作物和种植方法会跟着人、车、河路、山口和交换路线跨地域跨文化来回传播，人们再按本地气候土壤选择改造；孩子们把历史故事里的作物来源分成本地作物（粟黍、稻）和交流传入（小麦大麦考古线索显示很早顺交流路线从西边来到中国并本地化）两类；玉米土豆等很晚才从更远地方来的作物，只作为今天饭碗小窗里的补充小知识，不进入商周历史故事，强调先后不是高低、不是谁教谁；然后按播种→除草→拔节→抽穗→收割→晒粮→入仓七个阶段一格格点亮季节表，并把看天看影的观察理成农时记号，明白这是\'节气想法的小种子\'，后来很长时间才慢慢理得更全、不是一天定好的。其间托比立日影尺、量雨杯，米拉把河水高低画进地图、排作物卡，西蒙记季节表和节气小种子，诺诺嗅谷粒、杂草和老鼠洞。用石镰、陶罐、磨盘、粮仓窖穴当看得到的证据，用三种贴纸（听来的／看到的／还在研究）分清传说与证据，脚印交换地图和文明小窗温柔回扣尼罗河小麦大麦、两河灌溉水渠、印度河稻麦豆。结尾还开一扇\'今天的饭碗小窗\'：粟黍稻今天仍在，小米粥、黄米糕、米饭都有，只是很多地方主食换了、选择更多了，老粮食没消失也不分高低。最后明白粮食靠长期看天看地、选种、很多双手和交换。一场小雨让大家躲进夯土墙旁的门洞，阿禾说城和家也有自己的线索，甲甲的光转向夯土城，引向第六卷。',
+          cover: './assets/yellow-river-china/millet-rice-seasons/cover.jpg',
+          pdf: null,
+          pages: pagesWithCover('./assets/yellow-river-china/millet-rice-seasons/cover.jpg', 'millet-rice-seasons', 25, 'yellow-river-china'),
         },
       ],
     },
