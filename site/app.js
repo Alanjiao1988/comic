@@ -473,6 +473,10 @@ let renderedThumbnailBookKey = '';
 let pageTurnTimer = null;
 let shelfScrollDrag = null;
 let suppressStageClick = false;
+let wheelTurnAccumulator = 0;
+let wheelTurnDirection = 0;
+let wheelTurnLocked = false;
+let wheelTurnResetTimer = null;
 const state = {
   activeSeriesId: 'seven-wonders',
   activeBookId: 'voyage',
@@ -698,6 +702,7 @@ function isDrawerSidebar() {
 }
 
 function cancelPageTurn() {
+  resetWheelTurnState();
   if (pageTurnTimer) {
     window.clearTimeout(pageTurnTimer);
     pageTurnTimer = null;
@@ -983,6 +988,7 @@ function openBook(bookId, pageIndex = 0) {
   state.activeBookId = book.id;
   state.pageIndex = clampPage(pageIndex, book);
   state.view = 'reader';
+  resetWheelTurnState();
   setSidebar(false);
   render();
   warmBookInBackground(book, state.pageIndex);
@@ -990,6 +996,7 @@ function openBook(bookId, pageIndex = 0) {
 
 function goToShelf() {
   cancelPageTurn();
+  resetWheelTurnState();
   state.view = 'shelf';
   render();
   setSidebar(isDrawerSidebar());
@@ -1164,6 +1171,56 @@ function handleHotspotClick(event, action) {
   action();
 }
 
+function resetWheelTurnState() {
+  wheelTurnAccumulator = 0;
+  wheelTurnDirection = 0;
+  if (wheelTurnResetTimer) {
+    window.clearTimeout(wheelTurnResetTimer);
+    wheelTurnResetTimer = null;
+  }
+}
+
+function normalizedWheelDelta(event) {
+  const dominantDelta = event.shiftKey && Math.abs(event.deltaY) > Math.abs(event.deltaX)
+    ? event.deltaY
+    : event.deltaX;
+  if (event.deltaMode === WheelEvent.DOM_DELTA_LINE) return dominantDelta * 16;
+  if (event.deltaMode === WheelEvent.DOM_DELTA_PAGE) return dominantDelta * els.stageShell.clientWidth;
+  return dominantDelta;
+}
+
+function handleStageWheel(event) {
+  if (state.view !== 'reader') return;
+
+  const horizontalDelta = normalizedWheelDelta(event);
+  const verticalDelta = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? event.deltaY * 16 : event.deltaY;
+  if (Math.abs(horizontalDelta) <= Math.abs(verticalDelta) * 1.15) return;
+
+  event.preventDefault();
+  if (state.animating || wheelTurnLocked) return;
+
+  const direction = Math.sign(horizontalDelta);
+  if (!direction) return;
+  if (direction !== wheelTurnDirection) {
+    wheelTurnDirection = direction;
+    wheelTurnAccumulator = 0;
+  }
+
+  wheelTurnAccumulator += horizontalDelta;
+  if (wheelTurnResetTimer) window.clearTimeout(wheelTurnResetTimer);
+  wheelTurnResetTimer = window.setTimeout(resetWheelTurnState, 160);
+
+  if (Math.abs(wheelTurnAccumulator) < 72) return;
+
+  wheelTurnLocked = true;
+  resetWheelTurnState();
+  if (direction > 0) nextPage();
+  if (direction < 0) prevPage();
+  window.setTimeout(() => {
+    wheelTurnLocked = false;
+  }, 450);
+}
+
 function bindEvents() {
   els.openSidebarButton.addEventListener('click', () => setSidebar(true));
   els.closeSidebarButton.addEventListener('click', () => setSidebar(false));
@@ -1219,6 +1276,8 @@ function bindEvents() {
   els.stageShell.addEventListener('pointercancel', () => {
     state.pointerStart = null;
   });
+
+  els.stageShell.addEventListener('wheel', handleStageWheel, { passive: false });
 
   els.stageShell.addEventListener('click', (event) => {
     if (!suppressStageClick) return;

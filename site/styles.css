@@ -497,6 +497,7 @@ h1 {
   gap: 10px;
   padding: 14px 18px calc(12px + var(--safe-bottom));
   overflow: hidden;
+  overscroll-behavior-x: contain;
 }
 
 .reader-meta {
@@ -564,6 +565,7 @@ h1 {
   min-height: 0;
   overflow: hidden;
   touch-action: pan-y;
+  overscroll-behavior-x: contain;
 }
 
 .page-stack {
