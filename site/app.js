@@ -472,6 +472,7 @@ let serviceWorkerRegistration = null;
 let renderedThumbnailBookKey = '';
 let pageTurnTimer = null;
 let bookScrollDrag = null;
+let shelfScrollDrag = null;
 const state = {
   activeSeriesId: 'seven-wonders',
   activeBookId: 'voyage',
@@ -781,6 +782,103 @@ function updateSidebarRail() {
   if (canUseRail) updateBookScrollThumbFromIndex(activeGlobalBookIndex());
 }
 
+function shelfBookIndexFromScrollRatio(ratio, series = currentSeries()) {
+  return Math.max(0, Math.min(series.books.length - 1, Math.round(ratio * (series.books.length - 1))));
+}
+
+function shelfScrollRatioFromBookIndex(index, series = currentSeries()) {
+  return series.books.length <= 1 ? 0 : index / (series.books.length - 1);
+}
+
+function shelfScrollLabel(index, series = currentSeries()) {
+  const book = series.books[index];
+  if (!book) return '';
+  return `${index + 1} / ${series.books.length} · ${book.sequence} · ${book.title}`;
+}
+
+function updateShelfScrollThumb(ratio, index = shelfBookIndexFromScrollRatio(ratio)) {
+  if (els.shelfScrollRail.hidden) return;
+  const series = currentSeries();
+  const safeIndex = Math.max(0, Math.min(index, series.books.length - 1));
+  const label = shelfScrollLabel(safeIndex, series);
+  els.shelfScrollLabel.textContent = String(safeIndex + 1);
+  els.shelfScrollThumb.setAttribute('aria-valuetext', label);
+  els.shelfScrollThumb.title = label;
+
+  requestAnimationFrame(() => {
+    const railHeight = els.shelfScrollRail.clientHeight;
+    const thumbHeight = els.shelfScrollThumb.offsetHeight;
+    const maxTop = Math.max(0, railHeight - thumbHeight);
+    els.shelfScrollThumb.style.top = `${Math.round(clampRatio(ratio) * maxTop)}px`;
+  });
+}
+
+function updateShelfScrollRail() {
+  const canUseRail = state.view === 'shelf' && currentSeries().books.length > 1;
+  els.shelfScrollRail.hidden = !canUseRail;
+  if (canUseRail) updateShelfScrollThumbFromScroll();
+}
+
+function updateShelfScrollThumbFromScroll() {
+  if (shelfScrollDrag || els.shelfScrollRail.hidden) return;
+  const maxScroll = Math.max(0, els.shelfView.scrollHeight - els.shelfView.clientHeight);
+  const ratio = maxScroll > 0
+    ? els.shelfView.scrollTop / maxScroll
+    : shelfScrollRatioFromBookIndex(activeBookIndex());
+  updateShelfScrollThumb(ratio);
+}
+
+function scrollShelfToRatio(ratio) {
+  const safeRatio = clampRatio(ratio);
+  const maxScroll = Math.max(0, els.shelfView.scrollHeight - els.shelfView.clientHeight);
+  if (maxScroll > 0) els.shelfView.scrollTop = safeRatio * maxScroll;
+  const index = shelfBookIndexFromScrollRatio(safeRatio);
+  updateShelfScrollThumb(safeRatio, index);
+  return index;
+}
+
+function shelfRatioFromRailPointer(event) {
+  const railRect = els.shelfScrollRail.getBoundingClientRect();
+  const thumbHeight = els.shelfScrollThumb.offsetHeight || 58;
+  const y = event.clientY - railRect.top - thumbHeight / 2;
+  return clampRatio(y / Math.max(1, railRect.height - thumbHeight));
+}
+
+function beginShelfScrollDrag(event) {
+  if (els.shelfScrollRail.hidden) return;
+  event.preventDefault();
+  shelfScrollDrag = { pointerId: event.pointerId };
+  els.shelfScrollRail.classList.add('is-dragging');
+  scrollShelfToRatio(shelfRatioFromRailPointer(event));
+}
+
+function moveShelfScrollDrag(event) {
+  if (!shelfScrollDrag) return;
+  event.preventDefault();
+  scrollShelfToRatio(shelfRatioFromRailPointer(event));
+}
+
+function endShelfScrollDrag(event) {
+  if (!shelfScrollDrag) return;
+  event.preventDefault();
+  const index = scrollShelfToRatio(shelfRatioFromRailPointer(event));
+  shelfScrollDrag = null;
+  els.shelfScrollRail.classList.remove('is-dragging');
+  const book = currentSeries().books[index];
+  if (!book) return;
+  state.activeBookId = book.id;
+  state.pageIndex = 0;
+  render();
+  scrollBookCardIntoView(book.id);
+}
+
+function cancelShelfScrollDrag() {
+  if (!shelfScrollDrag) return;
+  shelfScrollDrag = null;
+  els.shelfScrollRail.classList.remove('is-dragging');
+  updateShelfScrollThumbFromScroll();
+}
+
 function scrubGlobalBookToRatio(ratio) {
   const safeRatio = clampRatio(ratio);
   const index = bookIndexFromScrollRatio(safeRatio);
@@ -981,6 +1079,7 @@ function render() {
   els.shelfView.hidden = state.view !== 'shelf';
   els.readerView.hidden = state.view !== 'reader';
   els.appShell.classList.toggle('reader-mode', state.view === 'reader');
+  updateShelfScrollRail();
   if (state.view === 'reader') renderReader();
   saveState();
   updateHash();
@@ -1016,6 +1115,8 @@ function switchSeries(seriesId) {
   state.pageIndex = 0;
   state.view = 'shelf';
   render();
+  els.shelfView.scrollTop = 0;
+  updateShelfScrollRail();
   scrollSeriesTabIntoView(series.id, 'auto');
 }
 
@@ -1143,9 +1244,14 @@ function bindEvents() {
   els.nextHotspot.addEventListener('click', nextPage);
   els.pageSlider.addEventListener('input', (event) => jumpToPage(Number(event.target.value) - 1));
   els.bookScrollRail.addEventListener('pointerdown', beginBookScrollDrag);
+  els.shelfScrollRail.addEventListener('pointerdown', beginShelfScrollDrag);
+  els.shelfView.addEventListener('scroll', updateShelfScrollThumbFromScroll, { passive: true });
   document.addEventListener('pointermove', moveBookScrollDrag);
+  document.addEventListener('pointermove', moveShelfScrollDrag);
   document.addEventListener('pointerup', endBookScrollDrag);
+  document.addEventListener('pointerup', endShelfScrollDrag);
   document.addEventListener('pointercancel', cancelBookScrollDrag);
+  document.addEventListener('pointercancel', cancelShelfScrollDrag);
 
   els.seriesTabs.addEventListener('click', (event) => {
     const button = event.target.closest('[data-series-toggle]');
@@ -1220,6 +1326,9 @@ function collectElements() {
     'shelfHeading',
     'shelfCount',
     'bookGrid',
+    'shelfScrollRail',
+    'shelfScrollThumb',
+    'shelfScrollLabel',
     'bookScrollRail',
     'bookScrollThumb',
     'bookScrollLabel',
