@@ -15,7 +15,7 @@ const LIBRARY = {
       id: 'seven-wonders',
       title: '世界七大奇迹',
       subtitle: '从启航到金字塔、空中花园、奥林匹亚、阿尔忒弥斯神庙、摩索拉斯陵墓、罗德岛巨像、亚历山大港灯塔与新的旅程，慢慢收集每一次探险。',
-      label: 'Seven Wonders',
+      label: '系列书架',
       books: [
         {
           id: 'voyage',
@@ -104,7 +104,7 @@ const LIBRARY = {
       id: 'ancient-egypt',
       title: '古文明穿越之旅 · 古埃及篇',
       subtitle: '西蒙、米拉、托比和诺诺穿越传送门来到尼罗河谷，跟随智慧之神托特，一卷一卷破解这片土地上的古老智慧。',
-      label: 'Ancient Egypt',
+      label: '古埃及篇',
       books: [
         {
           id: 'nile-flood',
@@ -175,7 +175,7 @@ const LIBRARY = {
       id: 'two-rivers',
       title: '古文明穿越之旅 · 两河流域篇',
       subtitle: '西蒙、米拉、托比和诺诺穿越传送门来到底格里斯河与幼发拉底河之间，跟随泥板上的智者，破解人类最早的城市与文字。',
-      label: 'Two Rivers',
+      label: '两河流域篇',
       books: [
         {
           id: 'uruk-first-city',
@@ -255,7 +255,7 @@ const LIBRARY = {
       id: 'indus-valley',
       title: '古文明穿越之旅 · 古印度篇',
       subtitle: '西蒙、米拉、托比和诺诺接续两河篇的远方方形印章，来到印度河流域，跟随穆罗和米娜瓦探索摩亨佐-达罗、哈拉帕与古城里的工程智慧。',
-      label: 'Ancient India',
+      label: '古印度篇',
       books: [
         {
           id: 'twin-cities-seal-portal',
@@ -326,7 +326,7 @@ const LIBRARY = {
       id: 'ancient-wars',
       title: '古文明穿越之旅 · 古代战争篇',
       subtitle: '西蒙、米拉、托比和诺诺穿越美吉多、卡迭石、特洛伊、牧野、赤壁等十五场跨文明经典战役。每到一处，孩子们先靠自己的旅行笔记、地图和观察能力认清时代与地点，再以"从远方爱琴海来的小客人、小谋士"自我介绍，逐步获得历史人物信任。他们不是去打仗，而是当观察者和小帮手，在历史本来就会发生的关键处轻轻推一把，读懂战争背后的智慧、勇气、后勤与人心，更明白战争的代价和和平的可贵。',
-      label: 'Ancient Wars',
+      label: '古代战争篇',
       books: [
         {
           id: 'megiddo-first-record',
@@ -471,8 +471,8 @@ const warmedBooks = new Set();
 let serviceWorkerRegistration = null;
 let renderedThumbnailBookKey = '';
 let pageTurnTimer = null;
-let bookScrollDrag = null;
 let shelfScrollDrag = null;
+let suppressStageClick = false;
 const state = {
   activeSeriesId: 'seven-wonders',
   activeBookId: 'voyage',
@@ -503,7 +503,7 @@ function splitSeriesTitle(series) {
   if (match) {
     return { kicker: SERIES_TITLE_PREFIX, title: match[1] };
   }
-  return { kicker: series.label || 'Comic Series', title };
+  return { kicker: series.label || '系列书架', title };
 }
 
 function seriesDisplayTitle(series) {
@@ -519,19 +519,14 @@ function activeBookIndex(series = currentSeries()) {
   return index >= 0 ? index : 0;
 }
 
-function allBookEntries() {
-  return LIBRARY.series.flatMap((series) => series.books.map((book) => ({ series, book })));
-}
-
-function activeGlobalBookIndex() {
-  const index = allBookEntries().findIndex(
-    (entry) => entry.series.id === state.activeSeriesId && entry.book.id === state.activeBookId,
-  );
-  return index >= 0 ? index : 0;
-}
-
 function clampPage(index, book = currentBook()) {
   return Math.max(0, Math.min(index, book.pages.length - 1));
+}
+
+function pageIndexFromRoute(value, book) {
+  const pageNumber = Number.parseInt(value, 10);
+  if (!Number.isFinite(pageNumber)) return 0;
+  return clampPage(pageNumber - 1, book);
 }
 
 function saveState() {
@@ -540,7 +535,7 @@ function saveState() {
     JSON.stringify({
       activeSeriesId: state.activeSeriesId,
       activeBookId: state.activeBookId,
-      pageIndex: 0,
+      pageIndex: state.pageIndex,
       view: state.view,
     }),
   );
@@ -555,7 +550,7 @@ function restoreState() {
     if (series && book) {
       state.activeSeriesId = series.id;
       state.activeBookId = book.id;
-      state.pageIndex = 0;
+      state.pageIndex = clampPage(Number.isInteger(saved.pageIndex) ? saved.pageIndex : 0, book);
       state.view = saved.view === 'reader' ? 'reader' : 'shelf';
     }
   } catch {
@@ -566,13 +561,13 @@ function restoreState() {
 function applyHashRoute() {
   const hash = decodeURIComponent(location.hash.replace(/^#/, ''));
   if (!hash || hash === 'library') return;
-  const [seriesId, bookId] = hash.split('/');
+  const [seriesId, bookId, pageRaw] = hash.split('/');
   const series = LIBRARY.series.find((item) => item.id === seriesId);
   const book = series?.books.find((item) => item.id === bookId);
   if (!series || !book) return;
   state.activeSeriesId = series.id;
   state.activeBookId = book.id;
-  state.pageIndex = 0;
+  state.pageIndex = pageRaw ? pageIndexFromRoute(pageRaw, book) : 0;
   state.view = 'reader';
 }
 
@@ -581,7 +576,7 @@ function updateHash() {
     history.replaceState(null, '', '#library');
     return;
   }
-  const hash = `#${state.activeSeriesId}/${state.activeBookId}`;
+  const hash = `#${state.activeSeriesId}/${state.activeBookId}/${state.pageIndex + 1}`;
   history.replaceState(null, '', hash);
 }
 
@@ -734,54 +729,6 @@ function clampRatio(value) {
   return Math.max(0, Math.min(1, value));
 }
 
-function bookScrollCount() {
-  return allBookEntries().length;
-}
-
-function bookIndexFromScrollRatio(ratio) {
-  const count = bookScrollCount();
-  return Math.max(0, Math.min(count - 1, Math.round(ratio * (count - 1))));
-}
-
-function scrollRatioFromBookIndex(index) {
-  const count = bookScrollCount();
-  return count <= 1 ? 0 : index / (count - 1);
-}
-
-function bookScrollLabel(index) {
-  const entries = allBookEntries();
-  const entry = entries[index];
-  if (!entry) return '';
-  return `${index + 1} / ${entries.length} · ${seriesDisplayTitle(entry.series)} · ${entry.book.title}`;
-}
-
-function updateBookScrollThumb(ratio, index = bookIndexFromScrollRatio(ratio)) {
-  if (els.bookScrollRail.hidden) return;
-  const count = bookScrollCount();
-  const safeIndex = Math.max(0, Math.min(index, count - 1));
-  const label = bookScrollLabel(safeIndex);
-  els.bookScrollLabel.textContent = String(safeIndex + 1);
-  els.bookScrollThumb.setAttribute('aria-valuetext', label);
-  els.bookScrollThumb.title = label;
-
-  requestAnimationFrame(() => {
-    const railHeight = els.bookScrollRail.clientHeight;
-    const thumbHeight = els.bookScrollThumb.offsetHeight;
-    const maxTop = Math.max(0, railHeight - thumbHeight);
-    els.bookScrollThumb.style.top = `${Math.round(clampRatio(ratio) * maxTop)}px`;
-  });
-}
-
-function updateBookScrollThumbFromIndex(index = activeGlobalBookIndex()) {
-  updateBookScrollThumb(scrollRatioFromBookIndex(index), index);
-}
-
-function updateSidebarRail() {
-  const canUseRail = allBookEntries().length > 1;
-  els.bookScrollRail.hidden = !canUseRail;
-  if (canUseRail) updateBookScrollThumbFromIndex(activeGlobalBookIndex());
-}
-
 function shelfBookIndexFromScrollRatio(ratio, series = currentSeries()) {
   return Math.max(0, Math.min(series.books.length - 1, Math.round(ratio * (series.books.length - 1))));
 }
@@ -802,6 +749,9 @@ function updateShelfScrollThumb(ratio, index = shelfBookIndexFromScrollRatio(rat
   const safeIndex = Math.max(0, Math.min(index, series.books.length - 1));
   const label = shelfScrollLabel(safeIndex, series);
   els.shelfScrollLabel.textContent = String(safeIndex + 1);
+  els.shelfScrollThumb.setAttribute('aria-valuemin', '1');
+  els.shelfScrollThumb.setAttribute('aria-valuemax', String(series.books.length));
+  els.shelfScrollThumb.setAttribute('aria-valuenow', String(safeIndex + 1));
   els.shelfScrollThumb.setAttribute('aria-valuetext', label);
   els.shelfScrollThumb.title = label;
 
@@ -879,64 +829,6 @@ function cancelShelfScrollDrag() {
   updateShelfScrollThumbFromScroll();
 }
 
-function scrubGlobalBookToRatio(ratio) {
-  const safeRatio = clampRatio(ratio);
-  const index = bookIndexFromScrollRatio(safeRatio);
-  updateBookScrollThumb(safeRatio, index);
-  return index;
-}
-
-function scrollRatioFromRailPointer(event) {
-  const railRect = els.bookScrollRail.getBoundingClientRect();
-  const thumbHeight = els.bookScrollThumb.offsetHeight || 56;
-  const y = event.clientY - railRect.top - thumbHeight / 2;
-  return clampRatio(y / Math.max(1, railRect.height - thumbHeight));
-}
-
-function beginBookScrollDrag(event) {
-  if (els.bookScrollRail.hidden) return;
-  event.preventDefault();
-  bookScrollDrag = { pointerId: event.pointerId };
-  els.bookScrollRail.classList.add('is-dragging');
-  scrubGlobalBookToRatio(scrollRatioFromRailPointer(event));
-}
-
-function moveBookScrollDrag(event) {
-  if (!bookScrollDrag) return;
-  event.preventDefault();
-  scrubGlobalBookToRatio(scrollRatioFromRailPointer(event));
-}
-
-function endBookScrollDrag(event) {
-  if (!bookScrollDrag) return;
-  event.preventDefault();
-  const index = scrubGlobalBookToRatio(scrollRatioFromRailPointer(event));
-  bookScrollDrag = null;
-  els.bookScrollRail.classList.remove('is-dragging');
-  selectGlobalBookFromJump(index);
-}
-
-function cancelBookScrollDrag() {
-  if (!bookScrollDrag) return;
-  bookScrollDrag = null;
-  els.bookScrollRail.classList.remove('is-dragging');
-  updateBookScrollThumbFromIndex();
-}
-
-function selectGlobalBookFromJump(index) {
-  const entries = allBookEntries();
-  const entry = entries[Math.max(0, Math.min(index, entries.length - 1))];
-  if (!entry) return;
-  cancelPageTurn();
-  state.activeSeriesId = entry.series.id;
-  state.activeBookId = entry.book.id;
-  state.pageIndex = 0;
-  state.view = 'shelf';
-  render();
-  scrollSeriesTabIntoView(entry.series.id);
-  scrollBookCardIntoView(entry.book.id);
-}
-
 function renderSidebar() {
   els.seriesTabs.innerHTML = LIBRARY.series
     .map((item, index) => {
@@ -956,7 +848,6 @@ function renderSidebar() {
       `;
     })
     .join('');
-  updateSidebarRail();
 }
 
 function renderShelf() {
@@ -1232,6 +1123,47 @@ function jumpToPage(index) {
   animateToPage(index, direction);
 }
 
+function turnPageFromStagePointer(event, target) {
+  if (state.view !== 'reader') return;
+  if (!state.pointerStart) return;
+
+  const dx = event.clientX - state.pointerStart.x;
+  const dy = event.clientY - state.pointerStart.y;
+  const absX = Math.abs(dx);
+  const absY = Math.abs(dy);
+  const startedOnHotspot = Boolean(state.pointerStart.hotspot);
+  const hotspotDirection = state.pointerStart.hotspot;
+  state.pointerStart = null;
+
+  if (absX >= 46 && absX >= absY * 1.2) {
+    suppressStageClick = true;
+    if (dx < 0) nextPage();
+    if (dx > 0) prevPage();
+    window.setTimeout(() => {
+      suppressStageClick = false;
+    }, 0);
+    return;
+  }
+
+  if (startedOnHotspot && absX < 10 && absY < 10) {
+    if (hotspotDirection === 'next' || target === els.nextHotspot) nextPage();
+    if (hotspotDirection === 'prev' || target === els.prevHotspot) prevPage();
+    suppressStageClick = true;
+    window.setTimeout(() => {
+      suppressStageClick = false;
+    }, 0);
+  }
+}
+
+function handleHotspotClick(event, action) {
+  if (suppressStageClick) {
+    event.preventDefault();
+    event.stopPropagation();
+    return;
+  }
+  action();
+}
+
 function bindEvents() {
   els.openSidebarButton.addEventListener('click', () => setSidebar(true));
   els.closeSidebarButton.addEventListener('click', () => setSidebar(false));
@@ -1240,17 +1172,13 @@ function bindEvents() {
   els.readerHomeButton.addEventListener('click', goToShelf);
   els.prevButton.addEventListener('click', prevPage);
   els.nextButton.addEventListener('click', nextPage);
-  els.prevHotspot.addEventListener('click', prevPage);
-  els.nextHotspot.addEventListener('click', nextPage);
+  els.prevHotspot.addEventListener('click', (event) => handleHotspotClick(event, prevPage));
+  els.nextHotspot.addEventListener('click', (event) => handleHotspotClick(event, nextPage));
   els.pageSlider.addEventListener('input', (event) => jumpToPage(Number(event.target.value) - 1));
-  els.bookScrollRail.addEventListener('pointerdown', beginBookScrollDrag);
   els.shelfScrollRail.addEventListener('pointerdown', beginShelfScrollDrag);
   els.shelfView.addEventListener('scroll', updateShelfScrollThumbFromScroll, { passive: true });
-  document.addEventListener('pointermove', moveBookScrollDrag);
   document.addEventListener('pointermove', moveShelfScrollDrag);
-  document.addEventListener('pointerup', endBookScrollDrag);
   document.addEventListener('pointerup', endShelfScrollDrag);
-  document.addEventListener('pointercancel', cancelBookScrollDrag);
   document.addEventListener('pointercancel', cancelShelfScrollDrag);
 
   els.seriesTabs.addEventListener('click', (event) => {
@@ -1276,17 +1204,26 @@ function bindEvents() {
   });
 
   els.stageShell.addEventListener('pointerdown', (event) => {
-    state.pointerStart = { x: event.clientX, y: event.clientY };
+    const hotspot = event.target.closest?.('.turn-hotspot');
+    state.pointerStart = {
+      x: event.clientX,
+      y: event.clientY,
+      hotspot: hotspot === els.nextHotspot ? 'next' : hotspot === els.prevHotspot ? 'prev' : null,
+    };
   });
 
   els.stageShell.addEventListener('pointerup', (event) => {
-    if (!state.pointerStart) return;
-    const dx = event.clientX - state.pointerStart.x;
-    const dy = event.clientY - state.pointerStart.y;
+    turnPageFromStagePointer(event, event.target);
+  });
+
+  els.stageShell.addEventListener('pointercancel', () => {
     state.pointerStart = null;
-    if (Math.abs(dx) < 46 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
-    if (dx < 0) nextPage();
-    if (dx > 0) prevPage();
+  });
+
+  els.stageShell.addEventListener('click', (event) => {
+    if (!suppressStageClick) return;
+    event.preventDefault();
+    event.stopPropagation();
   });
 
   document.addEventListener('keydown', (event) => {
@@ -1329,9 +1266,6 @@ function collectElements() {
     'shelfScrollRail',
     'shelfScrollThumb',
     'shelfScrollLabel',
-    'bookScrollRail',
-    'bookScrollThumb',
-    'bookScrollLabel',
     'readerView',
     'bookKicker',
     'readerTitle',

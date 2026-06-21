@@ -27,17 +27,12 @@
             <span aria-hidden="true">×</span>
           </button>
           <div>
-            <p class="eyebrow">Comic Library</p>
+            <p class="eyebrow">系列目录</p>
             <h1>漫画书架</h1>
           </div>
         </div>
         <div class="series-nav-shell">
           <div class="series-tabs" id="seriesTabs" role="tablist" aria-label="系列"></div>
-          <div class="book-scroll-rail" id="bookScrollRail" hidden aria-label="拖动滚动漫画书列表">
-            <button class="book-scroll-thumb" id="bookScrollThumb" type="button" aria-label="拖动快速滚动漫画书列表">
-              <span id="bookScrollLabel">1</span>
-            </button>
-          </div>
         </div>
       </aside>
 
@@ -68,14 +63,14 @@
         <section class="shelf-view" id="shelfView" aria-labelledby="shelfHeading">
           <div class="shelf-heading">
             <div>
-              <p class="eyebrow" id="shelfEyebrow">Seven Wonders</p>
+              <p class="eyebrow" id="shelfEyebrow">系列书架</p>
               <h2 id="shelfHeading">世界七大奇迹</h2>
             </div>
             <p id="shelfCount">9 本漫画书</p>
           </div>
           <div class="book-grid" id="bookGrid"></div>
           <div class="shelf-scroll-rail" id="shelfScrollRail" hidden aria-label="拖动滚动当前系列书架">
-            <button class="shelf-scroll-thumb" id="shelfScrollThumb" type="button" aria-label="拖动快速滚动当前系列书架">
+            <button class="shelf-scroll-thumb" id="shelfScrollThumb" type="button" role="slider" aria-orientation="vertical" aria-valuemin="1" aria-valuemax="1" aria-valuenow="1" aria-valuetext="第 1 本" aria-label="拖动快速滚动当前系列书架">
               <span id="shelfScrollLabel">1</span>
             </button>
           </div>

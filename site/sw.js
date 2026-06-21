@@ -1,13 +1,13 @@
 'use strict';
 
-const CACHE_NAME = 'comic-reader-20260621-sidebar-scroll-v2';
+const CACHE_NAME = 'comic-reader-20260621-reader-progress-v3';
 const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches
       .open(CACHE_NAME)
-      .then((cache) => cache.addAll(APP_SHELL))
+      .then((cache) => cache.addAll(APP_SHELL.map((url) => new Request(url, { cache: 'reload' }))))
       .then(() => self.skipWaiting()),
   );
 });
