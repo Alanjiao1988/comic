@@ -463,6 +463,7 @@ let serviceWorkerRegistration = null;
 let renderedThumbnailBookKey = '';
 const collapsedSeriesIds = new Set();
 let pageTurnTimer = null;
+let bookScrollDrag = null;
 const state = {
   activeSeriesId: 'seven-wonders',
   activeBookId: 'voyage',
@@ -719,6 +720,7 @@ function updateBookJump(series = currentSeries(), previewIndex = activeBookIndex
   const isCollapsed = collapsedSeriesIds.has(series.id);
   const canJump = !isCollapsed && series.books.length > 1;
   els.bookJump.hidden = !canJump;
+  els.bookScrollRail.hidden = !canJump;
   if (!canJump) return;
 
   const index = Math.max(0, Math.min(previewIndex, series.books.length - 1));
@@ -727,6 +729,96 @@ function updateBookJump(series = currentSeries(), previewIndex = activeBookIndex
   els.bookJumpSlider.value = String(index);
   els.bookJumpSlider.setAttribute('aria-valuetext', label);
   els.bookJumpTitle.textContent = label;
+  updateBookScrollThumbFromIndex(series, index);
+}
+
+function clampRatio(value) {
+  return Math.max(0, Math.min(1, value));
+}
+
+function bookIndexFromScrollRatio(series, ratio) {
+  return Math.max(0, Math.min(series.books.length - 1, Math.round(ratio * (series.books.length - 1))));
+}
+
+function scrollRatioFromBookIndex(series, index) {
+  return series.books.length <= 1 ? 0 : index / (series.books.length - 1);
+}
+
+function updateBookScrollThumb(ratio, index = bookIndexFromScrollRatio(currentSeries(), ratio)) {
+  if (els.bookScrollRail.hidden) return;
+  const series = currentSeries();
+  const safeIndex = Math.max(0, Math.min(index, series.books.length - 1));
+  const label = bookJumpLabel(series, safeIndex);
+  els.bookScrollLabel.textContent = String(safeIndex + 1);
+  els.bookScrollThumb.setAttribute('aria-valuetext', label);
+  els.bookScrollThumb.title = label;
+
+  requestAnimationFrame(() => {
+    const railHeight = els.bookScrollRail.clientHeight;
+    const thumbHeight = els.bookScrollThumb.offsetHeight;
+    const maxTop = Math.max(0, railHeight - thumbHeight);
+    els.bookScrollThumb.style.top = `${Math.round(clampRatio(ratio) * maxTop)}px`;
+  });
+}
+
+function updateBookScrollThumbFromIndex(series = currentSeries(), index = activeBookIndex(series)) {
+  updateBookScrollThumb(scrollRatioFromBookIndex(series, index), index);
+}
+
+function updateBookScrollThumbFromList() {
+  if (bookScrollDrag || els.bookScrollRail.hidden) return;
+  const maxScroll = Math.max(0, els.bookList.scrollHeight - els.bookList.clientHeight);
+  const ratio = maxScroll > 0 ? els.bookList.scrollTop / maxScroll : scrollRatioFromBookIndex(currentSeries(), activeBookIndex());
+  updateBookScrollThumb(ratio);
+}
+
+function scrollBookListToRatio(ratio) {
+  const safeRatio = clampRatio(ratio);
+  const maxScroll = Math.max(0, els.bookList.scrollHeight - els.bookList.clientHeight);
+  if (maxScroll > 0) els.bookList.scrollTop = safeRatio * maxScroll;
+  const index = bookIndexFromScrollRatio(currentSeries(), safeRatio);
+  updateBookJump(currentSeries(), index);
+  updateBookScrollThumb(safeRatio, index);
+  return index;
+}
+
+function scrollRatioFromRailPointer(event) {
+  const railRect = els.bookScrollRail.getBoundingClientRect();
+  const thumbHeight = els.bookScrollThumb.offsetHeight || 56;
+  const y = event.clientY - railRect.top - thumbHeight / 2;
+  return clampRatio(y / Math.max(1, railRect.height - thumbHeight));
+}
+
+function beginBookScrollDrag(event) {
+  if (els.bookScrollRail.hidden) return;
+  event.preventDefault();
+  bookScrollDrag = { pointerId: event.pointerId };
+  els.bookScrollRail.classList.add('is-dragging');
+  const index = scrollBookListToRatio(scrollRatioFromRailPointer(event));
+  previewBookJump(index);
+}
+
+function moveBookScrollDrag(event) {
+  if (!bookScrollDrag) return;
+  event.preventDefault();
+  const index = scrollBookListToRatio(scrollRatioFromRailPointer(event));
+  previewBookJump(index);
+}
+
+function endBookScrollDrag(event) {
+  if (!bookScrollDrag) return;
+  event.preventDefault();
+  const index = scrollBookListToRatio(scrollRatioFromRailPointer(event));
+  bookScrollDrag = null;
+  els.bookScrollRail.classList.remove('is-dragging');
+  selectBookFromJump(index);
+}
+
+function cancelBookScrollDrag() {
+  if (!bookScrollDrag) return;
+  bookScrollDrag = null;
+  els.bookScrollRail.classList.remove('is-dragging');
+  updateBookScrollThumbFromList();
 }
 
 function previewBookJump(index) {
@@ -1089,6 +1181,11 @@ function bindEvents() {
   els.pageSlider.addEventListener('input', (event) => jumpToPage(Number(event.target.value) - 1));
   els.bookJumpSlider.addEventListener('input', (event) => previewBookJump(Number(event.target.value)));
   els.bookJumpSlider.addEventListener('change', (event) => selectBookFromJump(Number(event.target.value)));
+  els.bookList.addEventListener('scroll', updateBookScrollThumbFromList, { passive: true });
+  els.bookScrollRail.addEventListener('pointerdown', beginBookScrollDrag);
+  document.addEventListener('pointermove', moveBookScrollDrag);
+  document.addEventListener('pointerup', endBookScrollDrag);
+  document.addEventListener('pointercancel', cancelBookScrollDrag);
 
   els.seriesTabs.addEventListener('click', (event) => {
     const button = event.target.closest('[data-series-toggle]');
@@ -1172,6 +1269,9 @@ function collectElements() {
     'bookJump',
     'bookJumpSlider',
     'bookJumpTitle',
+    'bookScrollRail',
+    'bookScrollThumb',
+    'bookScrollLabel',
     'readerView',
     'bookKicker',
     'readerTitle',

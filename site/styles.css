@@ -247,15 +247,89 @@ h1 {
   cursor: grabbing;
 }
 
+.book-list-shell {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: hidden;
+}
+
 .book-list {
   display: grid;
   align-content: start;
   gap: 10px;
-  flex: 1 1 auto;
+  height: 100%;
   min-height: 0;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
-  padding-right: 2px;
+  padding-right: 24px;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(31, 111, 103, 0.52) rgba(31, 111, 103, 0.08);
+}
+
+.book-list::-webkit-scrollbar {
+  width: 10px;
+}
+
+.book-list::-webkit-scrollbar-track {
+  border-radius: 999px;
+  background: rgba(31, 111, 103, 0.08);
+}
+
+.book-list::-webkit-scrollbar-thumb {
+  border: 2px solid rgba(255, 250, 240, 0.92);
+  border-radius: 999px;
+  background: rgba(31, 111, 103, 0.6);
+}
+
+.book-scroll-rail {
+  position: absolute;
+  top: 4px;
+  right: 2px;
+  bottom: 4px;
+  z-index: 3;
+  width: 18px;
+  border: 1px solid rgba(31, 111, 103, 0.2);
+  border-radius: 999px;
+  background: linear-gradient(180deg, rgba(31, 111, 103, 0.06), rgba(31, 111, 103, 0.18));
+  box-shadow: inset 0 0 0 1px rgba(255, 250, 240, 0.54);
+  cursor: pointer;
+  touch-action: none;
+}
+
+.book-scroll-rail[hidden] {
+  display: none !important;
+}
+
+.book-scroll-thumb {
+  position: absolute;
+  left: 50%;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 58px;
+  padding: 0;
+  border: 2px solid rgba(255, 250, 240, 0.95);
+  border-radius: 999px;
+  background: var(--teal);
+  color: #fff;
+  box-shadow: 0 10px 22px rgba(18, 75, 70, 0.26);
+  cursor: grab;
+  touch-action: none;
+  transform: translateX(-50%);
+}
+
+.book-scroll-thumb:active,
+.book-scroll-rail.is-dragging .book-scroll-thumb {
+  cursor: grabbing;
+  background: var(--teal-dark);
+  box-shadow: 0 12px 26px rgba(18, 75, 70, 0.34);
+}
+
+.book-scroll-thumb span {
+  font-size: 12px;
+  font-weight: 850;
+  line-height: 1;
 }
 
 .book-nav-item {

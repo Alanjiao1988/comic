@@ -104,7 +104,7 @@ $relativeHttpChecks = @(
   @{ Path = "/"; Contains = "<!doctype html>" },
   @{ Path = "/index.html"; Contains = "<!doctype html>" },
   @{ Path = "/app.js"; Contains = "星空指引新的旅程" },
-  @{ Path = "/sw.js"; Contains = "comic-reader-20260518-ipad-shelf-v1" },
+  @{ Path = "/sw.js"; Contains = "comic-reader-20260621-sidebar-scroll-v2" },
   @{ Path = "/assets/seven-wonders/pdf/sky-garden.pdf"; Contains = $null },
   @{ Path = "/assets/seven-wonders/pdf/olympia.pdf"; Contains = $null },
   @{ Path = "/assets/seven-wonders/pdf/artemis-temple.pdf"; Contains = $null },

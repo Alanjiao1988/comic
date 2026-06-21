@@ -39,7 +39,14 @@
           </div>
           <input id="bookJumpSlider" class="book-jump-slider" type="range" min="0" max="0" value="0" aria-label="拖动快速定位漫画书" />
         </div>
-        <nav class="book-list" id="bookList" aria-label="漫画书列表"></nav>
+        <div class="book-list-shell">
+          <nav class="book-list" id="bookList" aria-label="漫画书列表"></nav>
+          <div class="book-scroll-rail" id="bookScrollRail" hidden aria-label="拖动滚动漫画书列表">
+            <button class="book-scroll-thumb" id="bookScrollThumb" type="button" aria-label="拖动快速滚动漫画书列表">
+              <span id="bookScrollLabel">1</span>
+            </button>
+          </div>
+        </div>
       </aside>
 
       <div class="scrim" id="scrim" hidden></div>
