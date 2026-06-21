@@ -451,7 +451,7 @@ const LIBRARY = {
           sequence: '第十四卷',
           summary: '在坎尼会战，孩子们看汉尼拔用‘新月阵’以少围多，惊叹于巧妙的战术设计。',
           cover: './assets/ancient-wars/cannae-crescent/cover.jpg',
-          pdf: null,
+          pdf: './assets/ancient-wars/pdf/cannae-crescent.pdf',
           pages: pagesWithCover('./assets/ancient-wars/cannae-crescent/cover.jpg', 'cannae-crescent', 24, 'ancient-wars'),
         },
       ],
