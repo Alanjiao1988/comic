@@ -17,6 +17,12 @@ JPG 转换 → app.js patch → Azure 部署"全流程自动化的工厂工具�
 
 ## 🛑 硬性规则（违反就是 bug）
 
+### 模型路由规则（所有 subagent 必须继承）
+
+- **所有图片审核 / 图片理解 / 图片处理类任务**：优先调用 **Gemini 3.1 Pro Max** 做视觉分析与判断；不要优先使用 GPT 系列模型处理图片。
+- **所有图片生成类任务**：先调用 **Claude Opus 4.8** 起草 / 打磨生成提示词、分镜视觉说明与负面约束，再调用项目可用的 **image-2 / gpt-image-2 资源**执行生成。
+- **适用范围**：以上模型路由规则适用于 Copilot CLI、Codex、Claude Code、Gemini CLI，以及任何被主 agent 启动的 subagent；subagent 不能自行降级或改用其它模型，除非用户在当前任务中明确批准。
+
 ### 参考图驱动（最高优先级）
 
 **`references/` 目录下的图片是所有生成 image 的 ground truth**：

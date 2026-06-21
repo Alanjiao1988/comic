@@ -470,7 +470,6 @@ const preloadCache = new Map();
 const warmedBooks = new Set();
 let serviceWorkerRegistration = null;
 let renderedThumbnailBookKey = '';
-const collapsedSeriesIds = new Set();
 let pageTurnTimer = null;
 let bookScrollDrag = null;
 const state = {
@@ -714,16 +713,10 @@ function cancelPageTurn() {
   els.imageLoader.classList.remove('is-visible');
 }
 
-function bookJumpLabel(series, index = activeBookIndex(series)) {
-  const book = series.books[index];
-  if (!book) return '';
-  return `${index + 1} / ${series.books.length} · ${book.sequence} · ${book.title}`;
-}
-
-function scrollBookNavItemIntoView(bookId = state.activeBookId, behavior = 'smooth') {
+function scrollSeriesTabIntoView(seriesId = state.activeSeriesId, behavior = 'smooth') {
   requestAnimationFrame(() => {
-    els.bookList
-      ?.querySelector(`[data-book="${bookId}"]`)
+    els.seriesTabs
+      ?.querySelector(`[data-series-toggle="${seriesId}"]`)
       ?.scrollIntoView({ block: 'nearest', behavior });
   });
 }
@@ -736,66 +729,36 @@ function scrollBookCardIntoView(bookId = state.activeBookId, behavior = 'smooth'
   });
 }
 
-function updateBookJump(series = currentSeries(), previewIndex = activeBookIndex(series)) {
-  const isCollapsed = collapsedSeriesIds.has(series.id);
-  const canJumpInSeries = !isCollapsed && series.books.length > 1;
-  const canUseRail = allBookEntries().length > 1;
-  els.bookJump.hidden = !canJumpInSeries;
-  els.bookScrollRail.hidden = !canUseRail;
-  if (!canUseRail) return;
-
-  const index = Math.max(0, Math.min(previewIndex, series.books.length - 1));
-  if (canJumpInSeries) {
-    const label = bookJumpLabel(series, index);
-    els.bookJumpSlider.max = String(series.books.length - 1);
-    els.bookJumpSlider.value = String(index);
-    els.bookJumpSlider.setAttribute('aria-valuetext', label);
-    els.bookJumpTitle.textContent = label;
-  }
-  updateBookScrollThumbFromIndex(
-    activeGlobalBookIndex(),
-    'global',
-  );
-}
-
 function clampRatio(value) {
   return Math.max(0, Math.min(1, value));
 }
 
-function bookScrollMode() {
-  return 'global';
+function bookScrollCount() {
+  return allBookEntries().length;
 }
 
-function bookScrollCount(mode = bookScrollMode(), series = currentSeries()) {
-  return mode === 'global' ? allBookEntries().length : series.books.length;
-}
-
-function bookIndexFromScrollRatio(ratio, mode = bookScrollMode(), series = currentSeries()) {
-  const count = bookScrollCount(mode, series);
+function bookIndexFromScrollRatio(ratio) {
+  const count = bookScrollCount();
   return Math.max(0, Math.min(count - 1, Math.round(ratio * (count - 1))));
 }
 
-function scrollRatioFromBookIndex(index, mode = bookScrollMode(), series = currentSeries()) {
-  const count = bookScrollCount(mode, series);
+function scrollRatioFromBookIndex(index) {
+  const count = bookScrollCount();
   return count <= 1 ? 0 : index / (count - 1);
 }
 
-function bookScrollLabel(mode, index, series = currentSeries()) {
-  if (mode === 'global') {
-    const entries = allBookEntries();
-    const entry = entries[index];
-    if (!entry) return '';
-    return `${index + 1} / ${entries.length} · ${seriesDisplayTitle(entry.series)} · ${entry.book.title}`;
-  }
-  return bookJumpLabel(series, index);
+function bookScrollLabel(index) {
+  const entries = allBookEntries();
+  const entry = entries[index];
+  if (!entry) return '';
+  return `${index + 1} / ${entries.length} · ${seriesDisplayTitle(entry.series)} · ${entry.book.title}`;
 }
 
-function updateBookScrollThumb(ratio, index = bookIndexFromScrollRatio(ratio), mode = bookScrollMode()) {
+function updateBookScrollThumb(ratio, index = bookIndexFromScrollRatio(ratio)) {
   if (els.bookScrollRail.hidden) return;
-  const series = currentSeries();
-  const count = bookScrollCount(mode, series);
+  const count = bookScrollCount();
   const safeIndex = Math.max(0, Math.min(index, count - 1));
-  const label = bookScrollLabel(mode, safeIndex, series);
+  const label = bookScrollLabel(safeIndex);
   els.bookScrollLabel.textContent = String(safeIndex + 1);
   els.bookScrollThumb.setAttribute('aria-valuetext', label);
   els.bookScrollThumb.title = label;
@@ -808,37 +771,20 @@ function updateBookScrollThumb(ratio, index = bookIndexFromScrollRatio(ratio), m
   });
 }
 
-function updateBookScrollThumbFromIndex(index = activeBookIndex(), mode = bookScrollMode()) {
-  updateBookScrollThumb(scrollRatioFromBookIndex(index, mode), index, mode);
+function updateBookScrollThumbFromIndex(index = activeGlobalBookIndex()) {
+  updateBookScrollThumb(scrollRatioFromBookIndex(index), index);
 }
 
-function updateBookScrollThumbFromList() {
-  if (bookScrollDrag || els.bookScrollRail.hidden) return;
-  if (bookScrollMode() === 'global') {
-    updateBookScrollThumbFromIndex(activeGlobalBookIndex(), 'global');
-    return;
-  }
-  const maxScroll = Math.max(0, els.bookList.scrollHeight - els.bookList.clientHeight);
-  const ratio = maxScroll > 0 ? els.bookList.scrollTop / maxScroll : scrollRatioFromBookIndex(activeBookIndex(), 'series');
-  updateBookScrollThumb(ratio);
+function updateSidebarRail() {
+  const canUseRail = allBookEntries().length > 1;
+  els.bookScrollRail.hidden = !canUseRail;
+  if (canUseRail) updateBookScrollThumbFromIndex(activeGlobalBookIndex());
 }
 
-function scrollBookListToRatio(ratio, mode = bookScrollDrag?.mode || bookScrollMode()) {
+function scrubGlobalBookToRatio(ratio) {
   const safeRatio = clampRatio(ratio);
-  if (mode === 'global') {
-    const index = bookIndexFromScrollRatio(safeRatio, 'global');
-    const label = bookScrollLabel('global', index);
-    els.bookJumpTitle.textContent = label;
-    els.bookJumpSlider.setAttribute('aria-valuetext', label);
-    updateBookScrollThumb(safeRatio, index, 'global');
-    return index;
-  }
-
-  const maxScroll = Math.max(0, els.bookList.scrollHeight - els.bookList.clientHeight);
-  if (maxScroll > 0) els.bookList.scrollTop = safeRatio * maxScroll;
-  const index = bookIndexFromScrollRatio(safeRatio, 'series');
-  updateBookJump(currentSeries(), index);
-  updateBookScrollThumb(safeRatio, index, 'series');
+  const index = bookIndexFromScrollRatio(safeRatio);
+  updateBookScrollThumb(safeRatio, index);
   return index;
 }
 
@@ -852,61 +798,31 @@ function scrollRatioFromRailPointer(event) {
 function beginBookScrollDrag(event) {
   if (els.bookScrollRail.hidden) return;
   event.preventDefault();
-  bookScrollDrag = { pointerId: event.pointerId, mode: bookScrollMode() };
+  bookScrollDrag = { pointerId: event.pointerId };
   els.bookScrollRail.classList.add('is-dragging');
-  const index = scrollBookListToRatio(scrollRatioFromRailPointer(event));
-  if (bookScrollDrag.mode === 'series') previewBookJump(index);
+  scrubGlobalBookToRatio(scrollRatioFromRailPointer(event));
 }
 
 function moveBookScrollDrag(event) {
   if (!bookScrollDrag) return;
   event.preventDefault();
-  const index = scrollBookListToRatio(scrollRatioFromRailPointer(event));
-  if (bookScrollDrag.mode === 'series') previewBookJump(index);
+  scrubGlobalBookToRatio(scrollRatioFromRailPointer(event));
 }
 
 function endBookScrollDrag(event) {
   if (!bookScrollDrag) return;
   event.preventDefault();
-  const mode = bookScrollDrag.mode;
-  const index = scrollBookListToRatio(scrollRatioFromRailPointer(event));
+  const index = scrubGlobalBookToRatio(scrollRatioFromRailPointer(event));
   bookScrollDrag = null;
   els.bookScrollRail.classList.remove('is-dragging');
-  if (mode === 'global') {
-    selectGlobalBookFromJump(index);
-    return;
-  }
-  selectBookFromJump(index);
+  selectGlobalBookFromJump(index);
 }
 
 function cancelBookScrollDrag() {
   if (!bookScrollDrag) return;
   bookScrollDrag = null;
   els.bookScrollRail.classList.remove('is-dragging');
-  updateBookScrollThumbFromList();
-}
-
-function previewBookJump(index) {
-  const series = currentSeries();
-  const safeIndex = Math.max(0, Math.min(index, series.books.length - 1));
-  const book = series.books[safeIndex];
-  if (!book) return;
-  updateBookJump(series, safeIndex);
-  scrollBookNavItemIntoView(book.id);
-}
-
-function selectBookFromJump(index) {
-  const series = currentSeries();
-  const safeIndex = Math.max(0, Math.min(index, series.books.length - 1));
-  const book = series.books[safeIndex];
-  if (!book) return;
-  cancelPageTurn();
-  state.activeBookId = book.id;
-  state.pageIndex = 0;
-  state.view = 'shelf';
-  render();
-  scrollBookNavItemIntoView(book.id);
-  scrollBookCardIntoView(book.id);
+  updateBookScrollThumbFromIndex();
 }
 
 function selectGlobalBookFromJump(index) {
@@ -918,24 +834,20 @@ function selectGlobalBookFromJump(index) {
   state.activeBookId = entry.book.id;
   state.pageIndex = 0;
   state.view = 'shelf';
-  collapsedSeriesIds.delete(entry.series.id);
   render();
-  scrollBookNavItemIntoView(entry.book.id);
+  scrollSeriesTabIntoView(entry.series.id);
   scrollBookCardIntoView(entry.book.id);
 }
 
 function renderSidebar() {
-  const series = currentSeries();
   els.seriesTabs.innerHTML = LIBRARY.series
     .map((item, index) => {
       const isActive = item.id === state.activeSeriesId;
-      const isCollapsed = collapsedSeriesIds.has(item.id);
       const displayTitle = seriesDisplayTitle(item);
       const kicker = seriesKicker(item);
       return `
-        <button class="series-tab ${isActive ? 'is-active' : ''}" type="button" data-series-toggle="${item.id}" role="tab" aria-selected="${isActive}" aria-expanded="${!isCollapsed}">
+        <button class="series-tab ${isActive ? 'is-active' : ''}" type="button" data-series-toggle="${item.id}" role="tab" aria-selected="${isActive}">
           <span class="series-title">
-            <span class="series-chevron" aria-hidden="true">${isCollapsed ? '›' : '⌄'}</span>
             <span class="series-copy">
               <strong>${toRoman(index + 1)}. ${displayTitle}</strong>
               <em>${kicker}</em>
@@ -946,25 +858,7 @@ function renderSidebar() {
       `;
     })
     .join('');
-
-  const isCollapsed = collapsedSeriesIds.has(series.id);
-  els.bookList.hidden = isCollapsed;
-  els.bookList.innerHTML = isCollapsed
-    ? ''
-    : series.books
-    .map(
-      (book) => `
-        <button class="book-nav-item ${book.id === state.activeBookId ? 'is-active' : ''}" type="button" data-book="${book.id}">
-          <img src="${book.cover}" alt="${book.title}封面" loading="lazy" />
-          <span>
-            <strong>${book.title}</strong>
-            <small>${book.sequence} · ${book.pages.length} 页</small>
-          </span>
-        </button>
-      `,
-    )
-    .join('');
-  updateBookJump(series);
+  updateSidebarRail();
 }
 
 function renderShelf() {
@@ -1107,7 +1001,6 @@ function openBook(bookId, pageIndex = 0) {
 function goToShelf() {
   cancelPageTurn();
   state.view = 'shelf';
-  collapsedSeriesIds.delete(state.activeSeriesId);
   render();
   setSidebar(isDrawerSidebar());
   requestAnimationFrame(() => {
@@ -1122,24 +1015,14 @@ function switchSeries(seriesId) {
   state.activeBookId = series.books[0].id;
   state.pageIndex = 0;
   state.view = 'shelf';
-  collapsedSeriesIds.delete(series.id);
   render();
-  scrollBookNavItemIntoView(series.books[0].id, 'auto');
+  scrollSeriesTabIntoView(series.id, 'auto');
 }
 
 function toggleSeries(seriesId) {
   const series = LIBRARY.series.find((item) => item.id === seriesId);
   if (!series) return;
-  if (state.activeSeriesId !== series.id) {
-    switchSeries(series.id);
-    return;
-  }
-  if (collapsedSeriesIds.has(series.id)) {
-    collapsedSeriesIds.delete(series.id);
-  } else {
-    collapsedSeriesIds.add(series.id);
-  }
-  renderSidebar();
+  switchSeries(series.id);
 }
 
 function createPageTurnLayer(src, className, withBack = false) {
@@ -1259,9 +1142,6 @@ function bindEvents() {
   els.prevHotspot.addEventListener('click', prevPage);
   els.nextHotspot.addEventListener('click', nextPage);
   els.pageSlider.addEventListener('input', (event) => jumpToPage(Number(event.target.value) - 1));
-  els.bookJumpSlider.addEventListener('input', (event) => previewBookJump(Number(event.target.value)));
-  els.bookJumpSlider.addEventListener('change', (event) => selectBookFromJump(Number(event.target.value)));
-  els.bookList.addEventListener('scroll', updateBookScrollThumbFromList, { passive: true });
   els.bookScrollRail.addEventListener('pointerdown', beginBookScrollDrag);
   document.addEventListener('pointermove', moveBookScrollDrag);
   document.addEventListener('pointerup', endBookScrollDrag);
@@ -1270,11 +1150,6 @@ function bindEvents() {
   els.seriesTabs.addEventListener('click', (event) => {
     const button = event.target.closest('[data-series-toggle]');
     if (button) toggleSeries(button.dataset.seriesToggle);
-  });
-
-  els.bookList.addEventListener('click', (event) => {
-    const button = event.target.closest('[data-book]');
-    if (button) openBook(button.dataset.book, 0);
   });
 
   els.bookGrid.addEventListener('click', (event) => {
@@ -1335,7 +1210,6 @@ function collectElements() {
     'closeSidebarButton',
     'openSidebarButton',
     'seriesTabs',
-    'bookList',
     'shelfButton',
     'readerHomeButton',
     'pdfButton',
@@ -1346,9 +1220,6 @@ function collectElements() {
     'shelfHeading',
     'shelfCount',
     'bookGrid',
-    'bookJump',
-    'bookJumpSlider',
-    'bookJumpTitle',
     'bookScrollRail',
     'bookScrollThumb',
     'bookScrollLabel',
