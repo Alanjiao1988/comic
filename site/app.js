@@ -753,8 +753,8 @@ function updateBookJump(series = currentSeries(), previewIndex = activeBookIndex
     els.bookJumpTitle.textContent = label;
   }
   updateBookScrollThumbFromIndex(
-    isCollapsed ? activeGlobalBookIndex() : index,
-    isCollapsed ? 'global' : 'series',
+    activeGlobalBookIndex(),
+    'global',
   );
 }
 
@@ -763,7 +763,7 @@ function clampRatio(value) {
 }
 
 function bookScrollMode() {
-  return collapsedSeriesIds.has(currentSeries().id) ? 'global' : 'series';
+  return 'global';
 }
 
 function bookScrollCount(mode = bookScrollMode(), series = currentSeries()) {
@@ -827,6 +827,9 @@ function scrollBookListToRatio(ratio, mode = bookScrollDrag?.mode || bookScrollM
   const safeRatio = clampRatio(ratio);
   if (mode === 'global') {
     const index = bookIndexFromScrollRatio(safeRatio, 'global');
+    const label = bookScrollLabel('global', index);
+    els.bookJumpTitle.textContent = label;
+    els.bookJumpSlider.setAttribute('aria-valuetext', label);
     updateBookScrollThumb(safeRatio, index, 'global');
     return index;
   }
