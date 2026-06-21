@@ -6,6 +6,25 @@
 
 本卷 id：`rammed-earth-city`，正文 **22** 页 + 封面。
 
+---
+
+## 🔗 GitHub 稳定预览链接
+
+> ⚠️ 分支名含斜线（`alanjiao-microsoft/comic-handoff`），GitHub 的 tree URL
+> 可能将斜线误解析为路径分隔符而返回 404。请使用以下 **commit 固定链接**
+> 代替分支链接：
+
+| 用途 | 链接 |
+|------|------|
+| 📋 本 README（含图预览） | [`/blob/6512549…/rammed-earth-city/README.md`](https://github.com/alanjiao_microsoft/comic/blob/65125497b06fddc6253e521033deedc75e228529/drafts/yellow-river-china/rammed-earth-city/README.md) |
+| 📁 目录 tree | [`/tree/6512549…/rammed-earth-city/`](https://github.com/alanjiao_microsoft/comic/tree/65125497b06fddc6253e521033deedc75e228529/drafts/yellow-river-china/rammed-earth-city) |
+
+> **图片说明**：以下各图使用相对路径（`cover.jpg`、`page-NN.jpg`），在上方
+> commit 固定 blob 链接中打开本 README 后即可正常渲染；通过有歧义的 branch
+> tree URL 打开时图片可能无法显示。
+
+---
+
 ## 本次重点检查
 
 - 夯土墙应有清楚的一层层横纹，托比的小夯土模型要表现“一层一层压实”。
