@@ -10,18 +10,17 @@
 
 ## 🔗 GitHub 稳定预览链接
 
-> ⚠️ 分支名含斜线（`alanjiao-microsoft/comic-handoff`），GitHub 的 tree URL
-> 可能将斜线误解析为路径分隔符而返回 404。请使用以下 **commit 固定链接**
-> 代替分支链接：
+> ⚠️ 分支名含斜线（`alanjiao-microsoft/comic-handoff`）。直接写
+> `/tree/alanjiao-microsoft/comic-handoff/...` 时，GitHub 可能把斜线误解析为
+> 路径分隔符。下面使用 `%2F` 编码分支名，可稳定打开当前分支上的最新草稿。
 
 | 用途 | 链接 |
 |------|------|
-| 📋 本 README（含图预览） | [`/blob/6512549…/rammed-earth-city/README.md`](https://github.com/alanjiao_microsoft/comic/blob/65125497b06fddc6253e521033deedc75e228529/drafts/yellow-river-china/rammed-earth-city/README.md) |
-| 📁 目录 tree | [`/tree/6512549…/rammed-earth-city/`](https://github.com/alanjiao_microsoft/comic/tree/65125497b06fddc6253e521033deedc75e228529/drafts/yellow-river-china/rammed-earth-city) |
+| 📋 本 README（含图预览） | [`/blob/alanjiao-microsoft%2Fcomic-handoff/.../README.md`](https://github.com/alanjiao_microsoft/comic/blob/alanjiao-microsoft%2Fcomic-handoff/drafts/yellow-river-china/rammed-earth-city/README.md) |
+| 📁 目录 tree | [`/tree/alanjiao-microsoft%2Fcomic-handoff/.../rammed-earth-city/`](https://github.com/alanjiao_microsoft/comic/tree/alanjiao-microsoft%2Fcomic-handoff/drafts/yellow-river-china/rammed-earth-city) |
 
-> **图片说明**：以下各图使用相对路径（`cover.jpg`、`page-NN.jpg`），在上方
-> commit 固定 blob 链接中打开本 README 后即可正常渲染；通过有歧义的 branch
-> tree URL 打开时图片可能无法显示。
+> **图片说明**：以下各图使用相对路径（`cover.jpg`、`page-NN.jpg`），从上方
+> README 链接打开时即可正常渲染。复制链接时请保留分支名中的 `%2F`。
 
 ---
 
