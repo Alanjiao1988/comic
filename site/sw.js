@@ -1,6 +1,6 @@
 'use strict';
 
-const CACHE_NAME = 'comic-reader-20260621-reader-progress-v3';
+const CACHE_NAME = 'comic-reader-20260621-shelf-touch-v5';
 const APP_SHELL = ['./', './index.html', './styles.css', './app.js', './manifest.webmanifest'];
 
 self.addEventListener('install', (event) => {

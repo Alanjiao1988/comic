@@ -473,6 +473,8 @@ let renderedThumbnailBookKey = '';
 let pageTurnTimer = null;
 let shelfScrollDrag = null;
 let suppressStageClick = false;
+let shelfTouchPan = null;
+let suppressShelfClick = false;
 let wheelTurnAccumulator = 0;
 let wheelTurnDirection = 0;
 let wheelTurnLocked = false;
@@ -832,6 +834,47 @@ function cancelShelfScrollDrag() {
   shelfScrollDrag = null;
   els.shelfScrollRail.classList.remove('is-dragging');
   updateShelfScrollThumbFromScroll();
+}
+
+function beginShelfTouchPan(event) {
+  if (state.view !== 'shelf' || event.pointerType === 'mouse') return;
+  if (event.target.closest?.('.shelf-scroll-rail')) return;
+  shelfTouchPan = {
+    pointerId: event.pointerId,
+    x: event.clientX,
+    y: event.clientY,
+    scrollTop: els.shelfView.scrollTop,
+    moved: false,
+  };
+}
+
+function moveShelfTouchPan(event) {
+  if (!shelfTouchPan || event.pointerId !== shelfTouchPan.pointerId) return;
+  const dx = event.clientX - shelfTouchPan.x;
+  const dy = event.clientY - shelfTouchPan.y;
+  if (!shelfTouchPan.moved) {
+    if (Math.abs(dy) < 8 || Math.abs(dy) < Math.abs(dx) * 1.2) return;
+    shelfTouchPan.moved = true;
+    suppressShelfClick = true;
+  }
+  event.preventDefault();
+  els.shelfView.scrollTop = shelfTouchPan.scrollTop - dy;
+  updateShelfScrollThumbFromScroll();
+}
+
+function endShelfTouchPan(event) {
+  if (!shelfTouchPan || event.pointerId !== shelfTouchPan.pointerId) return;
+  const moved = shelfTouchPan.moved;
+  shelfTouchPan = null;
+  if (!moved) return;
+  window.setTimeout(() => {
+    suppressShelfClick = false;
+  }, 0);
+}
+
+function cancelShelfTouchPan() {
+  shelfTouchPan = null;
+  suppressShelfClick = false;
 }
 
 function renderSidebar() {
@@ -1234,6 +1277,10 @@ function bindEvents() {
   els.pageSlider.addEventListener('input', (event) => jumpToPage(Number(event.target.value) - 1));
   els.shelfScrollRail.addEventListener('pointerdown', beginShelfScrollDrag);
   els.shelfView.addEventListener('scroll', updateShelfScrollThumbFromScroll, { passive: true });
+  els.shelfView.addEventListener('pointerdown', beginShelfTouchPan);
+  els.shelfView.addEventListener('pointermove', moveShelfTouchPan);
+  els.shelfView.addEventListener('pointerup', endShelfTouchPan);
+  els.shelfView.addEventListener('pointercancel', cancelShelfTouchPan);
   document.addEventListener('pointermove', moveShelfScrollDrag);
   document.addEventListener('pointerup', endShelfScrollDrag);
   document.addEventListener('pointercancel', cancelShelfScrollDrag);
@@ -1244,6 +1291,11 @@ function bindEvents() {
   });
 
   els.bookGrid.addEventListener('click', (event) => {
+    if (suppressShelfClick) {
+      event.preventDefault();
+      event.stopPropagation();
+      return;
+    }
     const button = event.target.closest('[data-open-book]');
     if (button) openBook(button.dataset.openBook, 0);
   });
