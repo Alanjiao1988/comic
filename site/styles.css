@@ -130,10 +130,10 @@ h1 {
 
 .series-tab {
   display: flex;
-  align-items: center;
+  align-items: stretch;
   justify-content: space-between;
   gap: 8px;
-  min-height: 48px;
+  min-height: 58px;
   padding: 10px 12px;
   border: 1px solid var(--line);
   border-radius: 8px;
@@ -144,6 +144,7 @@ h1 {
 
 .series-tab small {
   flex: 0 0 auto;
+  align-self: center;
   color: var(--muted);
 }
 
@@ -152,13 +153,34 @@ h1 {
   grid-template-columns: 18px minmax(0, 1fr);
   align-items: center;
   gap: 7px;
+  flex: 1 1 auto;
   min-width: 0;
 }
 
-.series-title span:last-child {
+.series-copy {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.series-copy strong,
+.series-copy em {
+  display: block;
+  min-width: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.series-copy strong {
+  font-size: 14px;
+  line-height: 1.16;
+}
+
+.series-copy em {
+  color: var(--muted);
+  font-size: 11px;
+  font-style: normal;
 }
 
 .series-chevron {
@@ -177,9 +199,60 @@ h1 {
   background: rgba(31, 111, 103, 0.12);
 }
 
+.book-jump {
+  display: grid;
+  gap: 8px;
+  padding: 10px 12px;
+  border: 1px solid rgba(31, 111, 103, 0.2);
+  border-radius: 8px;
+  background: rgba(31, 111, 103, 0.08);
+}
+
+.book-jump[hidden] {
+  display: none !important;
+}
+
+.book-jump-meta {
+  display: grid;
+  gap: 3px;
+  min-width: 0;
+}
+
+.book-jump-meta span,
+.book-jump-meta strong {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.book-jump-meta span {
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.book-jump-meta strong {
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.book-jump-slider {
+  width: 100%;
+  accent-color: var(--teal);
+  cursor: grab;
+}
+
+.book-jump-slider:active {
+  cursor: grabbing;
+}
+
 .book-list {
   display: grid;
+  align-content: start;
   gap: 10px;
+  flex: 1 1 auto;
+  min-height: 0;
   overflow: auto;
   -webkit-overflow-scrolling: touch;
   padding-right: 2px;
@@ -392,6 +465,11 @@ h1 {
   border-radius: 8px;
   background: rgba(255, 250, 240, 0.86);
   box-shadow: var(--shadow);
+}
+
+.book-card.is-current {
+  border-color: rgba(31, 111, 103, 0.46);
+  box-shadow: 0 20px 48px rgba(31, 111, 103, 0.2);
 }
 
 .cover-button {

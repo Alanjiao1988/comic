@@ -32,6 +32,13 @@
           </div>
         </div>
         <div class="series-tabs" id="seriesTabs" role="tablist" aria-label="系列"></div>
+        <div class="book-jump" id="bookJump" hidden>
+          <div class="book-jump-meta">
+            <span>拖动找书</span>
+            <strong id="bookJumpTitle">1 / 1</strong>
+          </div>
+          <input id="bookJumpSlider" class="book-jump-slider" type="range" min="0" max="0" value="0" aria-label="拖动快速定位漫画书" />
+        </div>
         <nav class="book-list" id="bookList" aria-label="漫画书列表"></nav>
       </aside>
 
@@ -62,7 +69,7 @@
         <section class="shelf-view" id="shelfView" aria-labelledby="shelfHeading">
           <div class="shelf-heading">
             <div>
-              <p class="eyebrow">Seven Wonders</p>
+              <p class="eyebrow" id="shelfEyebrow">Seven Wonders</p>
               <h2 id="shelfHeading">世界七大奇迹</h2>
             </div>
             <p id="shelfCount">9 本漫画书</p>

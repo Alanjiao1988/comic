@@ -272,7 +272,7 @@ const LIBRARY = {
           sequence: '第二卷',
           summary: '标准烧砖、网格街道、家用水井和覆盖排水沟，让孩子们看见城市规划怎样照顾公共卫生。',
           cover: './assets/indus-valley/brick-drain-city/cover.jpg',
-          pdf: null,
+          pdf: './assets/indus-valley/pdf/brick-drain-city.pdf',
           pages: pagesWithCover('./assets/indus-valley/brick-drain-city/cover.jpg', 'brick-drain-city', 22, 'indus-valley'),
         },
         {
@@ -281,7 +281,7 @@ const LIBRARY = {
           sequence: '第三卷',
           summary: '方形印章和印度河文字至今未被解读，孩子们学会区分\'证据\'与\'猜测\'。',
           cover: './assets/indus-valley/unread-seal-script/cover.jpg',
-          pdf: null,
+          pdf: './assets/indus-valley/pdf/unread-seal-script.pdf',
           pages: pagesWithCover('./assets/indus-valley/unread-seal-script/cover.jpg', 'unread-seal-script', 22, 'indus-valley'),
         },
         {
@@ -290,7 +290,7 @@ const LIBRARY = {
           sequence: '第四卷',
           summary: '标准砝码、度量衡和红玉髓串珠工坊，把贸易前的\'量一量\'变成可见的数学游戏。',
           cover: './assets/indus-valley/weights-bead-workshop/cover.jpg',
-          pdf: null,
+          pdf: './assets/indus-valley/pdf/weights-bead-workshop.pdf',
           pages: pagesWithCover('./assets/indus-valley/weights-bead-workshop/cover.jpg', 'weights-bead-workshop', 22, 'indus-valley'),
         },
         {
@@ -299,7 +299,7 @@ const LIBRARY = {
           sequence: '第五卷',
           summary: '从河港到海湾，孩子们追踪一枚单峰牛 / 独角兽印章怎样经过远途贸易来到两河的乌尔。',
           cover: './assets/indus-valley/sea-route-to-ur/cover.jpg',
-          pdf: null,
+          pdf: './assets/indus-valley/pdf/sea-route-to-ur.pdf',
           pages: pagesWithCover('./assets/indus-valley/sea-route-to-ur/cover.jpg', 'sea-route-to-ur', 22, 'indus-valley'),
         },
         {
@@ -308,7 +308,7 @@ const LIBRARY = {
           sequence: '第六卷',
           summary: '动物玩具、双轮小车、弹珠和跳格子游戏，让孩子们看见古城里的儿童也会玩、会想象、会学习。',
           cover: './assets/indus-valley/children-toys-cart/cover.jpg',
-          pdf: null,
+          pdf: './assets/indus-valley/pdf/children-toys-cart.pdf',
           pages: pagesWithCover('./assets/indus-valley/children-toys-cart/cover.jpg', 'children-toys-cart', 22, 'indus-valley'),
         },
         {
@@ -317,7 +317,7 @@ const LIBRARY = {
           sequence: '第七卷',
           summary: '印度河文明的衰落没有单一答案；河流改道、气候变化和城市网络改变，让人们把文化带向新的地方。',
           cover: './assets/indus-valley/river-changes-clue/cover.jpg',
-          pdf: null,
+          pdf: './assets/indus-valley/pdf/river-changes-clue.pdf',
           pages: pagesWithCover('./assets/indus-valley/river-changes-clue/cover.jpg', 'river-changes-clue', 23, 'indus-valley'),
         },
       ],
@@ -334,7 +334,7 @@ const LIBRARY = {
           sequence: '第一卷',
           summary: '孩子们再次穿越到古埃及，偶遇法老图特摩斯三世的大军、自我介绍后成为小谋士，在美吉多城下发现这是人类最早被详细记录下来的战役。',
           cover: './assets/ancient-wars/megiddo-first-record/cover.jpg',
-          pdf: null,
+          pdf: './assets/ancient-wars/pdf/megiddo-first-record.pdf',
           pages: pagesWithCover('./assets/ancient-wars/megiddo-first-record/cover.jpg', 'megiddo-first-record', 30, 'ancient-wars'),
         },
         {
@@ -343,7 +343,7 @@ const LIBRARY = {
           sequence: '第二卷',
           summary: '在埃及与赫梯的卡迭石之战后，孩子们帮忙抄写并传递人类已知最早的和平条约。',
           cover: './assets/ancient-wars/kadesh-first-treaty/cover.jpg',
-          pdf: null,
+          pdf: './assets/ancient-wars/pdf/kadesh-first-treaty.pdf',
           pages: pagesWithCover('./assets/ancient-wars/kadesh-first-treaty/cover.jpg', 'kadesh-first-treaty', 22, 'ancient-wars'),
         },
         {
@@ -352,7 +352,7 @@ const LIBRARY = {
           sequence: '第三卷',
           summary: '在传说中的特洛伊城下，孩子们看懂了那只大木马的计谋，也学会了不要轻易相信‘天上掉下来的礼物’。',
           cover: './assets/ancient-wars/trojan-horse/cover.jpg',
-          pdf: null,
+          pdf: './assets/ancient-wars/pdf/trojan-horse.pdf',
           pages: pagesWithCover('./assets/ancient-wars/trojan-horse/cover.jpg', 'trojan-horse', 24, 'ancient-wars'),
         },
         {
@@ -361,7 +361,7 @@ const LIBRARY = {
           sequence: '第四卷',
           summary: '在中国的牧野之战，孩子们既见证了周武王‘前徒倒戈’的真实胜利，又学会了分清《封神演义》里的哪吒、雷震子与历史上的吕尚、利簋。',
           cover: './assets/ancient-wars/muye-hearts/cover.jpg',
-          pdf: null,
+          pdf: './assets/ancient-wars/pdf/muye-hearts.pdf',
           pages: pagesWithCover('./assets/ancient-wars/muye-hearts/cover.jpg', 'muye-hearts', 30, 'ancient-wars'),
         },
         {
@@ -428,12 +428,21 @@ const LIBRARY = {
           pages: pagesWithCover('./assets/ancient-wars/gaugamela-formation/cover.jpg', 'gaugamela-formation', 26, 'ancient-wars'),
         },
         {
+          id: 'kalinga-ashoka',
+          title: '国王为什么放下了刀',
+          sequence: '第十二卷',
+          summary: '羯陵伽之战后，孩子们用‘三色陶片·安心角’帮救济长者倾听失去家园的人，也见证强大的阿育王看见痛苦后放下了刀。',
+          cover: './assets/ancient-wars/kalinga-ashoka/cover.jpg',
+          pdf: './assets/ancient-wars/pdf/kalinga-ashoka.pdf',
+          pages: pagesWithCover('./assets/ancient-wars/kalinga-ashoka/cover.jpg', 'kalinga-ashoka', 26, 'ancient-wars'),
+        },
+        {
           id: 'changping-supply',
           title: '不能只会纸上谈兵',
           sequence: '第十三卷',
           summary: '孩子们先在邯郸听完璧归赵、将相和、马服君赵奢的故事，认识赵国群英，再到长平后方帮普通士兵写竹简家书，看到智慧、团结、实战经验与粮道人心如何决定一场战役。',
           cover: './assets/ancient-wars/changping-supply/cover.jpg',
-          pdf: null,
+          pdf: './assets/ancient-wars/pdf/changping-supply.pdf',
           pages: pagesWithCover('./assets/ancient-wars/changping-supply/cover.jpg', 'changping-supply', 30, 'ancient-wars'),
         },
       ],
@@ -445,6 +454,7 @@ const STORAGE_KEY = 'comic-reader-state-v1';
 const TURN_DURATION = 1500;
 const PRELOAD_AHEAD = 5;
 const PRELOAD_BEHIND = 1;
+const SERIES_TITLE_PREFIX = '古文明穿越之旅';
 
 const els = {};
 const preloadCache = new Map();
@@ -474,6 +484,29 @@ function currentSeries() {
 function currentBook() {
   const series = currentSeries();
   return series.books.find((book) => book.id === state.activeBookId) || series.books[0];
+}
+
+function splitSeriesTitle(series) {
+  const title = series.title || '';
+  const prefixPattern = new RegExp(`^${SERIES_TITLE_PREFIX}\\s*[·・]\\s*(.+)$`);
+  const match = title.match(prefixPattern);
+  if (match) {
+    return { kicker: SERIES_TITLE_PREFIX, title: match[1] };
+  }
+  return { kicker: series.label || 'Comic Series', title };
+}
+
+function seriesDisplayTitle(series) {
+  return splitSeriesTitle(series).title;
+}
+
+function seriesKicker(series) {
+  return splitSeriesTitle(series).kicker;
+}
+
+function activeBookIndex(series = currentSeries()) {
+  const index = series.books.findIndex((book) => book.id === state.activeBookId);
+  return index >= 0 ? index : 0;
 }
 
 function clampPage(index, book = currentBook()) {
@@ -660,17 +693,81 @@ function cancelPageTurn() {
   els.imageLoader.classList.remove('is-visible');
 }
 
+function bookJumpLabel(series, index = activeBookIndex(series)) {
+  const book = series.books[index];
+  if (!book) return '';
+  return `${index + 1} / ${series.books.length} · ${book.sequence} · ${book.title}`;
+}
+
+function scrollBookNavItemIntoView(bookId = state.activeBookId, behavior = 'smooth') {
+  requestAnimationFrame(() => {
+    els.bookList
+      ?.querySelector(`[data-book="${bookId}"]`)
+      ?.scrollIntoView({ block: 'nearest', behavior });
+  });
+}
+
+function scrollBookCardIntoView(bookId = state.activeBookId, behavior = 'smooth') {
+  requestAnimationFrame(() => {
+    els.bookGrid
+      ?.querySelector(`[data-book-card="${bookId}"]`)
+      ?.scrollIntoView({ block: 'nearest', behavior });
+  });
+}
+
+function updateBookJump(series = currentSeries(), previewIndex = activeBookIndex(series)) {
+  const isCollapsed = collapsedSeriesIds.has(series.id);
+  const canJump = !isCollapsed && series.books.length > 1;
+  els.bookJump.hidden = !canJump;
+  if (!canJump) return;
+
+  const index = Math.max(0, Math.min(previewIndex, series.books.length - 1));
+  const label = bookJumpLabel(series, index);
+  els.bookJumpSlider.max = String(series.books.length - 1);
+  els.bookJumpSlider.value = String(index);
+  els.bookJumpSlider.setAttribute('aria-valuetext', label);
+  els.bookJumpTitle.textContent = label;
+}
+
+function previewBookJump(index) {
+  const series = currentSeries();
+  const safeIndex = Math.max(0, Math.min(index, series.books.length - 1));
+  const book = series.books[safeIndex];
+  if (!book) return;
+  updateBookJump(series, safeIndex);
+  scrollBookNavItemIntoView(book.id);
+}
+
+function selectBookFromJump(index) {
+  const series = currentSeries();
+  const safeIndex = Math.max(0, Math.min(index, series.books.length - 1));
+  const book = series.books[safeIndex];
+  if (!book) return;
+  cancelPageTurn();
+  state.activeBookId = book.id;
+  state.pageIndex = 0;
+  state.view = 'shelf';
+  render();
+  scrollBookNavItemIntoView(book.id);
+  scrollBookCardIntoView(book.id);
+}
+
 function renderSidebar() {
   const series = currentSeries();
   els.seriesTabs.innerHTML = LIBRARY.series
     .map((item, index) => {
       const isActive = item.id === state.activeSeriesId;
       const isCollapsed = collapsedSeriesIds.has(item.id);
+      const displayTitle = seriesDisplayTitle(item);
+      const kicker = seriesKicker(item);
       return `
         <button class="series-tab ${isActive ? 'is-active' : ''}" type="button" data-series-toggle="${item.id}" role="tab" aria-selected="${isActive}" aria-expanded="${!isCollapsed}">
           <span class="series-title">
             <span class="series-chevron" aria-hidden="true">${isCollapsed ? '›' : '⌄'}</span>
-            <span>${toRoman(index + 1)}. ${item.title}</span>
+            <span class="series-copy">
+              <strong>${toRoman(index + 1)}. ${displayTitle}</strong>
+              <em>${kicker}</em>
+            </span>
           </span>
           <small>${item.books.length} 本</small>
         </button>
@@ -695,16 +792,18 @@ function renderSidebar() {
       `,
     )
     .join('');
+  updateBookJump(series);
 }
 
 function renderShelf() {
   const series = currentSeries();
-  els.shelfHeading.textContent = series.title;
+  els.shelfEyebrow.textContent = seriesKicker(series);
+  els.shelfHeading.textContent = seriesDisplayTitle(series);
   els.shelfCount.textContent = `${series.books.length} 本漫画书`;
   els.bookGrid.innerHTML = series.books
     .map(
       (book) => `
-        <article class="book-card ${book.id === state.activeBookId ? 'is-current' : ''}">
+        <article class="book-card ${book.id === state.activeBookId ? 'is-current' : ''}" data-book-card="${book.id}">
           <button class="cover-button" type="button" data-open-book="${book.id}" aria-label="阅读${book.title}">
             <img src="${book.cover}" alt="${book.title}封面" loading="eager" decoding="async" />
           </button>
@@ -729,7 +828,7 @@ function renderShelf() {
 function renderTopbar() {
   const series = currentSeries();
   const book = currentBook();
-  els.seriesName.textContent = series.title;
+  els.seriesName.textContent = seriesDisplayTitle(series);
   els.currentBookTitle.textContent = state.view === 'reader' ? book.title : '漫画书架';
   if (book.pdf) els.pdfButton.href = book.pdf;
   els.pdfButton.classList.toggle('is-hidden', state.view !== 'reader' || !book.pdf);
@@ -853,6 +952,7 @@ function switchSeries(seriesId) {
   state.view = 'shelf';
   collapsedSeriesIds.delete(series.id);
   render();
+  scrollBookNavItemIntoView(series.books[0].id, 'auto');
 }
 
 function toggleSeries(seriesId) {
@@ -987,6 +1087,8 @@ function bindEvents() {
   els.prevHotspot.addEventListener('click', prevPage);
   els.nextHotspot.addEventListener('click', nextPage);
   els.pageSlider.addEventListener('input', (event) => jumpToPage(Number(event.target.value) - 1));
+  els.bookJumpSlider.addEventListener('input', (event) => previewBookJump(Number(event.target.value)));
+  els.bookJumpSlider.addEventListener('change', (event) => selectBookFromJump(Number(event.target.value)));
 
   els.seriesTabs.addEventListener('click', (event) => {
     const button = event.target.closest('[data-series-toggle]');
@@ -1063,9 +1165,13 @@ function collectElements() {
     'seriesName',
     'currentBookTitle',
     'shelfView',
+    'shelfEyebrow',
     'shelfHeading',
     'shelfCount',
     'bookGrid',
+    'bookJump',
+    'bookJumpSlider',
+    'bookJumpTitle',
     'readerView',
     'bookKicker',
     'readerTitle',
