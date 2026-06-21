@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-06-12',
+  updatedAt: '2026-06-21',
   series: [
     {
       id: 'seven-wonders',
@@ -426,6 +426,15 @@ const LIBRARY = {
           cover: './assets/ancient-wars/gaugamela-formation/cover.jpg',
           pdf: './assets/ancient-wars/pdf/gaugamela-formation.pdf',
           pages: pagesWithCover('./assets/ancient-wars/gaugamela-formation/cover.jpg', 'gaugamela-formation', 26, 'ancient-wars'),
+        },
+        {
+          id: 'changping-supply',
+          title: '不能只会纸上谈兵',
+          sequence: '第十三卷',
+          summary: '孩子们先在邯郸听完璧归赵、将相和、马服君赵奢的故事，认识赵国群英，再到长平后方帮普通士兵写竹简家书，看到智慧、团结、实战经验与粮道人心如何决定一场战役。',
+          cover: './assets/ancient-wars/changping-supply/cover.jpg',
+          pdf: null,
+          pages: pagesWithCover('./assets/ancient-wars/changping-supply/cover.jpg', 'changping-supply', 30, 'ancient-wars'),
         },
       ],
     },
