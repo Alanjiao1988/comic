@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-06-21',
+  updatedAt: '2026-06-22',
   series: [
     {
       id: 'seven-wonders',
@@ -453,6 +453,15 @@ const LIBRARY = {
           cover: './assets/ancient-wars/cannae-crescent/cover.jpg',
           pdf: './assets/ancient-wars/pdf/cannae-crescent.pdf',
           pages: pagesWithCover('./assets/ancient-wars/cannae-crescent/cover.jpg', 'cannae-crescent', 24, 'ancient-wars'),
+        },
+        {
+          id: 'red-cliffs-wind',
+          title: '借来的一阵东风',
+          sequence: '第十五卷',
+          summary: '在赤壁之战，孩子们靠\'同舟共济\'帮孙刘两营合成一条心、修好漏船同渡，远远看懂连环船的破绽与自然刮起的东南风，懂得团结合作、以弱胜强，也学会分清《三国演义》的精彩故事与真实历史。',
+          cover: './assets/ancient-wars/red-cliffs-wind/cover.jpg',
+          pdf: null,
+          pages: pagesWithCover('./assets/ancient-wars/red-cliffs-wind/cover.jpg', 'red-cliffs-wind', 26, 'ancient-wars'),
         },
       ],
     },
