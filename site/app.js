@@ -797,8 +797,16 @@ function updateShelfScrollThumbFromScroll() {
 function scrollShelfToRatio(ratio) {
   const safeRatio = clampRatio(ratio);
   const maxScroll = Math.max(0, els.shelfView.scrollHeight - els.shelfView.clientHeight);
-  if (maxScroll > 0) els.shelfView.scrollTop = safeRatio * maxScroll;
   const index = shelfBookIndexFromScrollRatio(safeRatio);
+  if (maxScroll > 0) {
+    if (index === 0) {
+      els.shelfView.scrollTop = 0;
+    } else if (index === currentSeries().books.length - 1) {
+      els.shelfView.scrollTop = maxScroll;
+    } else {
+      els.shelfView.scrollTop = safeRatio * maxScroll;
+    }
+  }
   updateShelfScrollThumb(safeRatio, index);
   return index;
 }
@@ -835,7 +843,12 @@ function endShelfScrollDrag(event) {
   state.activeBookId = book.id;
   state.pageIndex = 0;
   render();
-  scrollBookCardIntoView(book.id);
+  if (index === 0) {
+    els.shelfView.scrollTop = 0;
+    updateShelfScrollThumb(0, 0);
+  } else {
+    scrollBookCardIntoView(book.id);
+  }
 }
 
 function cancelShelfScrollDrag() {
