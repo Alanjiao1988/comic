@@ -20,8 +20,9 @@
     },
     {
       "name": "托比 / Toby",
-      "description": "physical: 好奇的小发明家，约 7 岁，身高略高于西蒙；浅褐色皮肤；BLACK thick curly hair (NOT brown, NOT wavy), rounder face, slate-blue / blue-gray scarf, copper wrist cuff visible on left wrist, slightly taller than Simon. MUST look clearly distinct from Simon. 圆脸大眼，露齿大笑；身穿米白色棉麻短袖宽上衣，外套深棕色皮质工匠围裙背带；腰束宽棕色皮带，皮带上挂一个开口工具皮套和一卷棕色细麻绳；下穿深褐色棉麻短裤到膝；脚穿棕色皮带凉鞋。personality: 爱动手、爱比较工具和结构，看到青铜范、车轮、水井和田格会立刻想拆解原理。signature_prop: 大型黄铜齿轮 / 小指南针 + 一小段测量麻绳。do_not: 不要画成西蒙的双胞胎；托比没有脸颊痣、不是棕发、不是波浪发、不是椭圆脸、不是皮背心、不是深靛蓝围巾；不要省略左手腕可见铜护腕；不要穿现代工装、盔甲、中国古装或王族衣服；不要让他发明超出时代的机器。",
-      "anchor": "toby-inventor-olive-suspenders"
+      "description": "physical: 好奇的小发明家，约 7 岁，身高略高于西蒙；浅褐色皮肤；BLACK thick curly hair (NOT brown, NOT wavy), rounder face, slate-blue / blue-gray scarf, copper wrist cuff visible on left wrist, youngest and smallest kid. MUST look clearly distinct from Simon. 圆脸大眼，露齿大笑；身穿米白色棉麻短袖宽上衣，外套深棕色皮质工匠围裙背带；腰束宽棕色皮带，皮带上挂一个开口工具皮套和一卷棕色细麻绳；下穿深褐色棉麻短裤到膝；脚穿棕色皮带凉鞋。personality: 爱动手、爱比较工具和结构，看到青铜范、车轮、水井和田格会立刻想拆解原理。signature_prop: 大型黄铜齿轮 / 小指南针 + 一小段测量麻绳。do_not: 不要画成西蒙的双胞胎；托比没有脸颊痣、不是棕发、不是波浪发、不是椭圆脸、不是皮背心、不是深靛蓝围巾；不要省略左手腕可见铜护腕；不要穿现代工装、盔甲、中国古装或王族衣服；不要让他发明超出时代的机器。",
+      "anchor": "toby-inventor-rust-vest",
+      "do_not": " do not make him a second Simon; do not use green as dominant clothing."
     },
     {
       "name": "诺诺 / Nono",
