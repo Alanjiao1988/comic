@@ -797,16 +797,12 @@ function updateShelfScrollThumbFromScroll() {
 function scrollShelfToRatio(ratio) {
   const safeRatio = clampRatio(ratio);
   const maxScroll = Math.max(0, els.shelfView.scrollHeight - els.shelfView.clientHeight);
+  // Proportional mapping: the thumb ratio drives scrollTop 1:1, so the extremes
+  // are always exact — ratio 0 fully reveals the heading + first row, ratio 1
+  // fully reveals the last row. The previous discrete book-index snapping fought
+  // the multi-column grid and could never reliably return to the very top.
+  els.shelfView.scrollTop = maxScroll > 0 ? safeRatio * maxScroll : 0;
   const index = shelfBookIndexFromScrollRatio(safeRatio);
-  if (maxScroll > 0) {
-    if (index === 0) {
-      els.shelfView.scrollTop = 0;
-    } else if (index === currentSeries().books.length - 1) {
-      els.shelfView.scrollTop = maxScroll;
-    } else {
-      els.shelfView.scrollTop = safeRatio * maxScroll;
-    }
-  }
   updateShelfScrollThumb(safeRatio, index);
   return index;
 }
@@ -835,20 +831,22 @@ function moveShelfScrollDrag(event) {
 function endShelfScrollDrag(event) {
   if (!shelfScrollDrag) return;
   event.preventDefault();
-  const index = scrollShelfToRatio(shelfRatioFromRailPointer(event));
+  scrollShelfToRatio(shelfRatioFromRailPointer(event));
   shelfScrollDrag = null;
   els.shelfScrollRail.classList.remove('is-dragging');
-  const book = currentSeries().books[index];
-  if (!book) return;
-  state.activeBookId = book.id;
-  state.pageIndex = 0;
-  render();
-  if (index === 0) {
-    els.shelfView.scrollTop = 0;
-    updateShelfScrollThumb(0, 0);
-  } else {
-    scrollBookCardIntoView(book.id);
-  }
+  // The rail is a scroll affordance, not a book selector. We intentionally do
+  // NOT mutate state.activeBookId or call render() here. render() rebuilds
+  // bookGrid.innerHTML, which resets the shelf-view scrollTop back to 0 on every
+  // release, and it also reassigns state.activeBookId (a spurious selection
+  // change just from scrolling). The previous code masked the scroll reset by
+  // calling scrollBookCardIntoView() afterwards, but for any top-row book
+  // (everything except book 0 in a multi-column grid) scrollIntoView({block:
+  // 'nearest'}) snaps the card flush to the container top and pushes the shelf
+  // heading off-screen -- the reported "cannot fully return to the top" bug.
+  // Keeping the dragged scrollTop and only re-syncing the thumb makes the rail
+  // behave like a true proportional scrollbar (ratio 0 -> top with the heading
+  // and first row fully visible, ratio 1 -> bottom).
+  updateShelfScrollThumbFromScroll();
 }
 
 function cancelShelfScrollDrag() {

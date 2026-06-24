@@ -104,7 +104,7 @@ $relativeHttpChecks = @(
   @{ Path = "/"; Contains = "<!doctype html>" },
   @{ Path = "/index.html"; Contains = "<!doctype html>" },
   @{ Path = "/app.js"; Contains = "星空指引新的旅程" },
-  @{ Path = "/sw.js"; Contains = "comic-reader-20260624-firefox-touch-v6" },
+  @{ Path = "/sw.js"; Contains = "comic-reader-20260624-scrolltop-v7" },
   @{ Path = "/assets/seven-wonders/pdf/sky-garden.pdf"; Contains = $null },
   @{ Path = "/assets/seven-wonders/pdf/olympia.pdf"; Contains = $null },
   @{ Path = "/assets/seven-wonders/pdf/artemis-temple.pdf"; Contains = $null },
@@ -188,3 +188,4 @@ foreach ($optionalUrl in $OptionalWebsiteUrls) {
     [void](Test-WebsiteHttpChecks -BaseWebsiteUrl $optionalUrl -Label "Optional direct Azure Static Website" -Optional)
   }
 }
+
