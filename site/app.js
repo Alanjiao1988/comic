@@ -847,6 +847,7 @@ function cancelShelfScrollDrag() {
 
 function beginShelfTouchPan(event) {
   if (state.view !== 'shelf' || event.pointerType === 'mouse') return;
+  if (event.pointerType === 'touch' && 'ontouchstart' in window) return;
   if (event.target.closest?.('.shelf-scroll-rail')) return;
   shelfTouchPan = {
     pointerId: event.pointerId,
@@ -857,12 +858,45 @@ function beginShelfTouchPan(event) {
   };
 }
 
+function beginShelfNativeTouchPan(event) {
+  if (state.view !== 'shelf' || event.touches.length !== 1) return;
+  if (event.target.closest?.('.shelf-scroll-rail')) return;
+  const touch = event.touches[0];
+  shelfTouchPan = {
+    pointerId: touch.identifier,
+    x: touch.clientX,
+    y: touch.clientY,
+    scrollTop: els.shelfView.scrollTop,
+    moved: false,
+    nativeTouch: true,
+  };
+}
+
 function moveShelfTouchPan(event) {
   if (!shelfTouchPan || event.pointerId !== shelfTouchPan.pointerId) return;
-  const dx = event.clientX - shelfTouchPan.x;
-  const dy = event.clientY - shelfTouchPan.y;
+  moveShelfTouchPanByPoint(event.clientX, event.clientY, event);
+}
+
+function findChangedTouch(event) {
+  if (!shelfTouchPan) return null;
+  for (let index = 0; index < event.changedTouches.length; index += 1) {
+    const touch = event.changedTouches[index];
+    if (touch.identifier === shelfTouchPan.pointerId) return touch;
+  }
+  return null;
+}
+
+function moveShelfNativeTouchPan(event) {
+  const touch = findChangedTouch(event);
+  if (!touch) return;
+  moveShelfTouchPanByPoint(touch.clientX, touch.clientY, event);
+}
+
+function moveShelfTouchPanByPoint(clientX, clientY, event) {
+  const dy = clientY - shelfTouchPan.y;
+  const xDelta = clientX - shelfTouchPan.x;
   if (!shelfTouchPan.moved) {
-    if (Math.abs(dy) < 8 || Math.abs(dy) < Math.abs(dx) * 1.2) return;
+    if (Math.abs(dy) < 8 || Math.abs(dy) < Math.abs(xDelta) * 1.2) return;
     shelfTouchPan.moved = true;
     suppressShelfClick = true;
   }
@@ -873,12 +907,21 @@ function moveShelfTouchPan(event) {
 
 function endShelfTouchPan(event) {
   if (!shelfTouchPan || event.pointerId !== shelfTouchPan.pointerId) return;
+  endShelfTouchPanState();
+}
+
+function endShelfNativeTouchPan(event) {
+  if (!findChangedTouch(event)) return;
+  endShelfTouchPanState();
+}
+
+function endShelfTouchPanState() {
   const moved = shelfTouchPan.moved;
   shelfTouchPan = null;
   if (!moved) return;
   window.setTimeout(() => {
     suppressShelfClick = false;
-  }, 0);
+  }, 300);
 }
 
 function cancelShelfTouchPan() {
@@ -1290,6 +1333,10 @@ function bindEvents() {
   els.shelfView.addEventListener('pointermove', moveShelfTouchPan);
   els.shelfView.addEventListener('pointerup', endShelfTouchPan);
   els.shelfView.addEventListener('pointercancel', cancelShelfTouchPan);
+  els.shelfView.addEventListener('touchstart', beginShelfNativeTouchPan, { passive: true });
+  els.shelfView.addEventListener('touchmove', moveShelfNativeTouchPan, { passive: false });
+  els.shelfView.addEventListener('touchend', endShelfNativeTouchPan);
+  els.shelfView.addEventListener('touchcancel', cancelShelfTouchPan);
   document.addEventListener('pointermove', moveShelfScrollDrag);
   document.addEventListener('pointerup', endShelfScrollDrag);
   document.addEventListener('pointercancel', cancelShelfScrollDrag);

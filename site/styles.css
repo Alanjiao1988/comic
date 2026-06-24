@@ -342,7 +342,7 @@ h1 {
   position: relative;
   padding: 26px 58px calc(26px + var(--safe-bottom)) 26px;
   overscroll-behavior: contain;
-  touch-action: pan-y;
+  touch-action: none;
 }
 
 .shelf-heading {
@@ -370,7 +370,7 @@ h1 {
   gap: 18px;
   max-width: 1180px;
   margin: 0 auto;
-  touch-action: pan-y;
+  touch-action: none;
 }
 
 .shelf-scroll-rail {
@@ -438,7 +438,7 @@ h1 {
   border-radius: 8px;
   background: rgba(255, 250, 240, 0.86);
   box-shadow: var(--shadow);
-  touch-action: pan-y;
+  touch-action: none;
 }
 
 .book-card.is-current {
@@ -451,7 +451,7 @@ h1 {
   width: 100%;
   padding: 0;
   background: #1d1712;
-  touch-action: pan-y;
+  touch-action: none;
 }
 
 .cover-button img {
