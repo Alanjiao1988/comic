@@ -9,7 +9,7 @@ const pagePaths = (folder, count, series = 'seven-wonders') =>
 const pagesWithCover = (cover, folder, count, series = 'seven-wonders') => [cover, ...pagePaths(folder, count, series)];
 
 const LIBRARY = {
-  updatedAt: '2026-06-24',
+  updatedAt: '2026-06-25',
   series: [
     {
       id: 'seven-wonders',
@@ -381,6 +381,15 @@ const LIBRARY = {
           cover: './assets/yellow-river-china/rammed-earth-city/cover.jpg',
           pdf: null,
           pages: pagesWithCover('./assets/yellow-river-china/rammed-earth-city/cover.jpg', 'rammed-earth-city', 22, 'yellow-river-china'),
+        },
+        {
+          id: 'well-field-rules',
+          title: '九宫格田地的规则谜',
+          sequence: '第七卷',
+          summary: '井田制以九宫格田地谜题登场，孩子们学会区分古书记载、理想图像和考古证据。',
+          cover: './assets/yellow-river-china/well-field-rules/cover.jpg',
+          pdf: null,
+          pages: pagesWithCover('./assets/yellow-river-china/well-field-rules/cover.jpg', 'well-field-rules', 21, 'yellow-river-china'),
         },
       ],
     },
@@ -860,7 +869,11 @@ function updateShelfScrollThumbFromScroll() {
 function scrollShelfToRatio(ratio) {
   const safeRatio = clampRatio(ratio);
   const maxScroll = Math.max(0, els.shelfView.scrollHeight - els.shelfView.clientHeight);
-  if (maxScroll > 0) els.shelfView.scrollTop = safeRatio * maxScroll;
+  // Proportional mapping: the thumb ratio drives scrollTop 1:1, so the extremes
+  // are always exact — ratio 0 fully reveals the heading + first row, ratio 1
+  // fully reveals the last row. The previous discrete book-index snapping fought
+  // the multi-column grid and could never reliably return to the very top.
+  els.shelfView.scrollTop = maxScroll > 0 ? safeRatio * maxScroll : 0;
   const index = shelfBookIndexFromScrollRatio(safeRatio);
   updateShelfScrollThumb(safeRatio, index);
   return index;
@@ -890,15 +903,22 @@ function moveShelfScrollDrag(event) {
 function endShelfScrollDrag(event) {
   if (!shelfScrollDrag) return;
   event.preventDefault();
-  const index = scrollShelfToRatio(shelfRatioFromRailPointer(event));
+  scrollShelfToRatio(shelfRatioFromRailPointer(event));
   shelfScrollDrag = null;
   els.shelfScrollRail.classList.remove('is-dragging');
-  const book = currentSeries().books[index];
-  if (!book) return;
-  state.activeBookId = book.id;
-  state.pageIndex = 0;
-  render();
-  scrollBookCardIntoView(book.id);
+  // The rail is a scroll affordance, not a book selector. We intentionally do
+  // NOT mutate state.activeBookId or call render() here. render() rebuilds
+  // bookGrid.innerHTML, which resets the shelf-view scrollTop back to 0 on every
+  // release, and it also reassigns state.activeBookId (a spurious selection
+  // change just from scrolling). The previous code masked the scroll reset by
+  // calling scrollBookCardIntoView() afterwards, but for any top-row book
+  // (everything except book 0 in a multi-column grid) scrollIntoView({block:
+  // 'nearest'}) snaps the card flush to the container top and pushes the shelf
+  // heading off-screen -- the reported "cannot fully return to the top" bug.
+  // Keeping the dragged scrollTop and only re-syncing the thumb makes the rail
+  // behave like a true proportional scrollbar (ratio 0 -> top with the heading
+  // and first row fully visible, ratio 1 -> bottom).
+  updateShelfScrollThumbFromScroll();
 }
 
 function cancelShelfScrollDrag() {
@@ -910,6 +930,7 @@ function cancelShelfScrollDrag() {
 
 function beginShelfTouchPan(event) {
   if (state.view !== 'shelf' || event.pointerType === 'mouse') return;
+  if (event.pointerType === 'touch' && 'ontouchstart' in window) return;
   if (event.target.closest?.('.shelf-scroll-rail')) return;
   shelfTouchPan = {
     pointerId: event.pointerId,
@@ -920,12 +941,45 @@ function beginShelfTouchPan(event) {
   };
 }
 
+function beginShelfNativeTouchPan(event) {
+  if (state.view !== 'shelf' || event.touches.length !== 1) return;
+  if (event.target.closest?.('.shelf-scroll-rail')) return;
+  const touch = event.touches[0];
+  shelfTouchPan = {
+    pointerId: touch.identifier,
+    x: touch.clientX,
+    y: touch.clientY,
+    scrollTop: els.shelfView.scrollTop,
+    moved: false,
+    nativeTouch: true,
+  };
+}
+
 function moveShelfTouchPan(event) {
   if (!shelfTouchPan || event.pointerId !== shelfTouchPan.pointerId) return;
-  const dx = event.clientX - shelfTouchPan.x;
-  const dy = event.clientY - shelfTouchPan.y;
+  moveShelfTouchPanByPoint(event.clientX, event.clientY, event);
+}
+
+function findChangedTouch(event) {
+  if (!shelfTouchPan) return null;
+  for (let index = 0; index < event.changedTouches.length; index += 1) {
+    const touch = event.changedTouches[index];
+    if (touch.identifier === shelfTouchPan.pointerId) return touch;
+  }
+  return null;
+}
+
+function moveShelfNativeTouchPan(event) {
+  const touch = findChangedTouch(event);
+  if (!touch) return;
+  moveShelfTouchPanByPoint(touch.clientX, touch.clientY, event);
+}
+
+function moveShelfTouchPanByPoint(clientX, clientY, event) {
+  const dy = clientY - shelfTouchPan.y;
+  const xDelta = clientX - shelfTouchPan.x;
   if (!shelfTouchPan.moved) {
-    if (Math.abs(dy) < 8 || Math.abs(dy) < Math.abs(dx) * 1.2) return;
+    if (Math.abs(dy) < 8 || Math.abs(dy) < Math.abs(xDelta) * 1.2) return;
     shelfTouchPan.moved = true;
     suppressShelfClick = true;
   }
@@ -936,12 +990,21 @@ function moveShelfTouchPan(event) {
 
 function endShelfTouchPan(event) {
   if (!shelfTouchPan || event.pointerId !== shelfTouchPan.pointerId) return;
+  endShelfTouchPanState();
+}
+
+function endShelfNativeTouchPan(event) {
+  if (!findChangedTouch(event)) return;
+  endShelfTouchPanState();
+}
+
+function endShelfTouchPanState() {
   const moved = shelfTouchPan.moved;
   shelfTouchPan = null;
   if (!moved) return;
   window.setTimeout(() => {
     suppressShelfClick = false;
-  }, 0);
+  }, 300);
 }
 
 function cancelShelfTouchPan() {
@@ -1353,6 +1416,10 @@ function bindEvents() {
   els.shelfView.addEventListener('pointermove', moveShelfTouchPan);
   els.shelfView.addEventListener('pointerup', endShelfTouchPan);
   els.shelfView.addEventListener('pointercancel', cancelShelfTouchPan);
+  els.shelfView.addEventListener('touchstart', beginShelfNativeTouchPan, { passive: true });
+  els.shelfView.addEventListener('touchmove', moveShelfNativeTouchPan, { passive: false });
+  els.shelfView.addEventListener('touchend', endShelfNativeTouchPan);
+  els.shelfView.addEventListener('touchcancel', cancelShelfTouchPan);
   document.addEventListener('pointermove', moveShelfScrollDrag);
   document.addEventListener('pointerup', endShelfScrollDrag);
   document.addEventListener('pointercancel', cancelShelfScrollDrag);
