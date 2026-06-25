@@ -1,0 +1,102 @@
+{
+  "series_slug": "yellow-river-china",
+  "book_id": "star-map-compass-clue",
+  "default_size": "1536x1024",
+  "cover": {
+    "prompt": "cinematic painterly children's-book illustration. A beautiful night sky over the ancient Yellow River. Mira (light brown skin, thick black braid, orange scarf) is pointing up at the Big Dipper stars. Nono (small brown poodle dog) is sitting beside her looking up. A soft glowing flat oracle-bone shard (Jiajia) floats nearby. warm atmosphere, magical starry night."
+  },
+  "pages": [
+    {
+      "index": 1,
+      "prompt": "cinematic painterly children's-book illustration. Night time by the Yellow River. Simon (light brown skin, brown medium-length wavy hair, dark indigo scarf, brown vest) is looking up at the bright Big Dipper stars in the sky. He holds a piece of parchment and a wooden pencil. No other characters."
+    },
+    {
+      "index": 2,
+      "prompt": "cinematic painterly children's-book illustration. Night time by the Yellow River. Mira (light brown skin, thick black braid, orange scarf) is tracing the line of stars with her finger. The stars shine brightly above the flowing river."
+    },
+    {
+      "index": 3,
+      "prompt": "cinematic painterly children's-book illustration. Jiajia (flat oracle-bone shard with carved crack lines, glowing softly) floats in the air, projecting a faint light map of the Big Dipper onto the ground. Nono (small brown poodle dog, blue collar) watches curiously."
+    },
+    {
+      "index": 4,
+      "prompt": "cinematic painterly children's-book illustration. Simon (brown wavy hair, dark indigo scarf) draws the Big Dipper constellation on his parchment by the light of a small campfire. Quiet night atmosphere."
+    },
+    {
+      "index": 5,
+      "prompt": "cinematic painterly children's-book illustration. Daytime. Toby (youngest kid, BLACK thick curly hair, slate-blue scarf, rust vest, copper wrist cuff) is setting up a vertical wooden stick in the ground to measure the sun shadow. Bright sunlight."
+    },
+    {
+      "index": 6,
+      "prompt": "cinematic painterly children's-book illustration. Close up of the wooden stick casting a clear shadow on the sandy ground. A small marker stone is placed at the tip of the shadow. Nono (small brown poodle dog) is sniffing the stone."
+    },
+    {
+      "index": 7,
+      "prompt": "cinematic painterly children's-book illustration. Mira (thick black braid, orange scarf) looks at a sundial-like shadow on the ground, holding her papyrus map. She is calculating the direction."
+    },
+    {
+      "index": 8,
+      "prompt": "cinematic painterly children's-book illustration. Toby (BLACK thick curly hair, slate-blue scarf, rust vest, copper cuff) is adjusting the angle of a small brass tool, matching it with the shadow of the sun."
+    },
+    {
+      "index": 9,
+      "prompt": "cinematic painterly children's-book illustration. Jiajia (flat oracle-bone shard, NO face) projects a glowing, hazy vision of a spoon-shaped object (an early compass / si-nan) made of dark magnetic stone resting on a square bronze plate. Magical light."
+    },
+    {
+      "index": 10,
+      "prompt": "cinematic painterly children's-book illustration. Simon (brown wavy hair, dark indigo scarf, brown vest) looks at the floating vision of the magnetic spoon with wide eyes. He takes notes."
+    },
+    {
+      "index": 11,
+      "prompt": "cinematic painterly children's-book illustration. The glowing vision of the magnetic spoon slowly turning on the bronze plate, pointing south. Beautiful abstract representation of magnetic force. No characters."
+    },
+    {
+      "index": 12,
+      "prompt": "cinematic painterly children's-book illustration. Toby (BLACK curly hair, slate-blue scarf, rust vest) looks excited, holding a small piece of natural magnetic lodestone. Nono (brown poodle dog) tilts its head."
+    },
+    {
+      "index": 13,
+      "prompt": "cinematic painterly children's-book illustration. Several parchment evidence cards are laid out on the ground: one shows millet fields, another shows oracle bones. Mira (thick black braid, orange scarf) is arranging them carefully."
+    },
+    {
+      "index": 14,
+      "prompt": "cinematic painterly children's-book illustration. More evidence cards: one shows a bronze vessel, another shows a jade piece and silk thread. Simon (brown wavy hair, dark indigo scarf) places a new card down."
+    },
+    {
+      "index": 15,
+      "prompt": "cinematic painterly children's-book illustration. Toby (BLACK curly hair, slate-blue scarf, rust vest) places a card showing an earthen wall and well-field grid pattern next to the others."
+    },
+    {
+      "index": 16,
+      "prompt": "cinematic painterly children's-book illustration. A top-down view of all the evidence cards connected by a thin glowing thread. Jiajia (flat oracle-bone shard) floats above the cards, illuminating them with a soft golden light."
+    },
+    {
+      "index": 17,
+      "prompt": "cinematic painterly children's-book illustration. The words Evidence First are beautifully inscribed on the bottom of a parchment map. Mira (thick black braid, orange scarf) smiles as she looks at the completed evidence trail."
+    },
+    {
+      "index": 18,
+      "prompt": "cinematic painterly children's-book illustration. A large ancient map spread on the ground. A bright spot of light starts to glow on the western edge of the map. Nono (brown poodle dog) paws at the light."
+    },
+    {
+      "index": 19,
+      "prompt": "cinematic painterly children's-book illustration. Close up of the map. A beam of iron-grey and warm golden light points towards a distant mountainous region. No modern text or borders."
+    },
+    {
+      "index": 20,
+      "prompt": "cinematic painterly children's-book illustration. Simon (brown wavy hair, dark indigo scarf) looks towards the horizon where the sun is setting, casting a warm golden light over the Yellow River."
+    },
+    {
+      "index": 21,
+      "prompt": "cinematic painterly children's-book illustration. Toby (BLACK curly hair, slate-blue scarf, rust vest) points excitedly towards the setting sun in the west, ready for the next adventure."
+    },
+    {
+      "index": 22,
+      "prompt": "cinematic painterly children's-book illustration. Mira (thick black braid, orange scarf) rolls up the large map carefully and places it in her map pouch. The journey here is complete."
+    },
+    {
+      "index": 23,
+      "prompt": "cinematic painterly children's-book illustration. Wide epic shot. The three children and the dog walking away into the sunset along the riverbank, silhouetted against the bright orange and iron-grey sky. A magical glowing light guides them towards the distant mountains."
+    }
+  ]
+}
