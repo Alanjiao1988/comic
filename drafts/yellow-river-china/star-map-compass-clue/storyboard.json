@@ -1,9 +1,11 @@
 {
   "series_slug": "yellow-river-china",
   "book_id": "star-map-compass-clue",
-  "default_size": "1536x1024",
+  "default_size": "1536x864",
   "cover": {
-    "prompt": "cinematic painterly children's-book illustration. A beautiful night sky over the ancient Yellow River. Mira (light brown skin, thick black braid, orange scarf) is pointing up at the Big Dipper stars. Nono (small brown poodle dog) is sitting beside her looking up. A soft glowing flat oracle-bone shard (Jiajia) floats nearby. warm atmosphere, magical starry night."
+    "prompt": "cinematic painterly children's-book illustration. A beautiful night sky over the ancient Yellow River. Mira (light brown skin, thick black braid, orange scarf) is pointing up at the Big Dipper stars. Nono (small brown poodle dog) is sitting beside her looking up. A soft glowing flat oracle-bone shard (Jiajia) floats nearby. warm atmosphere, magical starry night.",
+    "size": "1536x864",
+    "quality": "high"
   },
   "pages": [
     {
@@ -98,5 +100,6 @@
       "index": 23,
       "prompt": "cinematic painterly children's-book illustration. Wide epic shot. The three children and the dog walking away into the sunset along the riverbank, silhouetted against the bright orange and iron-grey sky. A magical glowing light guides them towards the distant mountains."
     }
-  ]
+  ],
+  "default_quality": "high"
 }
