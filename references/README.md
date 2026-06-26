@@ -29,5 +29,5 @@
 | 文件 | 来源 |
 |---|---|
 | `character-poster.png` | 用户在 2026-05-18 提供的 `copilot-image-97d652.png` |
-| `panel-style.jpg`     | `site/assets/seven-wonders/new-journey/page-01.jpg`（用户在聊天中以 `9.1.png` 名义引用）|
-| `cover-style.jpg`     | `site/assets/seven-wonders/new-journey/cover.jpg`（用户在聊天中以 `cover.png` 名义引用）|
+| `panel-style.jpg`     | `site/assets/yellow-river-china/well-field-rules/page-14.jpg`（黄河商周篇正文 2×2 四格版式参考）|
+| `cover-style.jpg`     | `site/assets/yellow-river-china/well-field-rules/cover.jpg`（黄河商周篇卷封面版式参考）|
