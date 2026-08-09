@@ -24,6 +24,7 @@
 #>
 [CmdletBinding()]
 param(
+  [string]$SubscriptionId        = 'efc6ab66-fa38-4648-be7e-d339a1181fc9',
   [string]$ResourceGroup         = 'comic',
   [string]$AutomationAccountName = 'comic-auto',
   [string]$RunbookName           = 'Repair-StorageHealth',
@@ -37,8 +38,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 
-$location = az group show -n $ResourceGroup --query location -o tsv
-$subId    = az account show --query id -o tsv
+$location = az group show -n $ResourceGroup --subscription $SubscriptionId --query location -o tsv
+$subId    = az account show --subscription $SubscriptionId --query id -o tsv
 $apiVer   = '2023-11-01'
 $runbookPath = Join-Path $PSScriptRoot 'Repair-StorageHealth.ps1'
 if (-not (Test-Path -LiteralPath $runbookPath)) {
@@ -53,45 +54,49 @@ Write-Host ""
 
 # --- 1. Automation Account (with system-assigned MI) ---------------------
 Write-Host "==> Automation Account"
-$existing = az automation account list -g $ResourceGroup --query "[?name=='$AutomationAccountName'] | [0]" -o json | ConvertFrom-Json
+$existing = az automation account list -g $ResourceGroup --subscription $SubscriptionId `
+  --query "[?name=='$AutomationAccountName'] | [0]" -o json | ConvertFrom-Json
 if ($existing) {
   Write-Host "    exists; ensuring SystemAssigned identity is on"
   az resource update --resource-type 'Microsoft.Automation/automationAccounts' `
     --name $AutomationAccountName --resource-group $ResourceGroup `
-    --set identity.type=SystemAssigned -o none
+    --subscription $SubscriptionId --set identity.type=SystemAssigned -o none
 } else {
   Write-Host "    creating Basic account"
   az automation account create -n $AutomationAccountName -g $ResourceGroup `
-    --location $location --sku Basic -o none
+    --subscription $SubscriptionId --location $location --sku Basic -o none
   Write-Host "    enabling SystemAssigned identity"
   az resource update --resource-type 'Microsoft.Automation/automationAccounts' `
     --name $AutomationAccountName --resource-group $ResourceGroup `
-    --set identity.type=SystemAssigned -o none
+    --subscription $SubscriptionId --set identity.type=SystemAssigned -o none
 }
 
 $miPrincipalId = az resource show --resource-type 'Microsoft.Automation/automationAccounts' `
   --name $AutomationAccountName --resource-group $ResourceGroup `
-  --query identity.principalId -o tsv
+  --subscription $SubscriptionId --query identity.principalId -o tsv
 if (-not $miPrincipalId) { throw 'Failed to read managed-identity principalId.' }
 Write-Host "    MI principalId: $miPrincipalId"
 
 # --- 2. RBAC role assignments for the MI ---------------------------------
 Write-Host "==> RBAC role assignments"
-$storageScope = az storage account show -n $StorageAccountName -g $ResourceGroup --query id -o tsv
-$afdScope     = az afd profile show -n $FrontDoorProfileName -g $ResourceGroup --query id -o tsv
+$storageScope = az storage account show -n $StorageAccountName -g $ResourceGroup `
+  --subscription $SubscriptionId --query id -o tsv
+$afdScope     = az afd profile show -n $FrontDoorProfileName -g $ResourceGroup `
+  --subscription $SubscriptionId --query id -o tsv
 
 function Ensure-RoleAssignment {
   param([string]$Role,[string]$Scope)
   # NOTE: 'az role assignment list' does not accept --assignee-principal-type.
   $existing = az role assignment list --assignee $miPrincipalId --scope $Scope `
-    --query "[?roleDefinitionName=='$Role'] | [0].id" -o tsv 2>$null
+    --subscription $SubscriptionId --query "[?roleDefinitionName=='$Role'] | [0].id" -o tsv 2>$null
   if ($existing) {
     Write-Host "    [ok ] '$Role' already assigned at $($Scope.Split('/')[-1])"
     return
   }
   Write-Host "    [add] '$Role' on $($Scope.Split('/')[-1])"
   az role assignment create --role $Role --assignee-object-id $miPrincipalId `
-    --assignee-principal-type ServicePrincipal --scope $Scope -o none
+    --assignee-principal-type ServicePrincipal --scope $Scope `
+    --subscription $SubscriptionId -o none
 }
 
 Ensure-RoleAssignment -Role 'Storage Account Contributor' -Scope $storageScope
@@ -104,7 +109,8 @@ if (-not $SkipModuleImport) {
   function Ensure-Ps7Module {
     param([string]$Name)
     $url = "https://management.azure.com/subscriptions/$subId/resourceGroups/$ResourceGroup/providers/Microsoft.Automation/automationAccounts/$AutomationAccountName/powerShell7Modules/$Name" + "?api-version=$apiVer"
-    $existing = az rest --method get --url $url --only-show-errors 2>$null | ConvertFrom-Json -ErrorAction SilentlyContinue
+    $existing = az rest --method get --url $url --subscription $SubscriptionId `
+      --only-show-errors 2>$null | ConvertFrom-Json -ErrorAction SilentlyContinue
     if ($existing -and $existing.properties.provisioningState -eq 'Succeeded') {
       Write-Host "    [ok ] $Name (already imported, version $($existing.properties.version))"
       return
@@ -117,7 +123,8 @@ if (-not $SkipModuleImport) {
     $body = @{
       properties = @{ contentLink = @{ uri = "https://www.powershellgallery.com/api/v2/package/$Name" } }
     } | ConvertTo-Json -Depth 5 -Compress
-    az rest --method put --url $url --body $body --headers 'Content-Type=application/json' --only-show-errors -o none
+    az rest --method put --url $url --subscription $SubscriptionId --body $body `
+      --headers 'Content-Type=application/json' --only-show-errors -o none
   }
 
   Ensure-Ps7Module -Name 'Az.Accounts'
@@ -130,7 +137,8 @@ if (-not $SkipModuleImport) {
 # --- 4. Runbook (create/replace + publish) -------------------------------
 # az automation runbook CLI does not support type=PowerShell72, so we go via REST.
 Write-Host "==> Runbook"
-$tokenJson = az account get-access-token --resource https://management.azure.com/ -o json | ConvertFrom-Json
+$tokenJson = az account get-access-token --subscription $SubscriptionId `
+  --resource https://management.azure.com/ -o json | ConvertFrom-Json
 $mgmtToken = $tokenJson.accessToken
 $authHeaders = @{ Authorization = "Bearer $mgmtToken" }
 
@@ -182,12 +190,14 @@ if ($publishResp.StatusCode -eq 202 -and $publishResp.Headers['Location']) {
 # --- 5. Hourly schedule + link -------------------------------------------
 Write-Host "==> Schedule"
 $existingSched = az automation schedule show -g $ResourceGroup `
-  --automation-account-name $AutomationAccountName -n $ScheduleName -o json 2>$null | ConvertFrom-Json
+  --automation-account-name $AutomationAccountName -n $ScheduleName `
+  --subscription $SubscriptionId -o json 2>$null | ConvertFrom-Json
 if (-not $existingSched) {
   $startTime = (Get-Date).ToUniversalTime().AddMinutes(15).ToString('yyyy-MM-ddTHH:mm:ss+00:00')
   Write-Host "    creating hourly schedule (first run ~$startTime UTC)"
   az automation schedule create -g $ResourceGroup `
     --automation-account-name $AutomationAccountName -n $ScheduleName `
+    --subscription $SubscriptionId `
     --frequency Hour --interval 1 --start-time $startTime --time-zone 'UTC' `
     --description 'Hourly comic-reader storage health check' -o none
 } else {
@@ -234,12 +244,12 @@ if ($SkipImmediateRun) {
   Write-Host "==> Triggering immediate verification run"
   $jobId = az automation runbook start -g $ResourceGroup `
     --automation-account-name $AutomationAccountName -n $RunbookName `
+    --subscription $SubscriptionId `
     --query 'jobId' -o tsv
   Write-Host "    jobId: $jobId"
   Write-Host "    watch with:"
-  Write-Host "      az automation job show -g $ResourceGroup --automation-account-name $AutomationAccountName --job-id $jobId --query status -o tsv"
-  Write-Host "      az automation job get-output -g $ResourceGroup --automation-account-name $AutomationAccountName --job-id $jobId --stream Output"
-  Write-Host "      az automation job get-output -g $ResourceGroup --automation-account-name $AutomationAccountName --job-id $jobId --stream Warning"
+  Write-Host "      az automation job show -g $ResourceGroup --automation-account-name $AutomationAccountName --name $jobId --subscription $SubscriptionId --query status -o tsv"
+  Write-Host "      az rest --method get --url https://management.azure.com/subscriptions/$SubscriptionId/resourceGroups/$ResourceGroup/providers/Microsoft.Automation/automationAccounts/$AutomationAccountName/jobs/$jobId/streams?api-version=$apiVer --subscription $SubscriptionId"
 }
 
 Write-Host ""

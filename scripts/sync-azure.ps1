@@ -1,10 +1,13 @@
 param(
+  [string]$SubscriptionId = "efc6ab66-fa38-4648-be7e-d339a1181fc9",
   [string]$ResourceGroup = "comic",
   [string]$StorageAccountName = "comicreader199280",
   [string]$SourcePath = "$PSScriptRoot\..\site",
   [string]$OriginWebsiteUrl = "https://comicreader199280.z7.web.core.windows.net/",
   [string]$FrontDoorProfileName = "comicreader-afd",
   [string]$FrontDoorEndpointName = "comicreader199280-cn",
+  [string]$OriginGroupName = "static-web-origin-group",
+  [string]$OriginName = "azure-static-website",
   [string]$FrontDoorUrl = "https://comicreader199280-cn-fwa9hjdpdpbkdpb0.b02.azurefd.net/",
   [switch]$SkipFrontDoorPurge,
   [string[]]$IncludePaths = @(),
@@ -110,10 +113,13 @@ function Get-FrontDoorPurgeTargets {
 # stopped). SkipHttpProbe because we haven't deployed yet — HTTP probes
 # happen at the end via check-azure.ps1.
 & "$PSScriptRoot\runbook-azure-health.ps1" `
+  -SubscriptionId $SubscriptionId `
   -ResourceGroup $ResourceGroup `
   -StorageAccountName $StorageAccountName `
   -FrontDoorProfileName $FrontDoorProfileName `
   -FrontDoorEndpointName $FrontDoorEndpointName `
+  -OriginGroupName $OriginGroupName `
+  -OriginName $OriginName `
   -FrontDoorUrl $FrontDoorUrl `
   -OriginWebsiteUrl $OriginWebsiteUrl `
   -Repair `
@@ -122,19 +128,23 @@ if ($LASTEXITCODE -ne 0) {
   throw "Pre-deploy runbook (runbook-azure-health.ps1 -Repair) reported failures it could not fix. Aborting deploy."
 }
 
-az storage account update `
-  --name $StorageAccountName `
-  --resource-group $ResourceGroup `
-  --public-network-access Enabled `
-  -o none
-
-az storage blob service-properties update `
+# Storage remains private throughout deployment. Verify that this execution
+# environment can reach the account through a `blob` private endpoint before
+# attempting any write. The Front Door `web` private endpoint is read-only from
+# the deployer's perspective and cannot be used for Blob uploads.
+$privateDataPlaneReady = & az storage container exists `
   --account-name $StorageAccountName `
   --auth-mode login `
-  --static-website `
-  --index-document index.html `
-  --404-document 404.html `
-  -o none
+  --name $container `
+  --subscription $SubscriptionId `
+  --query "exists" `
+  -o tsv
+if ($LASTEXITCODE -ne 0) {
+  throw "Storage Blob data plane is unreachable. Run this deployment from an Azure private worker connected to an approved 'blob' private endpoint; public access will not be enabled."
+}
+if ($privateDataPlaneReady -ne "true") {
+  throw "Static website container `$web is missing. Enable Static Website through an approved private deployment path before syncing content."
+}
 
 $useIncrementalSync = $IncludePaths -and $IncludePaths.Count -gt 0
 $uploadedFiles = @()
@@ -151,6 +161,7 @@ if ($useIncrementalSync) {
     az storage blob upload `
       --account-name $StorageAccountName `
       --auth-mode login `
+      --subscription $SubscriptionId `
       --container-name $container `
       --name $blobName `
       --file $uploadedFile `
@@ -167,6 +178,7 @@ else {
   az storage blob upload-batch `
     --account-name $StorageAccountName `
     --auth-mode login `
+    --subscription $SubscriptionId `
     --destination $container `
     --source $SourcePath `
     --overwrite true `
@@ -191,6 +203,7 @@ if (-not $SkipFrontDoorPurge -and
     "--resource-group", $ResourceGroup,
     "--profile-name", $FrontDoorProfileName,
     "--endpoint-name", $FrontDoorEndpointName,
+    "--subscription", $SubscriptionId,
     "--content-paths"
   ) + $purgeTargets + @("--no-wait", "-o", "none")
 
@@ -200,17 +213,13 @@ if (-not $SkipFrontDoorPurge -and
   }
 }
 
-$primaryWebsiteUrl = $OriginWebsiteUrl
-$optionalWebsiteUrls = @()
-if (-not [string]::IsNullOrWhiteSpace($FrontDoorUrl)) {
-  $primaryWebsiteUrl = $FrontDoorUrl
-  if (-not [string]::IsNullOrWhiteSpace($OriginWebsiteUrl) -and $OriginWebsiteUrl -ne $FrontDoorUrl) {
-    $optionalWebsiteUrls += $OriginWebsiteUrl
-  }
-}
-
 & "$PSScriptRoot\check-azure.ps1" `
+  -SubscriptionId $SubscriptionId `
   -ResourceGroup $ResourceGroup `
   -StorageAccountName $StorageAccountName `
-  -WebsiteUrl $primaryWebsiteUrl `
-  -OptionalWebsiteUrls $optionalWebsiteUrls
+  -FrontDoorProfileName $FrontDoorProfileName `
+  -FrontDoorEndpointName $FrontDoorEndpointName `
+  -OriginGroupName $OriginGroupName `
+  -OriginName $OriginName `
+  -WebsiteUrl $FrontDoorUrl `
+  -PrivateOriginUrls @($OriginWebsiteUrl)

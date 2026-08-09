@@ -10,7 +10,9 @@
 ## 这个 repo 是什么
 
 `comic-reader` 是给小孩看的漫画书阅读站，已部署到
-`https://comicreader199280.z7.web.core.windows.net/`。所有漫画都是用
+`https://comicreader199280-cn-fwa9hjdpdpbkdpb0.b02.azurefd.net/`。Storage
+Static Website origin 只允许 Azure Front Door Premium 通过 Private Link 访问，
+`web.core.windows.net` 地址不是公网入口。所有漫画都是用
 `gpt-image-2`（通过 OpenAI API 或 codex 内置 image_gen 工具）生成的。
 `scripts/comic_factory/` 是把"主题 → 主大纲 → 单本分镜 → image-2 生成 →
 JPG 转换 → app.js patch → Azure 部署"全流程自动化的工厂工具。
@@ -165,24 +167,23 @@ python scripts/comicbook.py publish --series <slug> --book <book-id> --approved
    （那是 3:2 比例，不符合参考图）。
 4. **失败页用 `--pages` 局部重做**，不要整本重跑（贵且慢）。
 5. **`publish --dry-run` 总要先跑一遍**让用户看 app.js diff，再让用户拍板加 `--approved`。
-6. **Azure storage account 网络规则**：第一次 `publish --approved` 报
-   "request may be blocked by network rules" 时，等 30 秒重试一次即可
-   （`sync-azure.ps1` 第一行会调用 `scripts/runbook-azure-health.ps1 -Repair`，
-   把 `publicNetworkAccess` / `defaultAction` / 静态网站 / AFD endpoint
-   重新拉回基线；传播需要时间）。手工应急修复：
-   `pwsh scripts/runbook-azure-health.ps1 -Repair -PurgeFrontDoorOnRepair`。
+6. **Azure Storage 私网规则**：生产基线固定为
+   `publicNetworkAccess=Disabled`、`allowSharedKeyAccess=false`、
+   `allowBlobPublicAccess=false`，并由 Front Door Premium 通过 `web` Private Link
+   提供正式网站。绝对不要用 policy exemption、临时公网或 Shared Key 绕过它。
 
-   **为什么会被翻**：MCAPS 中央治理（`MCAPSGov-AutomationApp`）从 5-11 起每天
-   把 `publicNetworkAccess` 改成 `Disabled`（继承自 Azure_Security_Baseline）。
-   我们**不申请 policy exemption**，而是用兜底自愈：
-
-   - **每小时**：Azure Automation Account `comic-auto` 在 RG `comic` 里跑
-     runbook `Repair-StorageHealth`（PowerShell 7.2 + 系统托管身份），
-     检测到 drift 就回写。源码在 `scripts/automation/Repair-StorageHealth.ps1`。
-     首次/重建用 `pwsh scripts/automation/Setup-AutomationAccount.ps1` 部署
-     （幂等；改完 runbook 再跑一次会重新 upload + publish）。
-   - **每次 deploy**：`sync-azure.ps1` 第一步就调 `runbook-azure-health.ps1 -Repair`
-     做预检自修。
+   - `publish --approved` 在普通公网终端会因无法访问 Blob 数据面而安全失败。
+     此时用 `publish --approved --no-deploy` 完成本地上架步骤，再从能够访问单独
+     Storage `blob` Private Endpoint 的 Azure 私网部署执行器运行
+     `scripts/sync-azure.ps1`。Front Door 的 `web` Private Link 不能用于上传。
+   - **每小时**：Azure Automation Account `comic-auto` 在 RG `comic` 里运行
+     `Repair-StorageHealth`，只会收紧 Storage 安全配置、检查 Front Door Premium
+     与已批准私链，必要时重新启用现有 AFD endpoint；它不会创建/审批私链或升级 SKU。
+   - **每次 deploy**：`sync-azure.ps1` 先调用
+     `runbook-azure-health.ps1 -Repair -SkipHttpProbe` 做私有基线预检，再确认部署执行器
+     确实可达 `blob` Private Endpoint。任何条件不满足都会终止，不会打开公网。
+   - 手工健康检查：`pwsh scripts/runbook-azure-health.ps1`；安全修复仅限
+     `pwsh scripts/runbook-azure-health.ps1 -Repair -PurgeFrontDoorOnRepair`。
 7. **资源命名约定**：
    - 草稿：`drafts/<series>/<book>/cover.{png,jpg}`、`page-NN.{png,jpg}`、
      PDF 在 `drafts/<series>/pdf/<book>.pdf`。
