@@ -126,9 +126,10 @@ python scripts\comicbook.py publish --series seven-wonders --book lighthouse --a
 - Location: `eastasia`
 - Storage account: `comicreader199280`
 - Primary website URL: `https://comicreader199280-cn-fwa9hjdpdpbkdpb0.b02.azurefd.net/`
-- Direct Azure Static Website URL: `https://comicreader199280.z7.web.core.windows.net/`
+- Private origin (not a public entry point): `https://comicreader199280.z7.web.core.windows.net/`
 
-重新同步站点文件：
+重新同步站点文件（必须在能够访问 Storage `blob` Private Endpoint 的 Azure
+私网部署执行器中运行；普通公网终端会安全失败）：
 
 ```powershell
 .\scripts\sync-azure.ps1
@@ -152,13 +153,18 @@ python scripts\comicbook.py publish --series seven-wonders --book lighthouse --a
 - 不再对整个 `site/` 做全量上传和 `/*` 全站 purge
 - Front Door purge 会异步提交，通常比原来的长轮询返回更快
 
-部署脚本会在上传前恢复 Azure Static Website 的关键配置：
+部署脚本会在上传前验证并收紧以下生产基线：
 
-- `publicNetworkAccess = Enabled`
-- Static Website `indexDocument = index.html`
-- Static Website `404 document = 404.html`
+- `publicNetworkAccess = Disabled`
+- `allowSharedKeyAccess = false`
+- `allowBlobPublicAccess = false`
+- Azure Front Door = Premium
+- Static Website `web` origin 的 Private Link = `Approved`
 
-上传后会自动清理 Azure Front Door 缓存，并运行 Azure 配置、`$web` Blob 与 Front Door 健康检查；如果主入口的根站点、入口文件、脚本或关键图片无法返回 `200`，脚本会失败。直连 Azure Static Website 域名也会被探测，但该域名在部分网络可能发生连接重置，失败时只输出警告。也可以单独运行：
+脚本绝不会为了部署打开 Storage 公网。上传前它会先确认当前执行器能够通过
+`blob` Private Endpoint 访问 `$web`；否则立即终止。上传后会清理 Azure Front Door
+缓存，并从正式 Front Door URL 检查根站点、入口文件、脚本、PDF 与关键图片是否均
+返回 `200`。健康检查还会确认直连 Storage origin 无法从公网访问。也可以单独运行：
 
 ```powershell
 .\scripts\check-azure.ps1

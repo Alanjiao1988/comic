@@ -1,63 +1,68 @@
 <#
 .SYNOPSIS
-  Idempotent health runbook for the comic-reader Azure stack.
+  Idempotent private-origin health runbook for the comic-reader Azure stack.
 
 .DESCRIPTION
-  Detects and (optionally) repairs the small set of Azure settings that have
-  historically taken the site down without warning:
+  Validates the production security and routing baseline:
 
-    1. Storage account `publicNetworkAccess` flipped to `Disabled`
-       (most common cause; observed in production 2026-05-21 — Defender /
-       Azure Policy auto-remediation is the prime suspect).
-    2. Storage account `networkRuleSet.defaultAction` flipped from `Allow`
-       to `Deny` (similar cause; also kills AFD origin pulls).
-    3. Static website serving disabled or pointed at the wrong index/404 doc.
-    4. Front Door endpoint stopped/disabled.
-    5. Live HTTP probes failing (origin or AFD).
+    1. Storage `publicNetworkAccess=Disabled`.
+    2. Storage `allowSharedKeyAccess=false` and
+       `allowBlobPublicAccess=false`.
+    3. Azure Front Door uses the Premium tier.
+    4. The configured static-website origin targets this Storage account's
+       `web` endpoint through an Approved Private Link for group `web`.
+    5. Storage reports at least one Approved private endpoint connection.
+    6. The Front Door endpoint and its public HTTP route are healthy.
 
-  In `-Repair` mode the script applies safe in-place fixes. In default
-  (`-Check`) mode it just reports and exits non-zero on first failure.
+  `-Repair` is intentionally limited to safe operations: it may tighten the
+  three Storage security properties above and re-enable the existing Front
+  Door endpoint. It never enables Storage public access, upgrades Front Door,
+  creates a Private Link, or approves a private endpoint. For architecture
+  drift, use scripts/migrate-afd-private-link.ps1 with explicit operator and
+  billing confirmation.
 
-  The script is meant to be:
-    a) called from `scripts/sync-azure.ps1` as a precheck (with `-Repair`),
-    b) callable on its own as a manual recovery runbook
-       (`./scripts/runbook-azure-health.ps1 -Repair -Verbose`).
+  Static website data-plane settings and the direct `web.core.windows.net`
+  URL are not probed: direct origin access is expected to be unavailable from
+  the public internet in this architecture. The ARM `primaryEndpoints.web`
+  value is still required and the public Front Door URL is tested end to end.
 
-.PARAMETER ResourceGroup
-.PARAMETER StorageAccountName
-.PARAMETER FrontDoorProfileName
-.PARAMETER FrontDoorEndpointName
-.PARAMETER FrontDoorUrl
+.PARAMETER SubscriptionId
+  Azure subscription containing the production resources. Passed explicitly
+  to every Azure CLI call.
+
 .PARAMETER OriginWebsiteUrl
+  Retained only for compatibility with older callers. It is never probed or
+  used as a recovery path because the origin must remain private.
+
 .PARAMETER Repair
-  When set, the script will mutate Azure resources to bring them back to
-  the expected baseline (re-enable public network access, re-enable the
-  static website, etc.). Without `-Repair` the script only inspects.
+  Apply only security-tightening Storage changes and reversible Front Door
+  endpoint re-enablement. Without this switch, the script is read-only.
 
 .PARAMETER SkipHttpProbe
-  Skip the live HTTP probes. Useful when running before a fresh deploy
-  has happened (e.g. as a precheck in sync-azure.ps1).
+  Skip the public Front Door HTTP probes.
 
 .PARAMETER PurgeFrontDoorOnRepair
-  When a repair is applied, also purge the Front Door cache so the next
-  origin pull reflects the fix.
+  When a safe repair is applied, also purge the Front Door cache.
 #>
 
 [CmdletBinding()]
 param(
-  [string]$ResourceGroup       = "comic",
-  [string]$StorageAccountName  = "comicreader199280",
-  [string]$FrontDoorProfileName  = "comicreader-afd",
-  [string]$FrontDoorEndpointName = "comicreader199280-cn",
-  [string]$FrontDoorUrl        = "https://comicreader199280-cn-fwa9hjdpdpbkdpb0.b02.azurefd.net/",
-  [string]$OriginWebsiteUrl    = "https://comicreader199280.z7.web.core.windows.net/",
+  [string]$SubscriptionId        = 'efc6ab66-fa38-4648-be7e-d339a1181fc9',
+  [string]$ResourceGroup         = 'comic',
+  [string]$StorageAccountName    = 'comicreader199280',
+  [string]$FrontDoorProfileName  = 'comicreader-afd',
+  [string]$FrontDoorEndpointName = 'comicreader199280-cn',
+  [string]$OriginGroupName       = 'static-web-origin-group',
+  [string]$OriginName            = 'azure-static-website',
+  [string]$FrontDoorUrl          = 'https://comicreader199280-cn-fwa9hjdpdpbkdpb0.b02.azurefd.net/',
+  [string]$OriginWebsiteUrl      = 'https://comicreader199280.z7.web.core.windows.net/',
   [switch]$Repair,
   [switch]$SkipHttpProbe,
   [switch]$PurgeFrontDoorOnRepair
 )
 
-$ErrorActionPreference = "Stop"
-$ProgressPreference    = "SilentlyContinue"
+$ErrorActionPreference = 'Stop'
+$ProgressPreference    = 'SilentlyContinue'
 
 # ---------------------------------------------------------------------------
 # Output helpers — single source of pass/warn/fail formatting.
@@ -65,6 +70,7 @@ $ProgressPreference    = "SilentlyContinue"
 
 $script:RunbookFindings = New-Object System.Collections.Generic.List[object]
 $script:RunbookFailed   = $false
+$script:NeedsAfdPurge   = $false
 
 function Add-Finding {
   param(
@@ -78,16 +84,17 @@ function Add-Finding {
     Message  = $Message
   }) | Out-Null
   switch ($Severity) {
-    'ok'    { Write-Host "[ok]    $Check — $Message" -ForegroundColor Green }
-    'warn'  { Write-Host "[warn]  $Check — $Message" -ForegroundColor Yellow }
-    'fixed' { Write-Host "[fixed] $Check — $Message" -ForegroundColor Cyan }
-    'fail'  { Write-Host "[fail]  $Check — $Message" -ForegroundColor Red; $script:RunbookFailed = $true }
+    'ok'    { Write-Host "[ok]    $Check - $Message" -ForegroundColor Green }
+    'warn'  { Write-Host "[warn]  $Check - $Message" -ForegroundColor Yellow }
+    'fixed' { Write-Host "[fixed] $Check - $Message" -ForegroundColor Cyan }
+    'fail'  { Write-Host "[fail]  $Check - $Message" -ForegroundColor Red; $script:RunbookFailed = $true }
   }
 }
 
 function Invoke-JsonAz {
-  param([string[]]$Arguments)
-  $raw = & az @Arguments -o json
+  param([Parameter(Mandatory)][string[]]$Arguments)
+
+  $raw = & az @Arguments --subscription $SubscriptionId --output json
   if ($LASTEXITCODE -ne 0) {
     throw "az command failed: az $($Arguments -join ' ')"
   }
@@ -95,197 +102,285 @@ function Invoke-JsonAz {
   return $raw | ConvertFrom-Json
 }
 
+function Invoke-AzMutation {
+  param([Parameter(Mandatory)][string[]]$Arguments)
+
+  & az @Arguments --subscription $SubscriptionId --output none
+  if ($LASTEXITCODE -ne 0) {
+    throw "az command failed: az $($Arguments -join ' ')"
+  }
+}
+
+function Get-StorageState {
+  Invoke-JsonAz @(
+    'storage', 'account', 'show',
+    '--name', $StorageAccountName,
+    '--resource-group', $ResourceGroup
+  )
+}
+
 # ---------------------------------------------------------------------------
-# Storage account: publicNetworkAccess + networkRuleSet.defaultAction
+# Storage account: private network + disabled legacy/public authentication.
 # ---------------------------------------------------------------------------
 
-function Test-StorageNetwork {
+function Test-StoragePrivateBaseline {
   param([bool]$Repair)
 
-  $account = Invoke-JsonAz @(
-    "storage", "account", "show",
-    "--name", $StorageAccountName,
-    "--resource-group", $ResourceGroup,
-    "--query", "{publicNetworkAccess:publicNetworkAccess, defaultAction:networkRuleSet.defaultAction, web:primaryEndpoints.web}"
+  $account = Get-StorageState
+  $securityDrift = New-Object System.Collections.Generic.List[string]
+
+  if ($account.publicNetworkAccess -ne 'Disabled') {
+    Add-Finding -Severity ($Repair ? 'warn' : 'fail') -Check 'storage.publicNetworkAccess' `
+      -Message "is '$($account.publicNetworkAccess)', expected 'Disabled'."
+    $securityDrift.Add("publicNetworkAccess='$($account.publicNetworkAccess)'")
+  } else {
+    Add-Finding -Severity 'ok' -Check 'storage.publicNetworkAccess' -Message 'Disabled.'
+  }
+
+  if ($account.allowSharedKeyAccess -ne $false) {
+    Add-Finding -Severity ($Repair ? 'warn' : 'fail') -Check 'storage.allowSharedKeyAccess' `
+      -Message "is '$($account.allowSharedKeyAccess)', expected 'false'."
+    $securityDrift.Add("allowSharedKeyAccess='$($account.allowSharedKeyAccess)'")
+  } else {
+    Add-Finding -Severity 'ok' -Check 'storage.allowSharedKeyAccess' -Message 'false.'
+  }
+
+  if ($account.allowBlobPublicAccess -ne $false) {
+    Add-Finding -Severity ($Repair ? 'warn' : 'fail') -Check 'storage.allowBlobPublicAccess' `
+      -Message "is '$($account.allowBlobPublicAccess)', expected 'false'."
+    $securityDrift.Add("allowBlobPublicAccess='$($account.allowBlobPublicAccess)'")
+  } else {
+    Add-Finding -Severity 'ok' -Check 'storage.allowBlobPublicAccess' -Message 'false.'
+  }
+
+  if ($Repair -and $securityDrift.Count -gt 0) {
+    try {
+      Invoke-AzMutation @(
+        'storage', 'account', 'update',
+        '--name', $StorageAccountName,
+        '--resource-group', $ResourceGroup,
+        '--public-network-access', 'Disabled',
+        '--allow-shared-key-access', 'false',
+        '--allow-blob-public-access', 'false'
+      )
+    } catch {
+      Add-Finding -Severity 'fail' -Check 'storage.security.repair' -Message $_.Exception.Message
+      return $account
+    }
+
+    # A successful ARM request is not proof that the requested state won.
+    $account = Get-StorageState
+    $remainingDrift = New-Object System.Collections.Generic.List[string]
+    if ($account.publicNetworkAccess -ne 'Disabled') {
+      $remainingDrift.Add("publicNetworkAccess='$($account.publicNetworkAccess)'")
+    }
+    if ($account.allowSharedKeyAccess -ne $false) {
+      $remainingDrift.Add("allowSharedKeyAccess='$($account.allowSharedKeyAccess)'")
+    }
+    if ($account.allowBlobPublicAccess -ne $false) {
+      $remainingDrift.Add("allowBlobPublicAccess='$($account.allowBlobPublicAccess)'")
+    }
+
+    if ($remainingDrift.Count -gt 0) {
+      Add-Finding -Severity 'fail' -Check 'storage.security.repair' `
+        -Message "hardening request returned success but did not persist ($($remainingDrift -join ', ')). Public access was never enabled."
+    } else {
+      Add-Finding -Severity 'fixed' -Check 'storage.security' `
+        -Message 'publicNetworkAccess=Disabled, allowSharedKeyAccess=false, allowBlobPublicAccess=false applied and verified.'
+    }
+  }
+
+  if ([string]::IsNullOrWhiteSpace($account.primaryEndpoints.web)) {
+    Add-Finding -Severity 'fail' -Check 'storage.staticEndpoint' `
+      -Message 'primaryEndpoints.web is empty; enable the static website without opening public access.'
+  } else {
+    Add-Finding -Severity 'ok' -Check 'storage.staticEndpoint' -Message $account.primaryEndpoints.web
+  }
+
+  $approvedConnections = @(
+    $account.privateEndpointConnections |
+      Where-Object {
+        $_.privateLinkServiceConnectionState.status -eq 'Approved' -and
+        $_.provisioningState -eq 'Succeeded'
+      }
+  )
+  if ($approvedConnections.Count -lt 1) {
+    Add-Finding -Severity 'fail' -Check 'storage.privateEndpointConnections' `
+      -Message 'no Approved/Succeeded connection; this runbook never auto-approves private endpoints.'
+  } else {
+    Add-Finding -Severity 'ok' -Check 'storage.privateEndpointConnections' `
+      -Message "$($approvedConnections.Count) Approved/Succeeded."
+  }
+
+  return $account
+}
+
+# ---------------------------------------------------------------------------
+# Front Door Premium and the exact Storage static-website Private Link origin.
+# ---------------------------------------------------------------------------
+
+function Test-FrontDoorPrivateOrigin {
+  param([Parameter(Mandatory)]$Storage)
+
+  $profile = Invoke-JsonAz @(
+    'afd', 'profile', 'show',
+    '--resource-group', $ResourceGroup,
+    '--profile-name', $FrontDoorProfileName
+  )
+  if ($profile.sku.name -ne 'Premium_AzureFrontDoor') {
+    Add-Finding -Severity 'fail' -Check 'afd.profile.sku' `
+      -Message "is '$($profile.sku.name)', expected 'Premium_AzureFrontDoor'. Use migrate-afd-private-link.ps1; this runbook never upgrades SKU."
+  } else {
+    Add-Finding -Severity 'ok' -Check 'afd.profile.sku' -Message 'Premium_AzureFrontDoor.'
+  }
+  if ($profile.provisioningState -ne 'Succeeded') {
+    Add-Finding -Severity 'fail' -Check 'afd.profile.provisioningState' `
+      -Message "is '$($profile.provisioningState)', expected 'Succeeded'."
+  } else {
+    Add-Finding -Severity 'ok' -Check 'afd.profile.provisioningState' -Message 'Succeeded.'
+  }
+
+  $origin = Invoke-JsonAz @(
+    'afd', 'origin', 'show',
+    '--resource-group', $ResourceGroup,
+    '--profile-name', $FrontDoorProfileName,
+    '--origin-group-name', $OriginGroupName,
+    '--origin-name', $OriginName
   )
 
-  $needsRepair = $false
-  if ($account.publicNetworkAccess -ne "Enabled") {
-    Add-Finding -Severity ($Repair ? 'warn' : 'fail') -Check "storage.publicNetworkAccess" `
-      -Message "is '$($account.publicNetworkAccess)', expected 'Enabled'."
-    $needsRepair = $true
+  $expectedHost = ([uri]$Storage.primaryEndpoints.web).Host
+  if ($origin.enabledState -ne 'Enabled') {
+    Add-Finding -Severity 'fail' -Check 'afd.origin.enabledState' `
+      -Message "is '$($origin.enabledState)', expected 'Enabled'."
   } else {
-    Add-Finding -Severity 'ok' -Check "storage.publicNetworkAccess" -Message "Enabled."
+    Add-Finding -Severity 'ok' -Check 'afd.origin.enabledState' -Message 'Enabled.'
   }
-
-  if ($account.defaultAction -ne "Allow") {
-    Add-Finding -Severity ($Repair ? 'warn' : 'fail') -Check "storage.networkRuleSet.defaultAction" `
-      -Message "is '$($account.defaultAction)', expected 'Allow'."
-    $needsRepair = $true
+  if ($origin.provisioningState -ne 'Succeeded') {
+    Add-Finding -Severity 'fail' -Check 'afd.origin.provisioningState' `
+      -Message "is '$($origin.provisioningState)', expected 'Succeeded'."
   } else {
-    Add-Finding -Severity 'ok' -Check "storage.networkRuleSet.defaultAction" -Message "Allow."
+    Add-Finding -Severity 'ok' -Check 'afd.origin.provisioningState' -Message 'Succeeded.'
   }
-
-  if ([string]::IsNullOrWhiteSpace($account.web)) {
-    Add-Finding -Severity 'fail' -Check "storage.staticEndpoint" -Message "primaryEndpoints.web is empty."
+  if ($origin.hostName -ne $expectedHost -or $origin.originHostHeader -ne $expectedHost) {
+    Add-Finding -Severity 'fail' -Check 'afd.origin.target' `
+      -Message "hostName='$($origin.hostName)', originHostHeader='$($origin.originHostHeader)', expected '$expectedHost'."
+  } else {
+    Add-Finding -Severity 'ok' -Check 'afd.origin.target' -Message $expectedHost
   }
-
-  if ($Repair -and $needsRepair) {
-    az storage account update `
-      --name $StorageAccountName `
-      --resource-group $ResourceGroup `
-      --public-network-access Enabled `
-      --default-action Allow `
-      -o none
-    if ($LASTEXITCODE -ne 0) {
-      Add-Finding -Severity 'fail' -Check "storage.repair" -Message "az storage account update failed."
-      return
-    }
-    Add-Finding -Severity 'fixed' -Check "storage.network" `
-      -Message "publicNetworkAccess=Enabled, defaultAction=Allow re-applied."
-    # consumers may want to purge AFD cache after this
-    $script:NeedsAfdPurge = $true
+  if ($origin.sharedPrivateLinkResource.groupId -ne 'web') {
+    Add-Finding -Severity 'fail' -Check 'afd.origin.privateLink.groupId' `
+      -Message "is '$($origin.sharedPrivateLinkResource.groupId)', expected 'web'."
+  } else {
+    Add-Finding -Severity 'ok' -Check 'afd.origin.privateLink.groupId' -Message 'web.'
+  }
+  if ($origin.sharedPrivateLinkResource.privateLink.id -ine $Storage.id) {
+    Add-Finding -Severity 'fail' -Check 'afd.origin.privateLink.target' `
+      -Message "is '$($origin.sharedPrivateLinkResource.privateLink.id)', expected '$($Storage.id)'."
+  } else {
+    Add-Finding -Severity 'ok' -Check 'afd.origin.privateLink.target' -Message 'expected Storage account.'
+  }
+  $privateLinkStatus = [string]$origin.sharedPrivateLinkResource.status
+  if ([string]::IsNullOrWhiteSpace($privateLinkStatus)) {
+    Add-Finding -Severity 'warn' -Check 'afd.origin.privateLink.status' `
+      -Message 'not reported by ARM; require the exact web target, an Approved/Succeeded Storage connection, and successful Front Door content probes.'
+  } elseif ($privateLinkStatus -ne 'Approved') {
+    Add-Finding -Severity 'fail' -Check 'afd.origin.privateLink.status' `
+      -Message "is '$privateLinkStatus', expected 'Approved' when reported; this runbook never creates or approves Private Link."
+  } else {
+    Add-Finding -Severity 'ok' -Check 'afd.origin.privateLink.status' -Message 'Approved.'
   }
 }
 
 # ---------------------------------------------------------------------------
-# Static website: index/404 doc
-# ---------------------------------------------------------------------------
-
-function Test-StaticWebsite {
-  param([bool]$Repair)
-
-  $sw = Invoke-JsonAz @(
-    "storage", "blob", "service-properties", "show",
-    "--account-name", $StorageAccountName,
-    "--auth-mode", "login",
-    "--query", "staticWebsite"
-  )
-
-  $needsRepair = $false
-  if (-not $sw.enabled) {
-    Add-Finding -Severity ($Repair ? 'warn' : 'fail') -Check "staticWebsite.enabled" `
-      -Message "Static Website is disabled."
-    $needsRepair = $true
-  } else {
-    Add-Finding -Severity 'ok' -Check "staticWebsite.enabled" -Message "enabled."
-  }
-  if ($sw.indexDocument -ne "index.html") {
-    Add-Finding -Severity ($Repair ? 'warn' : 'fail') -Check "staticWebsite.indexDocument" `
-      -Message "is '$($sw.indexDocument)', expected 'index.html'."
-    $needsRepair = $true
-  } else {
-    Add-Finding -Severity 'ok' -Check "staticWebsite.indexDocument" -Message "index.html."
-  }
-  if ($sw.errorDocument_404Path -ne "404.html") {
-    Add-Finding -Severity ($Repair ? 'warn' : 'fail') -Check "staticWebsite.errorDocument_404Path" `
-      -Message "is '$($sw.errorDocument_404Path)', expected '404.html'."
-    $needsRepair = $true
-  } else {
-    Add-Finding -Severity 'ok' -Check "staticWebsite.errorDocument_404Path" -Message "404.html."
-  }
-
-  if ($Repair -and $needsRepair) {
-    az storage blob service-properties update `
-      --account-name $StorageAccountName `
-      --auth-mode login `
-      --static-website `
-      --index-document index.html `
-      --404-document 404.html `
-      -o none
-    if ($LASTEXITCODE -ne 0) {
-      Add-Finding -Severity 'fail' -Check "staticWebsite.repair" -Message "service-properties update failed."
-      return
-    }
-    Add-Finding -Severity 'fixed' -Check "staticWebsite" -Message "re-enabled with index/404 docs."
-  }
-}
-
-# ---------------------------------------------------------------------------
-# Front Door endpoint state
+# Front Door endpoint state.
 # ---------------------------------------------------------------------------
 
 function Test-FrontDoorEndpoint {
   param([bool]$Repair)
 
-  if ([string]::IsNullOrWhiteSpace($FrontDoorProfileName) -or [string]::IsNullOrWhiteSpace($FrontDoorEndpointName)) {
-    Add-Finding -Severity 'warn' -Check "afd.endpoint" -Message "skipped (no profile/endpoint configured)."
-    return
+  $ep = Invoke-JsonAz @(
+    'afd', 'endpoint', 'show',
+    '--resource-group', $ResourceGroup,
+    '--profile-name', $FrontDoorProfileName,
+    '--endpoint-name', $FrontDoorEndpointName
+  )
+  if ($ep.provisioningState -ne 'Succeeded') {
+    Add-Finding -Severity 'fail' -Check 'afd.endpoint.provisioningState' `
+      -Message "is '$($ep.provisioningState)', expected 'Succeeded'."
+  } else {
+    Add-Finding -Severity 'ok' -Check 'afd.endpoint.provisioningState' -Message 'Succeeded.'
   }
 
-  $ep = Invoke-JsonAz @(
-    "afd", "endpoint", "show",
-    "--resource-group", $ResourceGroup,
-    "--profile-name", $FrontDoorProfileName,
-    "--endpoint-name", $FrontDoorEndpointName,
-    "--query", "{state:enabledState, prov:provisioningState, host:hostName}"
-  )
-  if ($null -eq $ep) {
-    Add-Finding -Severity 'fail' -Check "afd.endpoint" -Message "endpoint not found."
-    return
-  }
-  if ($ep.prov -ne "Succeeded") {
-    Add-Finding -Severity 'warn' -Check "afd.endpoint.provisioningState" -Message "is '$($ep.prov)'."
-  }
-  if ($ep.state -ne "Enabled") {
-    Add-Finding -Severity ($Repair ? 'warn' : 'fail') -Check "afd.endpoint.enabledState" `
-      -Message "is '$($ep.state)', expected 'Enabled'."
+  if ($ep.enabledState -ne 'Enabled') {
+    Add-Finding -Severity ($Repair ? 'warn' : 'fail') -Check 'afd.endpoint.enabledState' `
+      -Message "is '$($ep.enabledState)', expected 'Enabled'."
     if ($Repair) {
-      az afd endpoint update `
-        --resource-group $ResourceGroup `
-        --profile-name $FrontDoorProfileName `
-        --endpoint-name $FrontDoorEndpointName `
-        --enabled-state Enabled -o none | Out-Null
-      Add-Finding -Severity 'fixed' -Check "afd.endpoint" -Message "re-enabled."
-      $script:NeedsAfdPurge = $true
+      try {
+        Invoke-AzMutation @(
+          'afd', 'endpoint', 'update',
+          '--resource-group', $ResourceGroup,
+          '--profile-name', $FrontDoorProfileName,
+          '--endpoint-name', $FrontDoorEndpointName,
+          '--enabled-state', 'Enabled'
+        )
+        $ep = Invoke-JsonAz @(
+          'afd', 'endpoint', 'show',
+          '--resource-group', $ResourceGroup,
+          '--profile-name', $FrontDoorProfileName,
+          '--endpoint-name', $FrontDoorEndpointName
+        )
+        if ($ep.enabledState -eq 'Enabled') {
+          Add-Finding -Severity 'fixed' -Check 'afd.endpoint' -Message 're-enabled and verified.'
+          $script:NeedsAfdPurge = $true
+        } else {
+          Add-Finding -Severity 'fail' -Check 'afd.endpoint.repair' `
+            -Message "update returned success but enabledState is '$($ep.enabledState)'."
+        }
+      } catch {
+        Add-Finding -Severity 'fail' -Check 'afd.endpoint.repair' -Message $_.Exception.Message
+      }
     }
   } else {
-    Add-Finding -Severity 'ok' -Check "afd.endpoint" -Message "$($ep.state) ($($ep.host))."
+    Add-Finding -Severity 'ok' -Check 'afd.endpoint.enabledState' -Message "Enabled ($($ep.hostName))."
   }
 }
 
 # ---------------------------------------------------------------------------
-# Live HTTP probes
+# Public Front Door HTTP probes. Direct origin probing is forbidden by design.
 # ---------------------------------------------------------------------------
 
 function Test-LiveHttp {
-  param([string]$BaseUrl, [string]$Label, [bool]$Optional)
+  param([Parameter(Mandatory)][string]$BaseUrl)
 
-  if ([string]::IsNullOrWhiteSpace($BaseUrl)) { return }
   $base = $BaseUrl.TrimEnd('/')
   $stamp = [DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds()
-
-  # Smart probe set: not the huge per-asset list of check-azure.ps1 — just the
-  # things whose 200 status reliably implies the whole site is reachable.
   $probes = @(
-    @{ Path = "/index.html"; Contains = "<!doctype html>" },
-    @{ Path = "/app.js";     Contains = $null }
+    @{ Path = '/index.html'; Contains = '<!doctype html>' },
+    @{ Path = '/app.js';     Contains = '星空指引新的旅程' }
   )
 
   foreach ($p in $probes) {
     $url = "$base$($p.Path)?health=$stamp"
     try {
-      $resp = Invoke-WebRequest -Uri $url -UseBasicParsing -Method Get -TimeoutSec 30
+      $resp = Invoke-WebRequest -Uri $url -UseBasicParsing -Method Get -TimeoutSec 30 `
+        -SkipHttpErrorCheck
     } catch {
-      $msg = "$Label $($p.Path) unreachable: $($_.Exception.Message)"
-      if ($Optional) {
-        Add-Finding -Severity 'warn' -Check "http.$Label$($p.Path)" -Message $msg
-        continue
-      }
-      Add-Finding -Severity 'fail' -Check "http.$Label$($p.Path)" -Message $msg
+      Add-Finding -Severity 'fail' -Check "http.afd$($p.Path)" `
+        -Message "unreachable: $($_.Exception.Message)"
       continue
     }
     if ([int]$resp.StatusCode -ne 200) {
-      Add-Finding -Severity ($Optional ? 'warn' : 'fail') -Check "http.$Label$($p.Path)" `
+      Add-Finding -Severity 'fail' -Check "http.afd$($p.Path)" `
         -Message "status $($resp.StatusCode)."
       continue
     }
     if ($p.Contains -and -not $resp.Content.Contains($p.Contains)) {
-      Add-Finding -Severity ($Optional ? 'warn' : 'fail') -Check "http.$Label$($p.Path)" `
+      Add-Finding -Severity 'fail' -Check "http.afd$($p.Path)" `
         -Message "missing marker '$($p.Contains)'."
       continue
     }
-    Add-Finding -Severity 'ok' -Check "http.$Label$($p.Path)" -Message "200 ($([int]$resp.RawContentLength) bytes)."
+    Add-Finding -Severity 'ok' -Check "http.afd$($p.Path)" `
+      -Message "200 ($([int]$resp.RawContentLength) bytes)."
   }
 }
 
@@ -293,54 +388,70 @@ function Test-LiveHttp {
 # Main
 # ---------------------------------------------------------------------------
 
-Write-Host ""
-Write-Host "==== runbook-azure-health.ps1 ====" -ForegroundColor Magenta
+Write-Host ''
+Write-Host '==== runbook-azure-health.ps1 ====' -ForegroundColor Magenta
+Write-Host "  subscription   : $SubscriptionId"
 Write-Host "  resource group : $ResourceGroup"
 Write-Host "  storage account: $StorageAccountName"
 Write-Host "  AFD endpoint   : $FrontDoorProfileName / $FrontDoorEndpointName"
-Write-Host "  mode           : $(if($Repair){'REPAIR (will mutate)'}else{'CHECK (read-only)'})"
-Write-Host ""
+Write-Host "  AFD origin     : $OriginGroupName / $OriginName"
+Write-Host "  mode           : $(if ($Repair) {'REPAIR (safe/private only)'} else {'CHECK (read-only)'})"
+Write-Host ''
 
-$script:NeedsAfdPurge = $false
+try {
+  $storage = Test-StoragePrivateBaseline -Repair:$Repair.IsPresent
+} catch {
+  Add-Finding -Severity 'fail' -Check 'storage.privateBaseline' -Message $_.Exception.Message
+  $storage = $null
+}
 
-Test-StorageNetwork  -Repair:$Repair.IsPresent
-Test-StaticWebsite   -Repair:$Repair.IsPresent
-Test-FrontDoorEndpoint -Repair:$Repair.IsPresent
-
-if ($Repair -and $script:NeedsAfdPurge -and $PurgeFrontDoorOnRepair) {
-  Write-Host ""
-  Write-Host "Purging Front Door cache (post-repair)..." -ForegroundColor Cyan
-  az afd endpoint purge `
-    --resource-group $ResourceGroup `
-    --profile-name $FrontDoorProfileName `
-    --endpoint-name $FrontDoorEndpointName `
-    --content-paths "/*" -o none | Out-Null
-  if ($LASTEXITCODE -eq 0) {
-    Add-Finding -Severity 'fixed' -Check "afd.purge" -Message "queued purge of /*."
-  } else {
-    Add-Finding -Severity 'warn' -Check "afd.purge" -Message "purge command failed."
+if ($null -ne $storage -and -not [string]::IsNullOrWhiteSpace($storage.primaryEndpoints.web)) {
+  try {
+    Test-FrontDoorPrivateOrigin -Storage $storage
+  } catch {
+    Add-Finding -Severity 'fail' -Check 'afd.privateOrigin' -Message $_.Exception.Message
   }
+} else {
+  Add-Finding -Severity 'fail' -Check 'afd.privateOrigin' `
+    -Message 'skipped because the Storage static website endpoint is unavailable.'
+}
+
+try {
+  Test-FrontDoorEndpoint -Repair:$Repair.IsPresent
+} catch {
+  Add-Finding -Severity 'fail' -Check 'afd.endpoint' -Message $_.Exception.Message
 }
 
 if (-not $SkipHttpProbe) {
-  if ($script:NeedsAfdPurge) {
-    # Give AFD a moment after repair before probing
-    Start-Sleep -Seconds 15
-  }
-  Test-LiveHttp -BaseUrl $FrontDoorUrl     -Label "afd"    -Optional:$false
-  Test-LiveHttp -BaseUrl $OriginWebsiteUrl -Label "origin" -Optional:$true
+  Test-LiveHttp -BaseUrl $FrontDoorUrl
 }
 
-# Summary
+if ($Repair -and $script:NeedsAfdPurge -and $PurgeFrontDoorOnRepair -and -not $script:RunbookFailed) {
+  Write-Host ''
+  Write-Host 'Purging Front Door cache (post-repair)...' -ForegroundColor Cyan
+  try {
+    Invoke-AzMutation @(
+      'afd', 'endpoint', 'purge',
+      '--resource-group', $ResourceGroup,
+      '--profile-name', $FrontDoorProfileName,
+      '--endpoint-name', $FrontDoorEndpointName,
+      '--content-paths', '/*'
+    )
+    Add-Finding -Severity 'fixed' -Check 'afd.purge' -Message 'queued purge of /*.'
+  } catch {
+    Add-Finding -Severity 'warn' -Check 'afd.purge' -Message $_.Exception.Message
+  }
+}
+
 $counts = $script:RunbookFindings | Group-Object Severity |
   Select-Object @{N='Severity';E={$_.Name}}, @{N='Count';E={$_.Count}}
-Write-Host ""
-Write-Host "==== summary ====" -ForegroundColor Magenta
+Write-Host ''
+Write-Host '==== summary ====' -ForegroundColor Magenta
 $counts | Format-Table -AutoSize | Out-String | Write-Host
 
 if ($script:RunbookFailed) {
-  Write-Host "Runbook FAILED — at least one check could not be repaired or remains failing." -ForegroundColor Red
+  Write-Host 'Runbook FAILED - at least one private-origin baseline check failed.' -ForegroundColor Red
   exit 1
 }
-Write-Host "Runbook OK." -ForegroundColor Green
+Write-Host 'Runbook OK - private-origin baseline verified.' -ForegroundColor Green
 exit 0

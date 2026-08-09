@@ -1,9 +1,15 @@
 param(
+  [string]$SubscriptionId = "efc6ab66-fa38-4648-be7e-d339a1181fc9",
   [string]$ResourceGroup = "comic",
   [string]$StorageAccountName = "comicreader199280",
+  [string]$FrontDoorProfileName = "comicreader-afd",
+  [string]$FrontDoorEndpointName = "comicreader199280-cn",
+  [string]$OriginGroupName = "static-web-origin-group",
+  [string]$OriginName = "azure-static-website",
   [string]$WebsiteUrl = "https://comicreader199280-cn-fwa9hjdpdpbkdpb0.b02.azurefd.net/",
   [string[]]$AdditionalWebsiteUrls = @(),
-  [string[]]$OptionalWebsiteUrls = @("https://comicreader199280.z7.web.core.windows.net/")
+  [string[]]$OptionalWebsiteUrls = @(),
+  [string[]]$PrivateOriginUrls = @("https://comicreader199280.z7.web.core.windows.net/")
 )
 
 $ErrorActionPreference = "Stop"
@@ -23,7 +29,7 @@ function Assert-Ok {
 function Invoke-JsonAz {
   param([string[]]$Arguments)
 
-  $raw = & az @Arguments -o json
+  $raw = & az @Arguments --subscription $SubscriptionId -o json
   if ($LASTEXITCODE -ne 0) {
     throw "az command failed: az $($Arguments -join ' ')"
   }
@@ -34,70 +40,63 @@ $account = Invoke-JsonAz @(
   "storage", "account", "show",
   "--name", $StorageAccountName,
   "--resource-group", $ResourceGroup,
-  "--query", "{publicNetworkAccess:publicNetworkAccess, defaultAction:networkRuleSet.defaultAction, web:primaryEndpoints.web}"
+  "--query", "{publicNetworkAccess:publicNetworkAccess, allowSharedKeyAccess:allowSharedKeyAccess, allowBlobPublicAccess:allowBlobPublicAccess, web:primaryEndpoints.web, provisioningState:provisioningState, privateEndpointConnections:privateEndpointConnections}"
 )
 
-Assert-Ok ($account.publicNetworkAccess -eq "Enabled") "Storage publicNetworkAccess is $($account.publicNetworkAccess), expected Enabled."
-Assert-Ok ($account.defaultAction -eq "Allow") "Storage network defaultAction is $($account.defaultAction), expected Allow."
+Assert-Ok ($account.provisioningState -eq "Succeeded") "Storage provisioningState is $($account.provisioningState), expected Succeeded."
+Assert-Ok ($account.publicNetworkAccess -eq "Disabled") "Storage publicNetworkAccess is $($account.publicNetworkAccess), expected Disabled."
+Assert-Ok ($account.allowSharedKeyAccess -eq $false) "Storage allowSharedKeyAccess is $($account.allowSharedKeyAccess), expected false."
+Assert-Ok ($account.allowBlobPublicAccess -eq $false) "Storage allowBlobPublicAccess is $($account.allowBlobPublicAccess), expected false."
 Assert-Ok (-not [string]::IsNullOrWhiteSpace($account.web)) "Storage static website endpoint is missing."
 
-$staticWebsite = Invoke-JsonAz @(
-  "storage", "blob", "service-properties", "show",
-  "--account-name", $StorageAccountName,
-  "--auth-mode", "login",
-  "--query", "staticWebsite"
+$profile = Invoke-JsonAz @(
+  "afd", "profile", "show",
+  "--resource-group", $ResourceGroup,
+  "--profile-name", $FrontDoorProfileName
 )
+Assert-Ok ($profile.sku.name -eq "Premium_AzureFrontDoor") "Front Door SKU is $($profile.sku.name), expected Premium_AzureFrontDoor."
+Assert-Ok ($profile.provisioningState -eq "Succeeded") "Front Door provisioningState is $($profile.provisioningState), expected Succeeded."
 
-Assert-Ok ($staticWebsite.enabled -eq $true) "Static Website is not enabled."
-Assert-Ok ($staticWebsite.indexDocument -eq "index.html") "Static Website indexDocument is $($staticWebsite.indexDocument), expected index.html."
-Assert-Ok ($staticWebsite.errorDocument_404Path -eq "404.html") "Static Website 404 document is $($staticWebsite.errorDocument_404Path), expected 404.html."
-
-$requiredBlobs = @(
-  "index.html",
-  "app.js",
-  "styles.css",
-  "sw.js",
-  "assets/seven-wonders/pdf/sky-garden.pdf",
-  "assets/seven-wonders/pdf/olympia.pdf",
-  "assets/seven-wonders/pdf/artemis-temple.pdf",
-  "assets/seven-wonders/pdf/mausoleum.pdf",
-  "assets/seven-wonders/pdf/rhodes.pdf",
-  "assets/seven-wonders/pdf/alexandria.pdf",
-  "assets/seven-wonders/pdf/new-journey.pdf",
-  "assets/seven-wonders/sky-garden/page-16.jpg",
-  "assets/seven-wonders/sky-garden/page-17.jpg",
-  "assets/seven-wonders/olympia/cover.jpg",
-  "assets/seven-wonders/olympia/page-12.jpg",
-  "assets/seven-wonders/olympia/page-14.jpg",
-  "assets/seven-wonders/artemis-temple/page-02.jpg",
-  "assets/seven-wonders/artemis-temple/page-06.jpg",
-  "assets/seven-wonders/artemis-temple/page-12.jpg",
-  "assets/seven-wonders/artemis-temple/page-15.jpg",
-  "assets/seven-wonders/artemis-temple/page-16.jpg",
-  "assets/seven-wonders/mausoleum/page-16.jpg",
-  "assets/seven-wonders/rhodes/cover.jpg",
-  "assets/seven-wonders/rhodes/page-17.jpg",
-  "assets/seven-wonders/rhodes/page-24.jpg",
-  "assets/seven-wonders/alexandria/cover.jpg",
-  "assets/seven-wonders/alexandria/page-22.jpg",
-  "assets/seven-wonders/alexandria/page-24.jpg",
-  "assets/seven-wonders/new-journey/cover.jpg",
-  "assets/seven-wonders/new-journey/page-16.jpg"
+$endpoint = Invoke-JsonAz @(
+  "afd", "endpoint", "show",
+  "--resource-group", $ResourceGroup,
+  "--profile-name", $FrontDoorProfileName,
+  "--endpoint-name", $FrontDoorEndpointName
 )
+Assert-Ok ($endpoint.enabledState -eq "Enabled") "Front Door endpoint enabledState is $($endpoint.enabledState), expected Enabled."
+Assert-Ok ($endpoint.provisioningState -eq "Succeeded") "Front Door endpoint provisioningState is $($endpoint.provisioningState), expected Succeeded."
 
-foreach ($blobName in $requiredBlobs) {
-  $exists = & az storage blob exists `
-    --account-name $StorageAccountName `
-    --auth-mode login `
-    --container-name '$web' `
-    --name $blobName `
-    --query "exists" `
-    -o tsv
-  if ($LASTEXITCODE -ne 0) {
-    throw "Failed to check blob existence: $blobName"
-  }
-  Assert-Ok ($exists -eq "true") "Required blob is missing from `$web: $blobName"
+$storageResourceId = "/subscriptions/$SubscriptionId/resourceGroups/$ResourceGroup/providers/Microsoft.Storage/storageAccounts/$StorageAccountName"
+$originUrl = "https://management.azure.com/subscriptions/$SubscriptionId/resourceGroups/$ResourceGroup/providers/Microsoft.Cdn/profiles/$FrontDoorProfileName/originGroups/$OriginGroupName/origins/$($OriginName)?api-version=2025-04-15"
+$origin = Invoke-JsonAz @(
+  "rest", "--method", "get", "--url", $originUrl
+)
+$originProperties = $origin.properties
+$expectedOriginHost = ([uri]$account.web).Host
+$privateLink = $originProperties.sharedPrivateLinkResource
+
+Assert-Ok ($originProperties.enabledState -eq "Enabled") "Front Door origin enabledState is $($originProperties.enabledState), expected Enabled."
+Assert-Ok ($originProperties.provisioningState -eq "Succeeded") "Front Door origin provisioningState is $($originProperties.provisioningState), expected Succeeded."
+Assert-Ok ($originProperties.hostName -eq $expectedOriginHost) "Front Door origin hostName is $($originProperties.hostName), expected $expectedOriginHost."
+Assert-Ok ($originProperties.originHostHeader -eq $expectedOriginHost) "Front Door originHostHeader is $($originProperties.originHostHeader), expected $expectedOriginHost."
+Assert-Ok ($privateLink.groupId -eq "web") "Front Door Private Link groupId is $($privateLink.groupId), expected web."
+Assert-Ok ($privateLink.privateLink.id.TrimEnd("/").ToLowerInvariant() -eq $storageResourceId.ToLowerInvariant()) "Front Door Private Link targets $($privateLink.privateLink.id), expected $storageResourceId."
+$privateLinkStatus = [string]$privateLink.status
+if ([string]::IsNullOrWhiteSpace($privateLinkStatus)) {
+  Write-Warning "Front Door Private Link status is not reported by ARM; Storage PEC and end-to-end HTTP checks remain mandatory."
+} else {
+  Assert-Ok ($privateLinkStatus -eq "Approved") "Front Door Private Link status is $privateLinkStatus, expected Approved when reported."
 }
+
+$privateEndpointConnections = @($account.privateEndpointConnections)
+$approvedPrivateEndpointConnections = @(
+  $privateEndpointConnections |
+    Where-Object {
+      $_.privateLinkServiceConnectionState.status -eq "Approved" -and
+      $_.provisioningState -eq "Succeeded"
+    }
+)
+Assert-Ok ($approvedPrivateEndpointConnections.Count -ge 1) "Storage has no Approved/Succeeded private endpoint connection."
 
 $relativeHttpChecks = @(
   @{ Path = ""; Contains = "<!doctype html>" },
@@ -167,6 +166,29 @@ function Test-WebsiteHttpChecks {
   return $true
 }
 
+function Test-PrivateOriginBlocked {
+  param([Parameter(Mandatory)][string]$BaseWebsiteUrl)
+
+  $baseUrl = $BaseWebsiteUrl.TrimEnd("/")
+  $probeUrl = "{0}/?privateOriginHealth={1}" -f $baseUrl, ([DateTimeOffset]::UtcNow.ToUnixTimeMilliseconds())
+  try {
+    $response = Invoke-WebRequest `
+      -Uri $probeUrl `
+      -UseBasicParsing `
+      -Method Get `
+      -TimeoutSec 30 `
+      -SkipHttpErrorCheck
+  } catch {
+    Write-Host "Private Storage origin is blocked at the network layer: $baseUrl"
+    return
+  }
+
+  $statusCode = [int]$response.StatusCode
+  Assert-Ok (-not ($statusCode -ge 200 -and $statusCode -lt 400)) `
+    "Private Storage origin is publicly reachable: $baseUrl returned $statusCode."
+  Write-Host "Private Storage origin is not publicly reachable: $baseUrl returned $statusCode."
+}
+
 $requiredWebsiteUrls = @($WebsiteUrl)
 foreach ($additionalUrl in $AdditionalWebsiteUrls) {
   if (-not [string]::IsNullOrWhiteSpace($additionalUrl)) {
@@ -185,7 +207,13 @@ for ($i = 0; $i -lt $requiredWebsiteUrls.Count; $i++) {
 
 foreach ($optionalUrl in $OptionalWebsiteUrls) {
   if (-not [string]::IsNullOrWhiteSpace($optionalUrl) -and $requiredWebsiteUrls -notcontains $optionalUrl) {
-    [void](Test-WebsiteHttpChecks -BaseWebsiteUrl $optionalUrl -Label "Optional direct Azure Static Website" -Optional)
+    [void](Test-WebsiteHttpChecks -BaseWebsiteUrl $optionalUrl -Label "Optional website" -Optional)
+  }
+}
+
+foreach ($privateOriginUrl in @($PrivateOriginUrls | Select-Object -Unique)) {
+  if (-not [string]::IsNullOrWhiteSpace($privateOriginUrl)) {
+    Test-PrivateOriginBlocked -BaseWebsiteUrl $privateOriginUrl
   }
 }
 
